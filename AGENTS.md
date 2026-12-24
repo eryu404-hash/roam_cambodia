@@ -1,0 +1,87 @@
+---
+title: Cambodia Travel Discovery Agent Guide
+date: 2026-12-16
+tags: [codex, cambodia, travel, system-design]
+aliases: [Cambodia Travel Discovery Platform, Cambodia Travel Discovery - Project Memory]
+status: phase-1-in-progress
+---
+
+# Cambodia Travel Discovery
+
+> [!summary] Discover → Locate → Plan
+> Help travelers go from “Where is that place in the video?” to “I know where it is, what else is nearby, and how to fit it into my trip.”
+
+Start in **Siem Reap, Cambodia**, with Khmer and English support. Serve domestic and international travelers, including independent and motorcycle travelers. Expand to other provinces and eventually Southeast Asia if local demand supports it.
+
+## Instructions for agents
+
+- Apply this guide only to the Cambodia Travel Discovery project. Check the latest user request and any existing implementation before choosing work.
+- Treat the product vision as context. Keep architecture proposals and unchecked tasks open until the user adopts them. Confirm what is implemented from the code and tests.
+- Preserve Khmer and English place names and source evidence. Flag uncertain matches and keep private submissions out of public listings.
+- When resuming design work, start with [[#Where to resume]]. Record confirmed decisions, test results and remaining questions separately when updating this guide.
+
+## What the traveler can do
+
+1. **Discover from a video.** Paste a TikTok, Facebook or Instagram link. Where permitted, use captions, hashtags, speech and visible text to identify one or more places. Offer manual text or an authorized upload when the link alone is insufficient.
+2. **Locate and save.** Show candidate pins and supporting clues. Ask the traveler to resolve ambiguous matches, such as two branches of the same café. Save confirmed places into private trip collections.
+3. **Explore without a link.** Someone who knows Angkor Wat can find lesser-known restaurants, waterfalls, campsites and local experiences by area, category, interests and travel time.
+4. **Plan a realistic trip.** For example, a traveler leaving Phnom Penh by motorcycle wants three days and two nights in Siem Reap for $150, with nature, food and photography. Build each day around road travel times, visit lengths, opening hours and budget. Flag missing information.
+
+## How the destination database grows
+
+A video can mention many places, and a place can appear in many videos. Keep extracted mentions separate from verified destinations. Store Khmer and English names, spelling variants, coordinates, categories, sources, permissions and the last verification date. Check for duplicates before adding a place.
+
+**Proposed policy, still open.** Give the traveler a private result first. Only eligible destination facts enter review for public discovery. A personal confirmation alone should never publish a place or expose a private collection.
+
+## Technology and system design
+
+The planned stack includes Next.js, Spring Boot, PostgreSQL with PostGIS, MapLibre, OpenStreetMap, FFmpeg, Whisper and the TikTok API.
+
+The following architecture is a proposal for the first version.
+
+- **Next.js and MapLibre** handle search, map pins, collections and trip views. Choose a tile provider and geocoder separately.
+- **Spring Boot** owns accounts, imports, destinations, moderation and trips in one modular application.
+- **PostgreSQL and PostGIS** store verified places, candidate matches, aliases and background jobs. Start with a database queue. Introduce dedicated messaging or caching if measurements justify it.
+- **Python worker** processes authorized media asynchronously with FFmpeg, Whisper and OCR. Return candidate names and evidence for matching. Retrying a job must not duplicate places.
+- **Later planning engine** uses road routing and scheduling constraints to check itineraries. AI can explain the result.
+
+## Where to resume
+
+> [!question] Can travelers reliably locate an unfamiliar place from a real Siem Reap post?
+> Test the complete journey before committing to the full itinerary engine.
+
+- [ ] Build a small verified Khmer–English destination list and a set of creator-approved clips with known locations.
+- [ ] Test what a pasted link alone provides. Track authorized uploads and manual text separately.
+- [ ] Measure correct matches, wrong pins, unresolved cases, processing time and cost. Include mixed-language clips, noisy audio and similar place names.
+- [ ] Watch travelers try to find, confirm and save a place. Check whether nearby suggestions help them plan another stop.
+- [ ] Decide how private results can contribute to public listings and who verifies corrections.
+
+Arbitrary TikTok video access, Khmer recognition quality, data licensing, demand and willingness to pay remain unvalidated. Possible revenue sources include premium planning, booking commissions, labeled sponsorships and creator tools.
+
+Based on the product concept draft v0.1 and the December 16, 2026 design discussion. Architecture and MVP suggestions remain proposals.
+
+## Confirmed UX decisions
+
+Design mobile-first for a responsive website and a future mobile app. Use guest-first discovery, imports and local saves. Offer sign-in for cross-device sync. The archived HTML prototype simulates accounts, sync and video matching. Live account creation and sync are pending.
+
+## Implementation documentation policy — 2026-12-19
+
+For every feature, configuration change, migration, refactor and bug fix, create or update a Markdown note in the same change. Start at docs/Implementation-Support.md and link new notes from its change history. Use docs/Change-Template.md. Keep notes near the code if the project moves to a repository, and carry this policy and index with it.
+
+Record the reason, approach and tradeoffs, files and entry points, dependencies, data flow, setup, expected behavior, failure symptoms, diagnosis, safe recovery and verification results. For bugs include reproduction steps, confirmed cause or remaining uncertainty, fix and regression check. Distinguish shipped behavior, prototypes and proposals. Update stale instructions and verify links before finishing. Exclude credentials, private media and personal data.
+
+## Current implementation
+
+See README.md and docs/2026-12-19-discovery.md. The live site uses Next.js and Spring Boot. HTML files under docs are historical prototypes. Guest saves use stable IDs. Confirm map tile rendering and PostGIS before marking Phase 1 complete.
+
+Local file analysis now uses FFmpeg, OCR and experimental speech recognition. Read docs/2026-12-19-local-video.md. Manual captions override transcript lookup.
+
+## Handoff — 2026-12-19
+
+Start with README.md and docs/Implementation-Support.md. The six sample places have approximate coordinates. Full TikTok links support opt-in official embeds, short links need expansion by the user, and matching uses manually entered text or local video analysis. See docs/2026-12-19-place-names.md for aliases and the Whisper prompt change. The production build, 11 automated tests and 3 media checks passed. Next verify map tiles, run PostGIS integration tests with Docker and evaluate Khmer speech and OCR on authorized clips. Authentication, sync and automatic TikTok URL extraction remain open.
+
+Full TikTok URLs now check operator-approved transcripts by ID. See docs/link-map.md. Missing local transcripts trigger Supadata native caption lookup.
+
+Optional desktop tab-audio workflow added under TikTok preview. See docs/tab-audio.md. Live browser capture still requires user testing.
+
+2026-12-24 · See docs/provider-test.md. Browser link-only test returned Angkor Wat with a working pin and street tiles. Six-place sample catalog. Wider accuracy and commercial permission review pending.

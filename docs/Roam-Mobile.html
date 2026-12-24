@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Roam Cambodia • Mobile preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f0;color:#123d36;font:15px system-ui}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:10px 16px;border-radius:30px;font-weight:550}button:hover{background:#8883}.bar{background:#142723;color:white;display:flex;justify-content:center;align-items:center;gap:8px;padding:9px;font-size:13px;position:sticky;top:0;z-index:5}.bar span{letter-spacing:2px;font-size:10px;margin-right:18px}.bar .on{background:#ffdc92;color:#243831}main,header{width:min(1220px,92%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:80px}.logo{font:bold 30px Georgia;letter-spacing:-1px}.logo small{font:600 10px system-ui;letter-spacing:2px}.solid,.active{background:#12483e;color:white}.solid:hover,.active:hover{background:#206456}.hero{position:relative;border-radius:26px;overflow:hidden;background:#13453f;color:#fff9e8}.hero>svg{position:absolute;right:0;width:78%;height:100%}.copy{position:relative;padding:52px 5%;background:linear-gradient(90deg,#103f39 24%,transparent 75%)}h1,h2{font:normal clamp(40px,5.3vw,78px)/1 Georgia;margin:18px 0 28px;letter-spacing:-.04em}em{color:#ffda90}h2{font-size:34px;margin:0}label,.tag{letter-spacing:2px;font-size:11px;font-weight:bold}.search{background:white;border-radius:40px;display:flex;max-width:390px;padding:6px;color:#163b34}.search input{border:none;background:none;width:100%;padding:0 14px;min-width:0}.filters{display:flex;overflow:auto;gap:6px;padding:18px 0}.filters button{white-space:nowrap;border:1px solid #8884;font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:50px}article{position:relative;min-width:0}.tile{width:100%;text-align:left;padding:0;border-radius:18px;overflow:hidden;background:#fff;color:#143f37}.tile svg{width:100%;display:block;aspect-ratio:1.85}.desc{padding:17px}.desc b{display:block;font:25px Georgia;margin:5px 0}.heart{position:absolute;right:12px;top:12px;background:white;color:#17463c;font-size:22px;padding:5px 11px}.heart:hover{background:#ffdda5}.title{margin-top:32px}.map{display:none;position:relative;background:#dce6cb;overflow:hidden;border-radius:20px;min-height:480px}.map svg{position:absolute;width:100%;height:100%}.map button{position:absolute;transform:translate(-50%,-50%);font-size:12px;white-space:nowrap;box-shadow:0 3px 10px #0002}.map small{position:absolute;bottom:12px;left:12px;background:#fffc;padding:4px}.B{background:#f6f8fa;color:#142d56}.B .hero>svg,.B em,.B label{display:none}.B .copy{padding:0;background:none;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}.B h1{font:700 32px system-ui;margin:0}.B .hero{background:none;color:inherit}.B .content{display:grid;grid-template-columns:38% 1fr;gap:20px}.B .map{display:block}.B .grid{display:block;max-height:560px;overflow:auto}.B article{margin-bottom:12px}.B .tile{display:flex;align-items:center}.B .tile svg{width:34%;height:136px}.B .heart{left:6px;right:auto;top:6px}.B .solid,.B .active{background:#284ed1}.C{background:#201c2c;color:#fff6eb}.C .hero{display:none}.C .title h2{font:800 clamp(32px,5vw,70px) system-ui;letter-spacing:-.06em}.C .active,.C .solid{background:#ff875f;color:#231d30}.C .tile svg{aspect-ratio:.8}.C .desc{position:absolute;bottom:0;color:white;padding:70px 20px 24px;background:linear-gradient(transparent,#171224);width:100%;border-radius:18px}.C .desc b{font:bold 28px system-ui}.C .tag{color:#ffd599}dialog{border:0;border-radius:22px;padding:0;width:min(420px,92%);color:#163f38}dialog svg{width:100%}dialog::backdrop{background:#091926aa}dialog .desc{padding:24px}p{line-height:1.6}.hide{display:none}
+@media(max-width:760px){.bar span,.logo small{display:none}.bar button,header button{font-size:12px;padding:9px}.bar{gap:0}header{height:65px}.grid,.B .content{grid-template-columns:1fr}.B .map{grid-row:1;min-height:320px}.B .grid{max-height:none}.hero>svg{width:100%;height:67%;top:0}.copy{padding:150px 18px 20px;background:linear-gradient(transparent 20%,#103f39 67%)}.title{margin-top:22px}h2{font-size:26px}.logo{font-size:24px}.C .tile svg{aspect-ratio:1}.map button{font-size:10px;padding:7px}.B .desc{padding:8px}.desc b{font-size:21px}}
+</style>
+<div class=bar><span>DESIGN PREVIEW</span><button onclick="mode(0)">A · Journal</button><button onclick="mode(1)">B · Map</button><button onclick="mode(2)">C · Stories</button></div>
+<header><div class=logo>✺ Roam <small>CAMBODIA</small></div><button id="backHome" hidden onclick="goAuth('discover')">← Back to discovery</button><div id="homeNav"><button onclick="resetView()">Discover</button><button class=solid id=savedBtn onclick="only=!only;draw()"></button><button id="signIn" onclick="goAuth('login')">Log in</button><button class="solid" id="join">Register</button></div></header>
+<main><div class=hero><div class=copy><label>CAMBODIA &nbsp; / &nbsp; 01</label><h1>Siem Reap<br><em>Beyond the ruins.</em></h1><form class=search><input aria-label="Search places" placeholder="Search in English or Khmer"><button class=solid>Search</button></form></div></div>
+<div class="row title"><h2 id=heading></h2><small id=count></small></div><div id="guestNote" hidden style="background:#e1eee7;border-radius:15px;padding:12px;margin-top:14px;font-size:14px"></div><div class=filters></div><div class=content><div class=grid></div><div class=map></div></div></main><dialog></dialog>
+<script>
+const $=s=>document.querySelector(s),q=$('input'),d=$('dialog'),saved=new Set(),places=[
+['Angkor Wat','អង្គរវត្ត','Temples','Watch the temple towers emerge above the reflecting pool. Allow time to explore the galleries on foot.',42,34],
+['Phnom Kulen','ភ្នំគូលែន','Nature','Follow the forest path to the waterfalls. Check trail conditions before leaving town.',78,14],
+['Kampong Phluk','កំពង់ភ្លុក','Villages','See stilt houses along the water near Tonlé Sap. The landscape changes with the seasons.',74,84],
+['Ta Prohm','តាព្រហ្ម','Temples','Look for roots wrapping around the stone galleries. Stay on the marked paths.',63,24],
+['Tonlé Sap','ទន្លេសាប','Nature','Explore the lakeshore in the soft light of late afternoon.',25,86],
+['Bayon','បាយ័ន','Temples','Walk among the carved stone faces in the heart of Angkor Thom.',24,19]]
+let m=0,only=false,cat='All',uid=0
+function art(i){
+const id='a'+uid++,[sky,light,far,mid,ink,sea]=[['#e7805c','#ffdc93','#cd7757','#9a5248','#273d39','#e6a372'],['#77b6ad','#ffebae','#67a69a','#35796e','#123e3b','#6cc6b5'],['#a88bcc','#ffd098','#c47882','#754e70','#2c2b49','#bb829e'],['#73adb2','#ffe3a1','#92a786','#557866','#173e38','#88a991'],['#ef896b','#ffe4ad','#cd7766','#965770','#46314a','#ffae81'],['#878cb8','#ffc897','#ad7076','#745369','#2b344d','#cd8580']][i]
+let rep=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join(''),tower=(x,y,k)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+rep(12,j=>'<path d="M-'+(34-j*2.8)+' '+(-j*12)+'l4 -16 h'+(60-j*5.6)+'l4 16Z"/>')+'<path d="M-4 -140l4 -26 4 26"/></g>'
+let scene='<rect x="120" y="303" width="560" height="24"/>'+rep(21,j=>'<path d="M'+(126+j*26)+' 323v-42l13 -13 12 13v42h-8v-22h-8v22Z"/>')+rep(5,j=>tower(225+j*87,282,[.45,.68,1,.68,.45][j]))
+if(i==1)scene='<path d="M0 95Q230 72 300 143H500Q580 60 800 70V326H0Z"/>'+rep(13,j=>'<path fill="#d8f8e3" opacity=".78" d="M'+(300+j*15)+' 143q10 110 -22 184h32l5 -184Z"/>')
+if(i==2||i==4)scene=rep(i==2?6:1,j=>'<path transform="translate('+(90+j*109)+' '+(j%2*12)+')" d="M0 235l52 -44 56 44h-12v48h-5v45h-5v-45H23v45h-5v-45h-5v-48Z"/>')+'<path d="M320 321q75 6 150 -5l-18 13H339Z"/>'
+return '<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset=".72" stop-color="'+light+'"/></linearGradient></defs><rect width="800" height="440" fill="url(#'+id+')"/><circle cx="485" cy="168" r="84" fill="#fff2bc"/>'+[far,mid].map((c,j)=>'<path fill="'+c+'" transform="translate(0 '+j*45+')" d="M0 150Q75 92 217 205T502 220Q670 120 800 145V340H0Z"/>').join('')+'<rect y="327" width="800" height="120" fill="'+sea+'"/><g fill="'+ink+'" id="s'+id+'">'+scene+rep(44,j=>'<circle cx="'+(j%2?800-j*4:j*4)+'" cy="'+(265+35*Math.sin(j))+'" r="53"/>')+'</g><use href="#s'+id+'" transform="translate(0 491) scale(1 -.5)" opacity=".32"/>'+rep(55,j=>'<rect x="'+(j*137%800)+'" y="'+(330+j*19%110)+'" width="'+(18+j%7*10)+'" height="2" fill="#fff1bc" opacity=".6"/>')+'<g fill="'+ink+'">'+[135,620,670].map((x,j)=>'<g transform="translate('+x+' 337) scale('+(j==1?.7:1)+')"><path d="M-12 0Q8 -90 -4 -200Q-10 -100 -27 0Z"/>'+rep(10,k=>'<path transform="translate(-5 -194) rotate('+k*36+')" d="M0 0Q29 -28 68 7Q40 -3 0 9Z"/>')+'</g>').join('')+'</g><path d="M280 95q10 -4 17 6q2 -9 14 -12m-60 30q8 -4 13 4q4 -8 12 -9" fill="none" stroke="'+ink+'" stroke-width="3"/></svg>'
+}
+$('.hero').insertAdjacentHTML('afterbegin',art(0))
+function mode(n){m=n;document.body.className='ABC'[n];document.querySelectorAll('.bar button').forEach((b,i)=>b.className=i==n?'on':'');if(n==2)q.value='';draw();scrollTo(0,0)}
+function resetView(){q.value='';cat='All';only=false;draw()}
+const guestKey='roam.guest.places.v1'
+let persistent=true
+try{const names=JSON.parse(localStorage.getItem(guestKey)||'[]');places.forEach((p,i)=>{if(names.includes(p[0]))saved.add(i)})}catch{persistent=false}
+function storeGuest(){try{localStorage.setItem(guestKey,JSON.stringify([...saved].map(i=>places[i][0])));persistent=true}catch{persistent=false}}
+function toggleSave(i){saved.has(i)?saved.delete(i):saved.add(i);storeGuest();draw();if(d.open)detail(i)}
+function detail(i){let p=places[i];d.innerHTML=art(i)+'<div class=desc><label>'+p[2].toUpperCase()+' · SIEM REAP</label><b>'+p[0]+'</b>'+p[1]+'<p>'+p[3]+'</p><button class=solid onclick="toggleSave('+i+')">'+(saved.has(i)?'♥ Saved':'♡ Save place')+'</button> <button onclick="d.close()">Close</button></div>';if(!d.open)d.showModal()}
+function draw(){
+$('#guestNote').hidden=!only
+if(only)$('#guestNote').innerHTML=(persistent?'Saved in this browser.':'Storage unavailable. Saved for this session only.')+(signed?' Demo account · Sync is simulated.':'<br><button style="padding:10px 0;text-decoration:underline" onclick="goAuth(\'login\')">Sign in to sync across devices</button>')
+
+let ids=places.map((_,i)=>i).filter(i=>(!only||saved.has(i))&&(cat=='All'||cat==places[i][2])&&places[i].slice(0,3).join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
+$('.hero').hidden=only;$('#heading').textContent=only?'Saved places':['Discover Siem Reap','Explore by map','Siem Reap stories'][m]
+$('#savedBtn').textContent=(only?'♥ ':'♡ ')+'Saved '+saved.size
+$('#count').textContent=ids.length+' / 6 places'
+$('.filters').innerHTML=['All','Temples','Nature','Villages'].map(x=>'<button class="'+(cat==x?'active':'')+'" onclick="cat=this.textContent;draw()">'+x+'</button>').join('')
+$('.grid').innerHTML=ids.map(i=>'<article><button class=tile onclick="detail('+i+')">'+art(i)+'<div class=desc><span class=tag>'+places[i][2].toUpperCase()+'</span><b>'+places[i][0]+'</b>'+places[i][1]+'</div></button><button class=heart aria-label="Toggle saved '+places[i][0]+'" onclick="toggleSave('+i+')">'+(saved.has(i)?'♥':'♡')+'</button></article>').join('')||'<p class=empty>No places here yet. <button onclick="visit(0)">Show all places</button></p>'
+$('.map').innerHTML='<svg viewBox="0 0 600 500" preserveAspectRatio="none"><path fill="#b2d49d" d="M0 0H600V84L340 200L70 136L0 230Z"/><path fill="#8ecbdc" d="M0 345Q240 438 600 449V500H0Z"/><path stroke="#8ecbdc" stroke-width="9" fill="none" d="M500 0Q201 248 316 287T389 500"/><path stroke="white" stroke-width="7" fill="none" d="M0 278L300 295L600 378M126 0L258 179L300 295L450 430M600 26L350 145L300 295L58 382"/><text x="235" y="275" font-size="19" fill="#426049">SIEM REAP</text></svg><small>Illustrative map · not for navigation</small>'+ids.map(i=>'<button class=solid style="left:'+places[i][4]+'%;top:'+places[i][5]+'%" onclick="detail('+i+')">'+places[i][0]+'</button>').join('')
+}
+q.oninput=draw;$('form').onsubmit=e=>{e.preventDefault();draw();$('.title').scrollIntoView({block:'center'})};mode(0)
+</script><style>
+[hidden]{display:none!important}
+#account{width:min(1050px,92%);margin:12px auto 50px;display:grid;grid-template-columns:46% 54%;border-radius:28px;overflow:hidden;background:white;color:#143f37;box-shadow:0 12px 44px #153e3510}
+#scene{background:#103f39;color:#fff4da;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+#scene div{padding:48px 10% 0}#scene svg{width:100%;min-height:290px;flex:1;background:#e7805c}
+#scene h2{font:normal clamp(36px,4vw,58px)/1.05 Georgia;margin:24px 0 32px;letter-spacing:-.04em}
+#account form{width:min(390px,84%);margin:auto;padding:44px 0}
+#account h1{font:normal 39px/1.1 Georgia;margin:0 0 10px;letter-spacing:-1px}
+#account p{font-size:14px;color:#546963;margin:10px 0 20px}
+#account label{display:block;letter-spacing:0;font-size:14px;margin:16px 0 7px}
+#account input{width:100%;padding:14px;border:1px solid #cbd7d1;border-radius:12px;background:#fcfdfb}
+#account input:focus{outline:2px solid #498979}
+#account .pass{position:relative}#account .pass input{padding-right:76px}
+#showPass{position:absolute;right:3px;top:4px;font-size:13px}
+#account .solid{width:100%;padding:14px;margin-top:20px}
+#account .switch{text-align:center}#account .switch button{padding:4px;text-decoration:underline;color:#145646}
+#account .demo{background:#faf5e9;padding:12px 15px;border-radius:12px;font-size:13px;margin-bottom:0}
+#account .demo button{padding:3px 0;text-decoration:underline}
+#account small{display:block;margin-top:6px;color:#52675f}
+#account #err{color:#ab3021}
+@media(max-width:760px){#account{display:block;margin-top:0}#scene div{display:none}#scene svg{height:125px;min-height:0}#account form{padding:25px 0}#account h1{font-size:32px}header button{padding:8px 6px;font-size:12px}.logo{font-size:20px}header{width:96%}#homeNav{display:flex;align-items:center}}
+</style>
+<section id="account" hidden>
+<aside id="scene"><div><label>SIEM REAP · CAMBODIA</label><h2>Places you love.<br><em>Trips to come.</em></h2></div></aside>
+<form id="authForm" autocomplete="off">
+<h1 id="authTitle"></h1><p id="intro"></p>
+<div id="nameBlock"><label for="traveler">Your name</label><input id="traveler" placeholder="Your first name" maxlength="60" required pattern=".*\S.*"></div>
+<label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" required>
+<label for="secret">Password</label><div class="pass"><input id="secret" type="password" autocomplete="new-password" required><button id="showPass" type="button">Show</button></div>
+<small id="hint">Use at least 8 characters.</small>
+<small role="alert" id="err"></small>
+<button class="solid" id="submitAuth" type="submit"></button>
+<p class="switch"><span id="question"></span> <button type="button" id="switchAuth"></button></p>
+<p class="demo">Preview only. Use sample details, never a real password. No account is created.<br><button type="button" id="fillDemo">Fill sample details</button></p>
+</form></section>
+<script>
+let signed=false
+const goAuth=page=>location.hash=page
+$('#scene').insertAdjacentHTML('beforeend',art(0))
+function showAuth(){
+const register=location.hash==='#register',visible=register||location.hash==='#login'
+$('#account').hidden=!visible
+$('main').hidden=visible
+$('#homeNav').hidden=visible
+$('#backHome').hidden=!visible
+$('#signIn').hidden=signed
+$('#join').textContent=signed?'Log out':'Register'
+$('#authForm').reset()
+$('#secret').type='password'
+$('#showPass').textContent='Show'
+$('#err').textContent=''
+$('#authTitle').textContent=register?'Create your account':'Welcome back'
+$('#intro').textContent=register?'Keep your collection across devices.':'Preview syncing your saved places across devices.'
+$('#nameBlock').hidden=$('#traveler').disabled=!register
+$('#hint').hidden=!register
+$('#secret').minLength=register?8:1
+$('#submitAuth').textContent=register?'Create account':'Log in'
+$('#question').textContent=register?'Already have an account?':'New to Roam?'
+$('#switchAuth').textContent=register?'Log in':'Register'
+$('#switchAuth').onclick=()=>goAuth(register?'login':'register')
+scrollTo(0,0)
+}
+$('#join').onclick=()=>{if(signed){signed=false;showAuth()}else goAuth('register')}
+$('#showPass').onclick=()=>{let p=$('#secret');p.type=p.type==='password'?'text':'password';$('#showPass').textContent=p.type==='password'?'Show':'Hide'}
+$('#fillDemo').onclick=()=>{$('#traveler').value='Sokha';$('#email').value='sokha@example.com';$('#secret').value='DemoOnly123'}
+$('#authForm').onsubmit=e=>{e.preventDefault();if(!$('#traveler').disabled&&$('#secret').value.length<8){$('#err').textContent='Use at least 8 characters.';return}signed=true;goAuth('discover')}
+addEventListener('hashchange',showAuth);showAuth()
+</script>
+<style>
+body{background:#e6ede8;margin:auto;max-width:430px}
+.bar,#homeNav,.logo small{display:none}
+body:before{content:"";position:fixed;inset:0;margin:auto;max-width:430px;background:#faf9f3;z-index:-1;box-shadow:0 0 60px #153d3520}
+body.B:before{background:#f7faf9}
+main,header{width:92%}header{height:64px}.logo{font-size:26px}
+#city{font-size:13px;font-weight:600}
+main{padding-bottom:105px}
+.hero{border-radius:21px}.hero>svg{width:100%;height:100%;top:0}
+.copy{padding:110px 16px 16px;background:linear-gradient(transparent 20%,#0d332fa8 54%,#103f39 95%)}
+.copy label,.copy em{display:none}h1{font-size:39px;margin:0 0 14px}
+.search{padding:4px;width:100%;font-size:14px}.search button{min-height:44px}
+.title{margin-top:22px}h2{font-size:26px}.filters{padding:12px 0 16px;gap:5px}.filters button{padding:8px 11px;min-height:44px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.tile{box-shadow:0 2px 10px #1738300a}.tile svg{aspect-ratio:1.13}.desc{padding:12px}.desc b{font-size:19px}.desc{font-size:13px}.tag{font-size:9px}
+.heart{top:7px;right:6px;width:44px;height:44px;padding:0}
+nav{display:flex;position:fixed;bottom:0;width:min(430px,100%);left:50%;transform:translateX(-50%);background:white;box-shadow:0 -5px 24px #153e3512;padding:8px 4px max(9px,env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;display:grid;justify-items:center;gap:4px;font-size:11px;padding:4px;color:#64776f}
+nav svg{height:23px;width:23px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=true]{color:#0c5245;font-weight:800}
+nav button:nth-child(3) svg{background:#105447;color:white;width:46px;height:46px;border-radius:50%;padding:10px;margin-top:-23px;box-shadow:0 0 0 5px white}
+dialog{margin:auto auto 0;border-radius:24px 24px 0 0;width:min(100%,430px);padding-bottom:env(safe-area-inset-bottom)}
+dialog button{min-height:44px}dialog h2{margin:10px 0}
+.B .content{display:flex;flex-direction:column}.B .map{order:-1;min-height:340px}.B .grid{max-height:none;display:block}.B .hero h1{display:none}.B .solid,.B .active{background:#12483e}.B .map button{padding:10px 7px;font-size:11px}
+#account{display:block;margin-top:0}#scene div{display:none}#scene svg{height:125px;min-height:0}#account form{padding:24px 0}#account h1{font-size:32px}
+.empty{grid-column:1/-1;padding:25px;text-align:center}#backHome{font-size:12px}
+@media(max-width:365px){.filters button{padding:7px}.desc b{font-size:16px}}
+</style>
+<nav aria-label="Main"></nav>
+<script>
+const icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21','M12 4V20M4 12H20','M12 21L3 12C-2 4 8 0 12 7C16 0 26 4 21 12Z','M16 7A4 4 0 1 0 8 7A4 4 0 1 0 16 7M4 21A8 7 0 0 1 20 21']
+$('nav').innerHTML=icons.map((x,i)=>'<button onclick="visit('+i+')"><svg viewBox="0 0 24 24"><path d="'+x+'"/></svg>'+['Home','Explore','Import','Saved','Me'][i]+'</button>').join('')
+$('header').insertAdjacentHTML('beforeend','<span id="city">Siem Reap · KH</span>')
+function sheet(html){d.innerHTML='<div class=desc>'+html+' <button onclick="d.close()">Close</button></div>';d.showModal()}
+function visit(i){
+if(i===2)return sheet('<span class=tag>IMPORT PREVIEW</span><h2>Find a place from a video</h2><p>Try a sample travel clip about Phnom Kulen. This demo uses a preset match and does not process video.</p><button class=solid onclick="detail(1)">See sample match</button>')
+if(i===4){if(!signed)return goAuth('login');return sheet('<h2>Demo profile</h2><p>This demo keeps places in this browser only.</p><button class=solid onclick="signed=false;d.close();visit(0)">Log out</button>')}
+only=i===3;cat='All';q.value='';mode(i===1?1:0)
+document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-current',i===j))
+}
+function syncNav(){let auth=!$('#account').hidden;$('nav').hidden=auth;$('#city').hidden=auth;if(!auth)draw()}
+addEventListener('hashchange',syncNav);syncNav();visit(0)
+</script>
+</html>

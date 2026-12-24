@@ -1,0 +1,56 @@
+[
+  {
+    "id": "angkor-wat",
+    "name": "Angkor Wat",
+    "km": "អង្គរវត្ត",
+    "category": "Temples",
+    "description": "Watch the temple towers emerge above the reflecting pool. Allow time to explore the galleries on foot.",
+    "lng": 103.867,
+    "lat": 13.4125
+  },
+  {
+    "id": "phnom-kulen",
+    "name": "Phnom Kulen",
+    "km": "ភ្នំគូលែន",
+    "category": "Nature",
+    "description": "Follow the forest path to the waterfalls. Check trail conditions before leaving town.",
+    "lng": 104.111,
+    "lat": 13.568
+  },
+  {
+    "id": "kampong-phluk",
+    "name": "Kampong Phluk",
+    "km": "កំពង់ភ្លុក",
+    "category": "Villages",
+    "description": "See stilt houses along the water near Tonlé Sap. The landscape changes with the seasons.",
+    "lng": 104.003,
+    "lat": 13.205
+  },
+  {
+    "id": "ta-prohm",
+    "name": "Ta Prohm",
+    "km": "តាព្រហ្ម",
+    "category": "Temples",
+    "description": "Look for roots wrapping around the stone galleries. Stay on the marked paths.",
+    "lng": 103.889,
+    "lat": 13.435
+  },
+  {
+    "id": "tonle-sap",
+    "name": "Tonlé Sap",
+    "km": "ទន្លេសាប",
+    "category": "Nature",
+    "description": "Explore the lakeshore in the soft light of late afternoon.",
+    "lng": 103.819,
+    "lat": 13.239
+  },
+  {
+    "id": "bayon",
+    "name": "Bayon",
+    "km": "បាយ័ន",
+    "category": "Temples",
+    "description": "Walk among the carved stone faces in the heart of Angkor Thom.",
+    "lng": 103.859,
+    "lat": 13.441
+  }
+]

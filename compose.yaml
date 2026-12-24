@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: roam
+      POSTGRES_USER: roam
+      POSTGRES_PASSWORD: ${ROAM_DB_PASSWORD:?Set a local database password}
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - places:/var/lib/postgresql/data
+      - ./api/src/main/resources/places.json:/seed.json:ro
+      - ./init.sql:/docker-entrypoint-initdb.d/20-places.sql:ro
+volumes:
+  places:

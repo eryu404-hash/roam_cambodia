@@ -1,0 +1,16 @@
+node_modules/
+.next/
+target/
+.env*
+*.log
+.DS_Store
+web/public/maplibre/
+
+media/.venv/
+media/models/
+__pycache__/
+media/.py311/
+media/.py39-old/
+media/approved/*.txt
+media/.venv
+media/.venv

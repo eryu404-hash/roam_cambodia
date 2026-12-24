@@ -1,0 +1,66 @@
+# Roam Cambodia implementation and support
+
+Current application: [Next.js and Spring Boot discovery](2026-12-19-discovery.md). See [setup](../README.md).
+
+## Archived HTML prototypes
+
+## Run the correct version
+
+Open [Roam Mobile](Roam-Mobile.html) for the current guest-first flow. The [earlier comparison](Siem-Reap.html) has Journal, Map and Stories modes. Its bookmarks are memory-only. See [mobile design decisions](Mobile-Design.md) for the rationale.
+
+Both files contain their own CSS, JavaScript, sample data and SVG illustrations. No build or database is required. For reproducible browser storage, run the following from the workspace root with Python 3 and the port available.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory outputs
+```
+
+Open [the local mobile page](http://127.0.0.1:8000/Roam-Mobile.html). Stop the server with Ctrl+C. This serves the outputs directory locally. The previous temporary preview on port 64008 may have expired. Bookmarks from another origin will not appear here.
+
+## Implementation map
+
+| User action | Where to look in Roam-Mobile.html | Expected behavior and tradeoff |
+|---|---|---|
+| Browse and search | places, art(), draw() | Six sample entries supply English names, Khmer names and categories. Search matches substrings. There is no translation or alias lookup. Inline artwork keeps the preview self-contained. |
+| Navigate and filter | visit(), mode(), draw() | Home and Explore reuse the same entries. Switching sections resets search and category. Saved restricts results to bookmarks. |
+| Open a place | detail(), dialog styles | Cards and map buttons open the same bottom sheet. The map uses illustrative positions and cannot provide directions. |
+| Save as a guest | toggleSave(), storeGuest(), guestKey | A Set tracks indexes in memory. Storage holds a JSON array of English names under `roam.guest.places.v1`. Reload matches names to sample entries. This avoids account setup but renaming a place can break matching. Use stable IDs and a migration before changing the data model. |
+| Try Import | visit(2), sheet(), detail(1) | The sample always opens Phnom Kulen. Reordering the dataset can change this match. There is no video request or extraction. |
+| Open Me or sync | visit(4), showAuth(), syncNav(), authForm submit handler | Hash routes select login or registration. Sample submission changes an in-memory flag. Reload ends the demo session. No credentials are sent or accounts created. Bookmarks remain shared within this browser profile and origin. |
+
+## Troubleshooting
+
+| Symptom | Check first | Safe recovery and verification |
+|---|---|---|
+| Preview link refuses connection | Check the server is running and the URL uses the same host and port. | Start the local server above. Confirm Home shows six places. |
+| Bookmarks disappear | Check the file version, browser profile, origin, storage permissions and the message on Saved. Inspect the storage key read-only in browser developer tools. | Return to the original profile and origin. Session-only mode cannot survive reload. Save one test place, reload, confirm it remains, then undo only the test save. |
+| Saved list changes after editing sample data | Compare stored names with current English names. | Preserve the original data. Restore the matching name or test a migration on a copy. Never clear all browser storage to troubleshoot. |
+| Search returns nothing | Check category, spelling and whether Saved is active. | Open Home, choose All and search for ភ្នំ. Expect Phnom Kulen. |
+| Login succeeds but another phone is empty | Check whether this is still the HTML demo. | Cross-device sync is simulated. Return to the original browser. Do not request a real password. |
+| Map, import or login appears inaccurate | Check the implementation map above. | Use a sample match and sample credentials. Live routing, extraction, accounts and cloud sync require future implementation. |
+
+## Change history
+
+- **2026-12-16 — Discovery and account mockups.** Compared three layouts and added simulated login, registration and logout. Browser checks covered switching designs with a saved place and submitting sample credentials.
+- **2026-12-16 — Mobile-first navigation.** Added Home, Explore, Import, Saved and Me. Browser checks covered saving, opening Saved and viewing the preset Phnom Kulen match.
+- **2026-12-16 — Guest persistence.** Memory-only bookmarks were lost on reload. Added browser storage with an in-memory fallback. Saved Angkor Wat, reloaded, verified it appeared under Saved and removed the test bookmark. Previously lost in-memory saves cannot be recovered.
+- **2026-12-19 — Support documentation.** Added this index, the [change template](Change-Template.md) and the workspace documentation rule. No application behavior changed. Reviewed source references and local links. The new server instructions and storage-denied fallback have not been tested in this review.
+
+For future changes, copy the template into a dated Markdown note and link it here. Update the implementation map and troubleshooting steps when behavior changes.
+
+- **2026-12-19 — [Discovery application](2026-12-19-discovery.md).** First API-backed website in the Project folder.
+
+- **2026-12-19 — [Caption-assisted import](2026-12-19-import.md).** Replaces the preset result in the website.
+
+- **2026-12-19 — [Local video analysis](2026-12-19-local-video.md).** FFmpeg, bilingual OCR and experimental Whisper transcription.
+
+- **2026-12-19 — [Place-name recognition and TikTok preview](2026-12-19-place-names.md).** Includes previous failure and retest.
+
+- [TikTok transcript lookup and filtered map](link-map.md) — local sources, limitations and regression test.
+
+- [Opt-in tab audio](tab-audio.md) — capture lifecycle, local transcription and verification limits.
+
+- [TikTok provider feasibility](provider-test.md) — offline tests and opt-in live probe.
+
+- 2026-12-24 — [Website transcript lookup and verified map flow](provider-test.md#website-integration--2026-12-24).
+
+- [December 24 transcript error diagnosis and retry](provider-test.md)

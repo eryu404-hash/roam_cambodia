@@ -1,0 +1,36 @@
+import {mkdtemp,rm,writeFile} from 'node:fs/promises'
+import {execFile} from 'node:child_process'
+import {tmpdir} from 'node:os'
+import {join,resolve} from 'node:path'
+import {promisify} from 'node:util'
+
+const limit=15*1024*1024
+let busy=false
+const error=(message:string,status:number)=>Response.json({error:message},{status})
+
+export async function POST(req:Request){
+  const origin=req.headers.get('origin')
+  if(!origin || !/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin) ||
+    new URL(origin).host!==req.headers.get('host') || req.headers.get('x-roam-clip')!=='local')
+    return error('Use this feature on the local website.',403)
+  const size=Number(req.headers.get('content-length'))
+  if(!size || size>limit || !req.body)return error('Choose a video up to 15 MB.',413)
+  if(busy)return error('A clip is already being processed. Try again shortly.',429)
+  busy=true
+  let dir=''
+  try{
+    dir=await mkdtemp(join(tmpdir(),'roam-clip-'))
+    const bytes=await req.arrayBuffer()
+    if(bytes.byteLength!==size)return error('Incomplete clip.',400)
+    await writeFile(join(dir,'clip'),new Uint8Array(bytes))
+    const root=resolve(process.cwd(),'../media')
+    const {stdout}=await promisify(execFile)(join(root,'.venv/bin/python'),[join(root,'analyze.py'),dir,req.headers.get('x-roam-source')==='tab'?'tab':'clip'],{timeout:175000})
+    const result=JSON.parse(stdout)
+    return Response.json(result,{status:result.error?422:200})
+  }catch{
+    return error('Local media tools unavailable. Use the manual caption instead.',503)
+  }finally{
+    busy=false
+    if(dir)await rm(dir,{recursive:true,force:true})
+  }
+}
