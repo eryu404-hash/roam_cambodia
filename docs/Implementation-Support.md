@@ -4,9 +4,9 @@ Current application: [Next.js and Spring Boot discovery](2026-12-19-discovery.md
 
 ## Archived HTML prototypes
 
-## Run the correct version
+### Run the archived prototypes
 
-Open [Roam Mobile](Roam-Mobile.html) for the current guest-first flow. The [earlier comparison](Siem-Reap.html) has Journal, Map and Stories modes. Its bookmarks are memory-only. See [mobile design decisions](Mobile-Design.md) for the rationale.
+Open [Roam Mobile](Roam-Mobile.html) for the original guest-first design. The [earlier comparison](Siem-Reap.html) has Journal, Map and Stories modes. Its bookmarks are memory-only. See [mobile design decisions](Mobile-Design.md) for the rationale.
 
 Both files contain their own CSS, JavaScript, sample data and SVG illustrations. No build or database is required. For reproducible browser storage, run the following from the workspace root with Python 3 and the port available.
 
@@ -64,3 +64,5 @@ For future changes, copy the template into a dated Markdown note and link it her
 - 2026-12-24 — [Website transcript lookup and verified map flow](provider-test.md#website-integration--2026-12-24).
 
 - [December 24 transcript error diagnosis and retry](provider-test.md)
+
+- 2026-12-26 — Refreshed [website setup and TikTok import instructions](../README.md). All 15 unit tests passed.

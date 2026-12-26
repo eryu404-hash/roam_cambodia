@@ -85,3 +85,5 @@ Full TikTok URLs now check operator-approved transcripts by ID. See docs/link-ma
 Optional desktop tab-audio workflow added under TikTok preview. See docs/tab-audio.md. Live browser capture still requires user testing.
 
 2026-12-24 · See docs/provider-test.md. Browser link-only test returned Angkor Wat with a working pin and street tiles. Six-place sample catalog. Wider accuracy and commercial permission review pending.
+
+2026-12-26 · The second live TikTok test matched Bayon. The provider timeout and error-handling regression checks are documented in docs/provider-test.md. All 15 unit tests passed.

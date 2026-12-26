@@ -21,6 +21,12 @@ npm run dev
 
 Open [Roam](http://127.0.0.1:3000). Stop each process with Ctrl+C. Run `npm run build` in web with the development server stopped to verify a production build. The web app proxies the single places endpoint to port 8080. The default source is api/src/main/resources/places.json.
 
+## Find places from a TikTok link
+
+Set `SUPADATA_API_KEY` in `web/.env.local` and restart Next.js. In Import, paste a full TikTok post URL, leave the caption blank and select **Find destinations**. Roam checks for an approved local transcript first, then requests existing captions through Supadata. Provider lookups can consume credits. Matching uses English names, Khmer names and aliases for six sample destinations. Select a suggested pin to review its details.
+
+Browser tests matched Angkor Wat and Bayon in two different posts. Videos without usable captions can use the manual caption or local video workflow. For provider errors and reproduction steps see the [transcript support notes](docs/provider-test.md).
+
 ## Optional PostGIS
 
 Start Docker Desktop with Linux amd64 support. Set ROAM_DB_PASSWORD in the shell to a new development-only password. Do not commit it. Stop the API and run from the project root.
@@ -39,6 +45,3 @@ The password must be exported for both commands. The database is local developme
 See [implementation history](docs/Implementation-Support.md), [first working slice](docs/2026-12-19-discovery.md) and [documentation template](docs/Change-Template.md). Archived HTML files are standalone prototypes.
 
 For optional local video analysis, see [setup and troubleshooting](docs/2026-12-19-local-video.md).
-# roam_cambodia
-# roam_cambodia
-# roam_cambodia
