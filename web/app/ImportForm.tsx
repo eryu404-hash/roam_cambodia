@@ -66,7 +66,7 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
   if(!caption.trim())return setMessage('Use a full TikTok video link or enter place names.')
   const found=mentions(places,caption)
   setResults(found)
-  setMessage(found.length?'Possible matches · Select a place to check it.':'No matches in the sample catalog. Try a full place name in English or Khmer.')
+  setMessage(found.length?'Possible matches · Select a place to check it.':'No local match. No pin added. Try a full place name in English or Khmer.')
  }
  return <section className="import">
  <small>Import</small><h2>Find destinations</h2>
@@ -85,7 +85,7 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
  </form>
  <div role="status">{message}</div>
  {results.length>0&&<button className="pill" onClick={()=>showMap(results)}>Show matches on map</button>}
- {results.map(p=><button className="match" key={p.id} onClick={()=>select(p)}>{p.name} · {p.km} ↗</button>)}
+ {results.map(p=><button className="match" key={p.id} onClick={()=>select(p)}>{p.name} {p.km} {p.id.startsWith('osm-')&&p.lat.toFixed(5)+', '+p.lng.toFixed(5)} ↗</button>)}
  <details><summary>Analyze a local video</summary>
  <input aria-label="Choose a local video" disabled={busy} type="file" accept="video/mp4,video/quicktime,video/webm" onChange={e=>{const file=e.target.files?.[0];clear();setReport('');setClip(undefined);setPreview('');if(!file)return;if(file.size>15*1024*1024)return setReport('Choose a video up to 15 MB.');setClip(file);setPreview(URL.createObjectURL(file))}}/>
  {preview&&<video controls playsInline src={preview}/>}

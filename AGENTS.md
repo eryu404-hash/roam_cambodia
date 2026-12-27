@@ -87,3 +87,7 @@ Optional desktop tab-audio workflow added under TikTok preview. See docs/tab-aud
 2026-12-24 · See docs/provider-test.md. Browser link-only test returned Angkor Wat with a working pin and street tiles. Six-place sample catalog. Wider accuracy and commercial permission review pending.
 
 2026-12-26 · The second live TikTok test matched Bayon. The provider timeout and error-handling regression checks are documented in docs/provider-test.md. All 15 unit tests passed.
+
+2026-12-27 · [Venue matching and security](docs/venue-review.md) covers 959 additional OSM records for import. Keep services local. Interactive branch review and live accuracy checks remain open.
+
+2026-12-27 · [Local credentials](docs/local-secrets.md) stay out of Git. Keep shared Spring properties free of secrets.
