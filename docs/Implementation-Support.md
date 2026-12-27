@@ -70,3 +70,5 @@ For future changes, copy the template into a dated Markdown note and link it her
 - 2026-12-27 — [Venue matching, branch review and request safeguards](venue-review.md).
 
 - 2026-12-27 — [Local Spring settings and credential exclusions](local-secrets.md).
+
+- 2026-12-27 — [Regional matches and unfamiliar name review](regional-matching.md).

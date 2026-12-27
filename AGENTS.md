@@ -91,3 +91,5 @@ Optional desktop tab-audio workflow added under TikTok preview. See docs/tab-aud
 2026-12-27 · [Venue matching and security](docs/venue-review.md) covers 959 additional OSM records for import. Keep services local. Interactive branch review and live accuracy checks remain open.
 
 2026-12-27 · [Local credentials](docs/local-secrets.md) stay out of Git. Keep shared Spring properties free of secrets.
+
+2026-12-27 · [Regional destination review](docs/regional-matching.md) covers 1,540 records and optional extraction settings. Browser branch selection passed. Live model and generated speech checks remain open.

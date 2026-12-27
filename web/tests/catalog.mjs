@@ -33,10 +33,27 @@ test('missing local names never match arbitrary captions',()=>{
 })
 test('duplicate business names require branch selection',()=>{
  const groups=groupMatches(mentions(venues,'Today at Jungle Burger'))
- assert.ok(groups.some(g=>g.length>1&&g[0].name==='Jungle Burger'))
+ assert.ok(groups.some(g=>g.length===2&&g[0].name==='Jungle Burger'))
 })
 test('ordinary speech does not pin a single-word business',()=>{
  assert.deepEqual(mentions(venues,'Go upstairs and look for the brown ducks'),[])
  assert.ok(mentions(venues,'UP2U Guesthouse').some(p=>p.id==='osm-node-312076011'))
  assert.ok(mentions(venues,'ផ្ទះសំណាក់ យូភីធូយូ').some(p=>p.id==='osm-node-312076011'))
+})
+import {nameHints} from '../app/catalog.ts'
+const all=[...places,...venues,...JSON.parse(readFileSync('app/sites.json'))]
+test('regional Khmer and phonetic variants keep matching evidence',()=>{
+ assert.equal(new Set(all.map(p=>p.id)).size,all.length)
+ for(const phrase of ['Banteay Srey','ប្រាសាទបន្ទាយស្រី','បន្ទាយស្រី']){
+  const matches=mentions(all,phrase)
+  assert.deepEqual(matches.map(p=>p.name),['Banteay Srei Temple'])
+  assert.ok(matches[0].evidence.includes(phrase))
+ }
+ assert.deepEqual(mentions(all,'Angkor Wat and Bayon').map(p=>p.id),['angkor-wat','bayon'])
+})
+test('unrecognized mentions are suggestions only, even with fabricated model output',()=>{
+ const text='Visit Angkor Wat then go to Lotus Moon Cafe 📍ភ្នំសាកល្បង'
+ const matches=mentions(all,text)
+ assert.deepEqual(matches.map(p=>p.id),['angkor-wat'])
+ assert.deepEqual(nameHints(text,matches,['Fake Place','<script>','Lotus Moon Cafe']),['Lotus Moon Cafe','ភ្នំសាកល្បង'])
 })

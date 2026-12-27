@@ -1,15 +1,21 @@
+import sites from '../../sites.json'
+import {localNames} from '../../../server/local-names.mjs'
 import venues from '../../venues.json'
 import {transcript,lookupFailure} from '../../../server/transcript.mjs'
-import {mentions,tiktokPlayer,type Place} from '../../catalog'
+import {nameHints,mentions,tiktokPlayer,type Place} from '../../catalog'
 let requests:number[]=[]
-const pending=new Map<string,Promise<string[]>>()
-const cache=new Map<string,{ids:string[],expires:number}>()
+type Result={ids:string[],evidence:Record<string,string|undefined>,hints:string[]}
+const pending=new Map<string,Promise<Result>>()
+const cache=new Map<string,{result:Result,expires:number}>()
 async function find(url:string){
  const response=await fetch('http://127.0.0.1:8080/api/v1/places',{cache:'no-store',signal:AbortSignal.timeout(8000)}).catch(()=>null)
  if(!response?.ok)throw Error('Catalog unavailable')
  const places:Place[]=await response.json()
- const {text}=await transcript(url,process.env.SUPADATA_API_KEY)
- return mentions([...places,...venues],text).map(p=>p.id)
+ const mode=process.env.ROAM_AUTO_SPEECH==='true'?'auto':'native'
+ const {text}=await transcript(url,process.env.SUPADATA_API_KEY,mode)
+ const matches=mentions([...places,...venues,...sites],text)
+ const extra=await localNames(text,process.env.ROAM_LOCAL_MODEL)
+ return {ids:matches.map(p=>p.id),evidence:Object.fromEntries(matches.map(p=>[p.id,p.evidence])),hints:nameHints(text,matches,extra)}
 }
 export async function POST(req:Request){
  const origin=req.headers.get('origin')
@@ -24,7 +30,7 @@ export async function POST(req:Request){
  const player=typeof body?.url==='string'&&tiktokPlayer(body.url)
  if(!player)return Response.json({error:'Enter a full TikTok video URL.'},{status:400})
  const hit=cache.get(player)
- if(hit&&hit.expires>Date.now())return Response.json({ids:hit.ids})
+ if(hit&&hit.expires>Date.now())return Response.json(hit.result)
  try{
   if(!pending.has(player)){
    const now=Date.now()
@@ -35,10 +41,10 @@ export async function POST(req:Request){
   }
   const task=pending.get(player)??find(body.url)
   pending.set(player,task)
-  const ids=await task
+  const result=await task
   if(cache.size>=100)cache.delete(cache.keys().next().value!)
-  cache.set(player,{ids,expires:Date.now()+3600000})
-  return Response.json({ids})
+  cache.set(player,{result,expires:Date.now()+3600000})
+  return Response.json(result)
  }catch(e){
   const [status,error]=lookupFailure(e)
   return Response.json({error},{status:Number(status)})

@@ -1,0 +1,5177 @@
+[
+ {
+  "id": "osm-node-539342704",
+  "name": "Wat Neam Rub",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4945849,
+  "lng": 103.7796764,
+  "description": "OpenStreetMap · Siem Reap region · 13.49458, 103.77968"
+ },
+ {
+  "id": "osm-node-539342708",
+  "name": "Wat Lavea",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4851778,
+  "lng": 103.7155319,
+  "description": "OpenStreetMap · Siem Reap region · 13.48518, 103.71553"
+ },
+ {
+  "id": "osm-node-539342713",
+  "name": "Wat Slat Rum Chey",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5406484,
+  "lng": 103.8143575,
+  "description": "OpenStreetMap · Siem Reap region · 13.54065, 103.81436"
+ },
+ {
+  "id": "osm-node-539342726",
+  "name": "Wat Kdei Run",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.6246209,
+  "lng": 103.622202,
+  "description": "OpenStreetMap · Siem Reap region · 13.62462, 103.62220"
+ },
+ {
+  "id": "osm-node-539342737",
+  "name": "Spean Preah Chang-ae (Ancient Bridge)",
+  "km": "ស្ពានព្រះចង្អែរ",
+  "category": "Landmarks",
+  "lat": 13.74088,
+  "lng": 103.648875,
+  "description": "OpenStreetMap · Siem Reap region · 13.74088, 103.64888"
+ },
+ {
+  "id": "osm-node-539342747",
+  "name": "Wat Svay Sor",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.7984531,
+  "lng": 103.7509964,
+  "description": "OpenStreetMap · Siem Reap region · 13.79845, 103.75100"
+ },
+ {
+  "id": "osm-node-539342749",
+  "name": "Wat Prasat",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.8395718,
+  "lng": 103.7812317,
+  "description": "OpenStreetMap · Siem Reap region · 13.83957, 103.78123"
+ },
+ {
+  "id": "osm-node-539342756",
+  "name": "Svay Chum Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.7005129,
+  "lng": 103.6739818,
+  "description": "OpenStreetMap · Siem Reap region · 13.70051, 103.67398"
+ },
+ {
+  "id": "osm-node-539342759",
+  "name": "Wat Bott",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.7350397,
+  "lng": 103.6675307,
+  "description": "OpenStreetMap · Siem Reap region · 13.73504, 103.66753"
+ },
+ {
+  "id": "osm-node-539342767",
+  "name": "Wat Damnak",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.6897756,
+  "lng": 103.7658029,
+  "description": "OpenStreetMap · Siem Reap region · 13.68978, 103.76580"
+ },
+ {
+  "id": "osm-node-539342782",
+  "name": "Wat Prasat Thnung",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.6528501,
+  "lng": 103.6798118,
+  "description": "OpenStreetMap · Siem Reap region · 13.65285, 103.67981"
+ },
+ {
+  "id": "osm-node-539342806",
+  "name": "Prasat Khu",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.6721247,
+  "lng": 103.7405293,
+  "description": "OpenStreetMap · Siem Reap region · 13.67212, 103.74053"
+ },
+ {
+  "id": "osm-node-539342814",
+  "name": "Prasat Trav",
+  "km": "ប្រាសាទត្រាវ",
+  "category": "Temples",
+  "lat": 13.7064463,
+  "lng": 103.7422354,
+  "description": "OpenStreetMap · Siem Reap region · 13.70645, 103.74224"
+ },
+ {
+  "id": "osm-node-539342820",
+  "name": "Asrom Lokta Esei",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4881863,
+  "lng": 103.8597819,
+  "description": "OpenStreetMap · Siem Reap region · 13.48819, 103.85978"
+ },
+ {
+  "id": "osm-node-539342825",
+  "name": "Tuol Prasat Srah Kou",
+  "km": "ទួលប្រាសាទស្រះគូ",
+  "category": "Temples",
+  "lat": 13.4560173,
+  "lng": 103.7633694,
+  "description": "OpenStreetMap · Siem Reap region · 13.45602, 103.76337"
+ },
+ {
+  "id": "osm-node-539342843",
+  "name": "Wat Prei Preah",
+  "km": "វត្តព្រៃព្រះ",
+  "category": "Temples",
+  "lat": 13.587529,
+  "lng": 103.8681252,
+  "description": "OpenStreetMap · Siem Reap region · 13.58753, 103.86813"
+ },
+ {
+  "id": "osm-node-539342844",
+  "name": "Wat Saborisaram",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5567977,
+  "lng": 103.8839069,
+  "description": "OpenStreetMap · Siem Reap region · 13.55680, 103.88391"
+ },
+ {
+  "id": "osm-node-539342850",
+  "name": "Prasat Char",
+  "km": "ប្រាសាទចារ",
+  "category": "Temples",
+  "lat": 13.4776204,
+  "lng": 103.8048891,
+  "description": "OpenStreetMap · Siem Reap region · 13.47762, 103.80489"
+ },
+ {
+  "id": "osm-node-539342854",
+  "name": "Chan Ta Oun temple",
+  "km": "ប្រាសាទព្រៃប្រាសាទ",
+  "category": "Temples",
+  "lat": 13.4602112,
+  "lng": 103.8412686,
+  "description": "OpenStreetMap · Siem Reap region · 13.46021, 103.84127"
+ },
+ {
+  "id": "osm-node-539342856",
+  "name": "Wat Visotthimok",
+  "km": "វត្តវិសុទ្ធិមគ្គ",
+  "category": "Temples",
+  "lat": 13.5300624,
+  "lng": 103.8642311,
+  "description": "OpenStreetMap · Siem Reap region · 13.53006, 103.86423"
+ },
+ {
+  "id": "osm-node-567307595",
+  "name": "Lbek Vari Poa Rangsey Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4344385,
+  "lng": 103.724278,
+  "description": "OpenStreetMap · Siem Reap region · 13.43444, 103.72428"
+ },
+ {
+  "id": "osm-node-567307823",
+  "name": "Amvat Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4453862,
+  "lng": 103.7168073,
+  "description": "OpenStreetMap · Siem Reap region · 13.44539, 103.71681"
+ },
+ {
+  "id": "osm-node-567322359",
+  "name": "Sama Thithan Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3692071,
+  "lng": 103.7257061,
+  "description": "OpenStreetMap · Siem Reap region · 13.36921, 103.72571"
+ },
+ {
+  "id": "osm-node-567323386",
+  "name": "Am Pil Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4065416,
+  "lng": 103.7313749,
+  "description": "OpenStreetMap · Siem Reap region · 13.40654, 103.73137"
+ },
+ {
+  "id": "osm-node-568938665",
+  "name": "Phnom Krom",
+  "km": "ភ្នំក្រោម",
+  "category": "Nature",
+  "lat": 13.2859927,
+  "lng": 103.8122464,
+  "description": "OpenStreetMap · Siem Reap region · 13.28599, 103.81225"
+ },
+ {
+  "id": "osm-node-568954785",
+  "name": "Atvear Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3240288,
+  "lng": 103.8415178,
+  "description": "OpenStreetMap · Siem Reap region · 13.32403, 103.84152"
+ },
+ {
+  "id": "osm-node-569030639",
+  "name": "Roka Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3126715,
+  "lng": 103.9949322,
+  "description": "OpenStreetMap · Siem Reap region · 13.31267, 103.99493"
+ },
+ {
+  "id": "osm-node-569032615",
+  "name": "Khsach Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.2934602,
+  "lng": 104.0568993,
+  "description": "OpenStreetMap · Siem Reap region · 13.29346, 104.05690"
+ },
+ {
+  "id": "osm-node-569851522",
+  "name": "Prasat Bantey Srey",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.2540929,
+  "lng": 104.120144,
+  "description": "OpenStreetMap · Siem Reap region · 13.25409, 104.12014"
+ },
+ {
+  "id": "osm-node-569858310",
+  "name": "Koh Koun Sat Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3200719,
+  "lng": 104.0655244,
+  "description": "OpenStreetMap · Siem Reap region · 13.32007, 104.06552"
+ },
+ {
+  "id": "osm-node-569859877",
+  "name": "Preah Bat 4 San Than Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.436264,
+  "lng": 104.140226,
+  "description": "OpenStreetMap · Siem Reap region · 13.43626, 104.14023"
+ },
+ {
+  "id": "osm-node-569860784",
+  "name": "Sam Yot Temple",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4538199,
+  "lng": 104.1888726,
+  "description": "OpenStreetMap · Siem Reap region · 13.45382, 104.18887"
+ },
+ {
+  "id": "osm-node-569875934",
+  "name": "Sovan Preaksakorki Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3546146,
+  "lng": 104.0359296,
+  "description": "OpenStreetMap · Siem Reap region · 13.35461, 104.03593"
+ },
+ {
+  "id": "osm-node-569877070",
+  "name": "Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4695227,
+  "lng": 104.0652842,
+  "description": "OpenStreetMap · Siem Reap region · 13.46952, 104.06528"
+ },
+ {
+  "id": "osm-node-569877406",
+  "name": "Prasat Prom Teous",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5598202,
+  "lng": 104.0701198,
+  "description": "OpenStreetMap · Siem Reap region · 13.55982, 104.07012"
+ },
+ {
+  "id": "osm-node-569878842",
+  "name": "Wat Kok Chan",
+  "km": "វត្តគោកចាន់",
+  "category": "Temples",
+  "lat": 13.3899811,
+  "lng": 103.9237885,
+  "description": "OpenStreetMap · Siem Reap region · 13.38998, 103.92379"
+ },
+ {
+  "id": "osm-node-569879861",
+  "name": "Phnom Teap Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5172018,
+  "lng": 103.9981547,
+  "description": "OpenStreetMap · Siem Reap region · 13.51720, 103.99815"
+ },
+ {
+  "id": "osm-node-569880079",
+  "name": "Banteaysrey Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5452841,
+  "lng": 104.0024907,
+  "description": "OpenStreetMap · Siem Reap region · 13.54528, 104.00249"
+ },
+ {
+  "id": "osm-node-569880168",
+  "name": "Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5770607,
+  "lng": 103.9816581,
+  "description": "OpenStreetMap · Siem Reap region · 13.57706, 103.98166"
+ },
+ {
+  "id": "osm-node-569882995",
+  "name": "Tor temple",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4562362,
+  "lng": 103.955422,
+  "description": "OpenStreetMap · Siem Reap region · 13.45624, 103.95542"
+ },
+ {
+  "id": "osm-node-569883210",
+  "name": "Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.461475,
+  "lng": 103.9932322,
+  "description": "OpenStreetMap · Siem Reap region · 13.46148, 103.99323"
+ },
+ {
+  "id": "osm-node-570459800",
+  "name": "Prasat Patri",
+  "km": "ប្រាសាទប៉ាទ្រី",
+  "category": "Temples",
+  "lat": 13.3781201,
+  "lng": 103.8332483,
+  "description": "OpenStreetMap · Siem Reap region · 13.37812, 103.83325"
+ },
+ {
+  "id": "osm-node-570459923",
+  "name": "Prasat Kandal Reach",
+  "km": "ប្រាសាទកណ្តាលរាជ",
+  "category": "Temples",
+  "lat": 13.3756445,
+  "lng": 103.8469956,
+  "description": "OpenStreetMap · Siem Reap region · 13.37564, 103.84700"
+ },
+ {
+  "id": "osm-node-570459929",
+  "name": "Kok Chork temple",
+  "km": "ប្រាសាទគោកចក",
+  "category": "Temples",
+  "lat": 13.3873543,
+  "lng": 103.8462496,
+  "description": "OpenStreetMap · Siem Reap region · 13.38735, 103.84625"
+ },
+ {
+  "id": "osm-node-570488578",
+  "name": "វត្តព្រះអង្គតាំងទូក",
+  "km": "វត្តព្រះអង្គតាំងទូក",
+  "category": "Temples",
+  "lat": 13.4467444,
+  "lng": 103.863871,
+  "description": "OpenStreetMap · Siem Reap region · 13.44674, 103.86387"
+ },
+ {
+  "id": "osm-node-570488582",
+  "name": "Phnom Run temple",
+  "km": "ប្រាសាទភ្នំរុង",
+  "category": "Temples",
+  "lat": 13.4504192,
+  "lng": 103.7709677,
+  "description": "OpenStreetMap · Siem Reap region · 13.45042, 103.77097"
+ },
+ {
+  "id": "osm-node-570496913",
+  "name": "Spean Thmor bridge",
+  "km": "ស្ពានថ្ម",
+  "category": "Landmarks",
+  "lat": 13.4462131,
+  "lng": 103.8796009,
+  "description": "OpenStreetMap · Siem Reap region · 13.44621, 103.87960"
+ },
+ {
+  "id": "osm-node-570496918",
+  "name": "Kok Po temple",
+  "km": "ប្រាសាទគោកពោធិ៍",
+  "category": "Temples",
+  "lat": 13.465779,
+  "lng": 103.7756731,
+  "description": "OpenStreetMap · Siem Reap region · 13.46578, 103.77567"
+ },
+ {
+  "id": "osm-node-642009938",
+  "name": "Preah Ong Thom Pagoda",
+  "km": "ព្រះអុង់ធំវត្ត",
+  "category": "Temples",
+  "lat": 13.5638231,
+  "lng": 104.1111907,
+  "description": "OpenStreetMap · Siem Reap region · 13.56382, 104.11119"
+ },
+ {
+  "id": "osm-node-642009944",
+  "name": "One thousand Lingas",
+  "km": "ក្បាលស្ពាន",
+  "category": "Landmarks",
+  "lat": 13.5648318,
+  "lng": 104.101851,
+  "description": "OpenStreetMap · Siem Reap region · 13.56483, 104.10185"
+ },
+ {
+  "id": "osm-node-999293694",
+  "name": "Phnom Kulen Waterfall (2nd stage, big)",
+  "km": "",
+  "category": "Nature",
+  "lat": 13.569114,
+  "lng": 104.1083175,
+  "description": "OpenStreetMap · Siem Reap region · 13.56911, 104.10832"
+ },
+ {
+  "id": "osm-node-1058915831",
+  "name": "Landmine Museum",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.5395683,
+  "lng": 103.9457988,
+  "description": "OpenStreetMap · Siem Reap region · 13.53957, 103.94580"
+ },
+ {
+  "id": "osm-node-1058989401",
+  "name": "Phnom Chheh Veaek",
+  "km": "",
+  "category": "Nature",
+  "lat": 13.6662736,
+  "lng": 104.0713865,
+  "description": "OpenStreetMap · Siem Reap region · 13.66627, 104.07139"
+ },
+ {
+  "id": "osm-node-1058989403",
+  "name": "Mount Dei",
+  "km": "",
+  "category": "Nature",
+  "lat": 13.5966341,
+  "lng": 103.9838516,
+  "description": "OpenStreetMap · Siem Reap region · 13.59663, 103.98385"
+ },
+ {
+  "id": "osm-node-1343634540",
+  "name": "Sras Dam Rey (Elephant Statue)",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.5054116,
+  "lng": 104.1279986,
+  "description": "OpenStreetMap · Siem Reap region · 13.50541, 104.12800"
+ },
+ {
+  "id": "osm-node-1434706177",
+  "name": "Prasat Trapeang Phong",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3092189,
+  "lng": 103.9679571,
+  "description": "OpenStreetMap · Siem Reap region · 13.30922, 103.96796"
+ },
+ {
+  "id": "osm-node-1434706270",
+  "name": "Prasat Totoeng Thngai",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3111922,
+  "lng": 103.9563324,
+  "description": "OpenStreetMap · Siem Reap region · 13.31119, 103.95633"
+ },
+ {
+  "id": "osm-node-1765735601",
+  "name": "ព្រះវិហាមីឡិ",
+  "km": "ព្រះវិហាមីឡិ",
+  "category": "Temples",
+  "lat": 13.3552651,
+  "lng": 103.875336,
+  "description": "OpenStreetMap · Siem Reap region · 13.35527, 103.87534"
+ },
+ {
+  "id": "osm-node-2021302303",
+  "name": "Angkorian Bridge",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4235473,
+  "lng": 103.9982162,
+  "description": "OpenStreetMap · Siem Reap region · 13.42355, 103.99822"
+ },
+ {
+  "id": "osm-node-2051248252",
+  "name": "Angkorian Bridge",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4519685,
+  "lng": 104.3495051,
+  "description": "OpenStreetMap · Siem Reap region · 13.45197, 104.34951"
+ },
+ {
+  "id": "osm-node-2172751741",
+  "name": "Ta Meas Bridge",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.2059919,
+  "lng": 104.206282,
+  "description": "OpenStreetMap · Siem Reap region · 13.20599, 104.20628"
+ },
+ {
+  "id": "osm-node-2172751746",
+  "name": "Angkorian Bridge",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.2339885,
+  "lng": 104.1507757,
+  "description": "OpenStreetMap · Siem Reap region · 13.23399, 104.15078"
+ },
+ {
+  "id": "osm-node-2683351404",
+  "name": "Angkorian Pavement",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4373748,
+  "lng": 104.1412838,
+  "description": "OpenStreetMap · Siem Reap region · 13.43737, 104.14128"
+ },
+ {
+  "id": "osm-node-3194982480",
+  "name": "Kabal Spean Waterfall",
+  "km": "ទឹកធ្លាក់ ក្បាលស្ពាន",
+  "category": "Nature",
+  "lat": 13.6854273,
+  "lng": 104.016309,
+  "description": "OpenStreetMap · Siem Reap region · 13.68543, 104.01631"
+ },
+ {
+  "id": "osm-node-3377796268",
+  "name": "Prasat O Keak",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3394207,
+  "lng": 103.9577708,
+  "description": "OpenStreetMap · Siem Reap region · 13.33942, 103.95777"
+ },
+ {
+  "id": "osm-node-3377796269",
+  "name": "Prasat Olok",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3380966,
+  "lng": 103.9630357,
+  "description": "OpenStreetMap · Siem Reap region · 13.33810, 103.96304"
+ },
+ {
+  "id": "osm-node-3423538725",
+  "name": "Chamka Mountain",
+  "km": "",
+  "category": "Nature",
+  "lat": 13.6319134,
+  "lng": 103.9040338,
+  "description": "OpenStreetMap · Siem Reap region · 13.63191, 103.90403"
+ },
+ {
+  "id": "osm-node-3797593535",
+  "name": "Kingdom Hall of Jehovah's Witnesses",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3628971,
+  "lng": 103.8413905,
+  "description": "OpenStreetMap · Siem Reap region · 13.36290, 103.84139"
+ },
+ {
+  "id": "osm-node-4140551398",
+  "name": "Angkor Wat Putt",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3238771,
+  "lng": 103.8707111,
+  "description": "OpenStreetMap · Siem Reap region · 13.32388, 103.87071"
+ },
+ {
+  "id": "osm-node-4167342690",
+  "name": "Lolei",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3526358,
+  "lng": 103.9744157,
+  "description": "OpenStreetMap · Siem Reap region · 13.35264, 103.97442"
+ },
+ {
+  "id": "osm-node-4227598289",
+  "name": "House Ta Som Ceremory Prayer",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.332001,
+  "lng": 103.8750183,
+  "description": "OpenStreetMap · Siem Reap region · 13.33200, 103.87502"
+ },
+ {
+  "id": "osm-node-4349322489",
+  "name": "Elephant Statue",
+  "km": "រូបសំណាកដំរី",
+  "category": "Landmarks",
+  "lat": 13.353747,
+  "lng": 103.8536932,
+  "description": "OpenStreetMap · Siem Reap region · 13.35375, 103.85369"
+ },
+ {
+  "id": "osm-node-4349813595",
+  "name": "Flooded Forest",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.2011426,
+  "lng": 103.9749565,
+  "description": "OpenStreetMap · Siem Reap region · 13.20114, 103.97496"
+ },
+ {
+  "id": "osm-node-4419134193",
+  "name": "Lotus Farm",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.2941381,
+  "lng": 103.8314532,
+  "description": "OpenStreetMap · Siem Reap region · 13.29414, 103.83145"
+ },
+ {
+  "id": "osm-node-4436241272",
+  "name": "South Gate",
+  "km": "ច្រកទ្វារខាងត្បូង",
+  "category": "Landmarks",
+  "lat": 13.4114999,
+  "lng": 103.8669282,
+  "description": "OpenStreetMap · Siem Reap region · 13.41150, 103.86693"
+ },
+ {
+  "id": "osm-node-4436262003",
+  "name": "North Gate",
+  "km": "ខ្លោងទ្វារខាងជើង",
+  "category": "Landmarks",
+  "lat": 13.4134276,
+  "lng": 103.866932,
+  "description": "OpenStreetMap · Siem Reap region · 13.41343, 103.86693"
+ },
+ {
+  "id": "osm-node-4446406400",
+  "name": "Peah Khan View",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4588487,
+  "lng": 103.8834639,
+  "description": "OpenStreetMap · Siem Reap region · 13.45885, 103.88346"
+ },
+ {
+  "id": "osm-node-4474516289",
+  "name": "Angkor Balloon",
+  "km": "អង្គរបាឡូន",
+  "category": "Landmarks",
+  "lat": 13.4136478,
+  "lng": 103.8500524,
+  "description": "OpenStreetMap · Siem Reap region · 13.41365, 103.85005"
+ },
+ {
+  "id": "osm-node-4493451289",
+  "name": "Apsara Statue",
+  "km": "នាងនាគ",
+  "category": "Landmarks",
+  "lat": 13.3616936,
+  "lng": 103.8598813,
+  "description": "OpenStreetMap · Siem Reap region · 13.36169, 103.85988"
+ },
+ {
+  "id": "osm-node-4496979301",
+  "name": "ICF Cambodia Office",
+  "km": "ការិយាល័យ អាយស៊ីអេហ្វកម្ពុជា។",
+  "category": "Temples",
+  "lat": 13.3652724,
+  "lng": 103.8327001,
+  "description": "OpenStreetMap · Siem Reap region · 13.36527, 103.83270"
+ },
+ {
+  "id": "osm-node-4773763622",
+  "name": "Hall of Echoes",
+  "km": "សាលនៃអេកូ",
+  "category": "Landmarks",
+  "lat": 13.4127348,
+  "lng": 103.8661143,
+  "description": "OpenStreetMap · Siem Reap region · 13.41273, 103.86611"
+ },
+ {
+  "id": "osm-node-4826173724",
+  "name": "Pearaing Biodiversity Conservation Center",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.2876018,
+  "lng": 103.8608681,
+  "description": "OpenStreetMap · Siem Reap region · 13.28760, 103.86087"
+ },
+ {
+  "id": "osm-node-5027888131",
+  "name": "Phnom Kulen entrance",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.6103351,
+  "lng": 104.0322459,
+  "description": "OpenStreetMap · Siem Reap region · 13.61034, 104.03225"
+ },
+ {
+  "id": "osm-node-5036806736",
+  "name": "Trapeang Lpeou temple",
+  "km": "ប្រាសាទគុកត្រពាំងល្ពៅ",
+  "category": "Temples",
+  "lat": 13.4122214,
+  "lng": 103.8208454,
+  "description": "OpenStreetMap · Siem Reap region · 13.41222, 103.82085"
+ },
+ {
+  "id": "osm-node-5103774917",
+  "name": "Vishnu Roundabout",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3529329,
+  "lng": 103.8562613,
+  "description": "OpenStreetMap · Siem Reap region · 13.35293, 103.85626"
+ },
+ {
+  "id": "osm-node-5105402650",
+  "name": "Apsara Roundabout",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3760774,
+  "lng": 103.8793162,
+  "description": "OpenStreetMap · Siem Reap region · 13.37608, 103.87932"
+ },
+ {
+  "id": "osm-node-5126474304",
+  "name": "Memorial for fallen soldiers",
+  "km": "អនុស្សាវរីយ៍សម្រាប់ទាហានដែលដួល",
+  "category": "Landmarks",
+  "lat": 13.3753899,
+  "lng": 103.8590546,
+  "description": "OpenStreetMap · Siem Reap region · 13.37539, 103.85905"
+ },
+ {
+  "id": "osm-node-5229038828",
+  "name": "Preah Kral Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5313955,
+  "lng": 104.1242345,
+  "description": "OpenStreetMap · Siem Reap region · 13.53140, 104.12423"
+ },
+ {
+  "id": "osm-node-5336423321",
+  "name": "Interpretation center",
+  "km": "មជ្ឍមណ្ឌល ត្រួតពិនិត្យសំបុត្រ",
+  "category": "Landmarks",
+  "lat": 13.5991439,
+  "lng": 103.9666217,
+  "description": "OpenStreetMap · Siem Reap region · 13.59914, 103.96662"
+ },
+ {
+  "id": "osm-node-5398257778",
+  "name": "Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4360491,
+  "lng": 104.1325355,
+  "description": "OpenStreetMap · Siem Reap region · 13.43605, 104.13254"
+ },
+ {
+  "id": "osm-node-5413926632",
+  "name": "J.7",
+  "km": "រង្វង់មូល ជ័យវរ្ម័នទី ៧",
+  "category": "Landmarks",
+  "lat": 13.3889794,
+  "lng": 103.8142043,
+  "description": "OpenStreetMap · Siem Reap region · 13.38898, 103.81420"
+ },
+ {
+  "id": "osm-node-5496852851",
+  "name": "ភ្នំគូលេន",
+  "km": "ភ្នំគូលេន",
+  "category": "Temples",
+  "lat": 13.5690178,
+  "lng": 104.1091771,
+  "description": "OpenStreetMap · Siem Reap region · 13.56902, 104.10918"
+ },
+ {
+  "id": "osm-node-5496853215",
+  "name": "Anlong Thom Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5402016,
+  "lng": 104.1697346,
+  "description": "OpenStreetMap · Siem Reap region · 13.54020, 104.16973"
+ },
+ {
+  "id": "osm-node-5590107307",
+  "name": "Phnom Peung Ta Noan - Standing Rock National Park",
+  "km": "ភ្នំពើងតានាន់",
+  "category": "Landmarks",
+  "lat": 13.7181569,
+  "lng": 103.8423454,
+  "description": "OpenStreetMap · Siem Reap region · 13.71816, 103.84235"
+ },
+ {
+  "id": "osm-node-5734856927",
+  "name": "Freedom Church Siem Reap",
+  "km": "ព្រះវិហារសេរីភាព សៀមរាប",
+  "category": "Temples",
+  "lat": 13.3623756,
+  "lng": 103.8484637,
+  "description": "OpenStreetMap · Siem Reap region · 13.36238, 103.84846"
+ },
+ {
+  "id": "osm-node-5905878577",
+  "name": "Sambuor Seventh-day Adventist Church",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3521445,
+  "lng": 103.8207247,
+  "description": "OpenStreetMap · Siem Reap region · 13.35214, 103.82072"
+ },
+ {
+  "id": "osm-node-6014500585",
+  "name": "ព្រែកទាល់ ឃុំកោះជីវាំង ស្រុកឯកភ្នំ ខេត្តបាត់ដំបង",
+  "km": "ព្រែកទាល់ ឃុំកោះជីវាំង ស្រុកឯកភ្នំ ខេត្តបាត់ដំបង",
+  "category": "Landmarks",
+  "lat": 13.2230707,
+  "lng": 103.6803611,
+  "description": "OpenStreetMap · Siem Reap region · 13.22307, 103.68036"
+ },
+ {
+  "id": "osm-node-6139804022",
+  "name": "Baphuon elevated access",
+  "km": "បាពួនបានដំឡើងផ្លូវចូល",
+  "category": "Landmarks",
+  "lat": 13.443814,
+  "lng": 103.8575016,
+  "description": "OpenStreetMap · Siem Reap region · 13.44381, 103.85750"
+ },
+ {
+  "id": "osm-node-6191259186",
+  "name": "ICF Cambodia",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3520939,
+  "lng": 103.825893,
+  "description": "OpenStreetMap · Siem Reap region · 13.35209, 103.82589"
+ },
+ {
+  "id": "osm-node-6304684774",
+  "name": "Peung Komnou",
+  "km": "ពើងគំនូរ",
+  "category": "Landmarks",
+  "lat": 13.5762053,
+  "lng": 104.2408905,
+  "description": "OpenStreetMap · Siem Reap region · 13.57621, 104.24089"
+ },
+ {
+  "id": "osm-node-6308020470",
+  "name": "Sunset Viewpoint",
+  "km": "ទិដ្ឋភាពថ្ងៃលិច",
+  "category": "Landmarks",
+  "lat": 13.4660272,
+  "lng": 103.8947805,
+  "description": "OpenStreetMap · Siem Reap region · 13.46603, 103.89478"
+ },
+ {
+  "id": "osm-node-6349202235",
+  "name": "Breastfeeding Woman",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3566659,
+  "lng": 103.8579571,
+  "description": "OpenStreetMap · Siem Reap region · 13.35667, 103.85796"
+ },
+ {
+  "id": "osm-node-6349216296",
+  "name": "Garuda",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3612147,
+  "lng": 103.8572923,
+  "description": "OpenStreetMap · Siem Reap region · 13.36121, 103.85729"
+ },
+ {
+  "id": "osm-node-6417975786",
+  "name": "Trav Kot",
+  "km": "រមណីយដ្ឋានត្រាវកុដ",
+  "category": "Landmarks",
+  "lat": 13.4475346,
+  "lng": 104.0387303,
+  "description": "OpenStreetMap · Siem Reap region · 13.44753, 104.03873"
+ },
+ {
+  "id": "osm-node-6417983885",
+  "name": "Trav Kot",
+  "km": "រមណីយដ្ឋានត្រាវកុដ",
+  "category": "Landmarks",
+  "lat": 13.4472876,
+  "lng": 104.0383945,
+  "description": "OpenStreetMap · Siem Reap region · 13.44729, 104.03839"
+ },
+ {
+  "id": "osm-node-6709431689",
+  "name": "The Next Church",
+  "km": "ព្រះវិហារ បន្ទាប់",
+  "category": "Temples",
+  "lat": 13.8321168,
+  "lng": 103.9645447,
+  "description": "OpenStreetMap · Siem Reap region · 13.83212, 103.96454"
+ },
+ {
+  "id": "osm-node-6901036485",
+  "name": "Sunrise viewing spot",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4144366,
+  "lng": 103.8565219,
+  "description": "OpenStreetMap · Siem Reap region · 13.41444, 103.85652"
+ },
+ {
+  "id": "osm-node-6901709685",
+  "name": "Community Camping",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.5283523,
+  "lng": 104.0148529,
+  "description": "OpenStreetMap · Siem Reap region · 13.52835, 104.01485"
+ },
+ {
+  "id": "osm-node-6938626002",
+  "name": "Sovann",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.309687,
+  "lng": 103.8487307,
+  "description": "OpenStreetMap · Siem Reap region · 13.30969, 103.84873"
+ },
+ {
+  "id": "osm-node-6971069896",
+  "name": "Floating Village Boat Tours",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.1462851,
+  "lng": 104.1288932,
+  "description": "OpenStreetMap · Siem Reap region · 13.14629, 104.12889"
+ },
+ {
+  "id": "osm-node-7058221360",
+  "name": "Prasat Kandal Doeum",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3439925,
+  "lng": 103.9651313,
+  "description": "OpenStreetMap · Siem Reap region · 13.34399, 103.96513"
+ },
+ {
+  "id": "osm-node-7140829842",
+  "name": "Kbal Spean",
+  "km": "ក្បាលស្ពាន",
+  "category": "Landmarks",
+  "lat": 13.686348,
+  "lng": 104.0155383,
+  "description": "OpenStreetMap · Siem Reap region · 13.68635, 104.01554"
+ },
+ {
+  "id": "osm-node-7145368585",
+  "name": "Changkran Roy Waterfall",
+  "km": "ទឹកធ្លាក់ ចង្រ្កានរយ",
+  "category": "Nature",
+  "lat": 13.7720023,
+  "lng": 103.8734957,
+  "description": "OpenStreetMap · Siem Reap region · 13.77200, 103.87350"
+ },
+ {
+  "id": "osm-node-7341491630",
+  "name": "Apsara National Authority",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4350246,
+  "lng": 103.8940075,
+  "description": "OpenStreetMap · Siem Reap region · 13.43502, 103.89401"
+ },
+ {
+  "id": "osm-node-7341634755",
+  "name": "Bayon Temple East Entrance",
+  "km": "ប្រាសាទបាយ័នខាងកើត",
+  "category": "Temples",
+  "lat": 13.4412864,
+  "lng": 103.8603833,
+  "description": "OpenStreetMap · Siem Reap region · 13.44129, 103.86038"
+ },
+ {
+  "id": "osm-node-7343348848",
+  "name": "Phimeanakas Temple West Entrance",
+  "km": "ច្រកចូលប្រាសាទភិមានាកាសខាងលិច",
+  "category": "Temples",
+  "lat": 13.445536,
+  "lng": 103.8556798,
+  "description": "OpenStreetMap · Siem Reap region · 13.44554, 103.85568"
+ },
+ {
+  "id": "osm-node-7343651451",
+  "name": "Phimeanakas Temple East Entrance",
+  "km": "ច្រកចូលខាងកើតប្រាសាទភិមានាកាស",
+  "category": "Temples",
+  "lat": 13.4458535,
+  "lng": 103.8579042,
+  "description": "OpenStreetMap · Siem Reap region · 13.44585, 103.85790"
+ },
+ {
+  "id": "osm-node-7343651466",
+  "name": "North Khleang Temple West Entrance",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4471637,
+  "lng": 103.8601162,
+  "description": "OpenStreetMap · Siem Reap region · 13.44716, 103.86012"
+ },
+ {
+  "id": "osm-node-7344496457",
+  "name": "Kor Sak Temple West Entrance",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4483633,
+  "lng": 103.8602175,
+  "description": "OpenStreetMap · Siem Reap region · 13.44836, 103.86022"
+ },
+ {
+  "id": "osm-node-7344689779",
+  "name": "Terrace of the Leper King East Entrance",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4473922,
+  "lng": 103.8591193,
+  "description": "OpenStreetMap · Siem Reap region · 13.44739, 103.85912"
+ },
+ {
+  "id": "osm-node-7344723505",
+  "name": "Tep Pranam Temple  East Entrance",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4484076,
+  "lng": 103.8590001,
+  "description": "OpenStreetMap · Siem Reap region · 13.44841, 103.85900"
+ },
+ {
+  "id": "osm-node-7344723523",
+  "name": "Big Buddha",
+  "km": "ប៊ុតដា",
+  "category": "Landmarks",
+  "lat": 13.4484593,
+  "lng": 103.8576476,
+  "description": "OpenStreetMap · Siem Reap region · 13.44846, 103.85765"
+ },
+ {
+  "id": "osm-node-7344723528",
+  "name": "Budda",
+  "km": "ប៊ុតដា",
+  "category": "Landmarks",
+  "lat": 13.4484501,
+  "lng": 103.8574432,
+  "description": "OpenStreetMap · Siem Reap region · 13.44845, 103.85744"
+ },
+ {
+  "id": "osm-node-7348423343",
+  "name": "Buddha",
+  "km": "ព្រះពុទ្ធ",
+  "category": "Landmarks",
+  "lat": 13.4140749,
+  "lng": 103.8646346,
+  "description": "OpenStreetMap · Siem Reap region · 13.41407, 103.86463"
+ },
+ {
+  "id": "osm-node-7348423380",
+  "name": "Gold Buddha",
+  "km": "ព្រះពុទ្ធមាស",
+  "category": "Landmarks",
+  "lat": 13.4137368,
+  "lng": 103.8644022,
+  "description": "OpenStreetMap · Siem Reap region · 13.41374, 103.86440"
+ },
+ {
+  "id": "osm-node-7354567961",
+  "name": "Bakong Temple East Entrance",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3359688,
+  "lng": 103.9762611,
+  "description": "OpenStreetMap · Siem Reap region · 13.33597, 103.97626"
+ },
+ {
+  "id": "osm-node-7401989778",
+  "name": "Budda",
+  "km": "ប៊ុតដា",
+  "category": "Landmarks",
+  "lat": 13.3565001,
+  "lng": 103.8636622,
+  "description": "OpenStreetMap · Siem Reap region · 13.35650, 103.86366"
+ },
+ {
+  "id": "osm-node-7401989780",
+  "name": "Budda",
+  "km": "ប៊ុតដា",
+  "category": "Landmarks",
+  "lat": 13.356308,
+  "lng": 103.8635191,
+  "description": "OpenStreetMap · Siem Reap region · 13.35631, 103.86352"
+ },
+ {
+  "id": "osm-node-7402006216",
+  "name": "Budda",
+  "km": "ប៊ុតដា",
+  "category": "Landmarks",
+  "lat": 13.3562015,
+  "lng": 103.8636101,
+  "description": "OpenStreetMap · Siem Reap region · 13.35620, 103.86361"
+ },
+ {
+  "id": "osm-node-7432984020",
+  "name": "វត្តមេជ្រៃ",
+  "km": "វត្តមេជ្រៃ",
+  "category": "Temples",
+  "lat": 13.3097584,
+  "lng": 103.6835391,
+  "description": "OpenStreetMap · Siem Reap region · 13.30976, 103.68354"
+ },
+ {
+  "id": "osm-node-7562251585",
+  "name": "Poeng Ta Kho (Amazing Cliff)",
+  "km": "ពើងតាខុ (ពើងជ្រួញ)",
+  "category": "Landmarks",
+  "lat": 13.6087567,
+  "lng": 104.0529024,
+  "description": "OpenStreetMap · Siem Reap region · 13.60876, 104.05290"
+ },
+ {
+  "id": "osm-node-7887259685",
+  "name": "Lovea Pagoda",
+  "km": "វត្តល្វា",
+  "category": "Temples",
+  "lat": 13.8450331,
+  "lng": 103.9590701,
+  "description": "OpenStreetMap · Siem Reap region · 13.84503, 103.95907"
+ },
+ {
+  "id": "osm-node-8073249321",
+  "name": "ក្លោងទ្វារវត្ត ហត្ថីសិរីវង្ស ពង្សពិជ័យចេស្ដា",
+  "km": "ក្លោងទ្វារវត្ត ហត្ថីសិរីវង្ស ពង្សពិជ័យចេស្ដា",
+  "category": "Landmarks",
+  "lat": 13.5231993,
+  "lng": 103.9415807,
+  "description": "OpenStreetMap · Siem Reap region · 13.52320, 103.94158"
+ },
+ {
+  "id": "osm-node-8208712072",
+  "name": "Mahendraparvata",
+  "km": "មហេន្ទ្របវ៌ត",
+  "category": "Landmarks",
+  "lat": 13.5478278,
+  "lng": 104.1379691,
+  "description": "OpenStreetMap · Siem Reap region · 13.54783, 104.13797"
+ },
+ {
+  "id": "osm-node-8535547618",
+  "name": "Tro Moul temple",
+  "km": "ប្រាសាទទ្រមូង",
+  "category": "Temples",
+  "lat": 13.4412738,
+  "lng": 103.8403332,
+  "description": "OpenStreetMap · Siem Reap region · 13.44127, 103.84033"
+ },
+ {
+  "id": "osm-node-8566939117",
+  "name": "Ta Prohm - South gate",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4317988,
+  "lng": 103.8894148,
+  "description": "OpenStreetMap · Siem Reap region · 13.43180, 103.88941"
+ },
+ {
+  "id": "osm-node-8635058459",
+  "name": "Phnom Kulen Waterfall (1st stage, small)",
+  "km": "",
+  "category": "Nature",
+  "lat": 13.5674166,
+  "lng": 104.1056787,
+  "description": "OpenStreetMap · Siem Reap region · 13.56742, 104.10568"
+ },
+ {
+  "id": "osm-node-8768753118",
+  "name": "Prasat Ta Moch",
+  "km": "ប្រាសាទតាមុជ",
+  "category": "Temples",
+  "lat": 13.549624,
+  "lng": 103.8153269,
+  "description": "OpenStreetMap · Siem Reap region · 13.54962, 103.81533"
+ },
+ {
+  "id": "osm-node-8768777417",
+  "name": "Tuol Prasat Kanchoan Thkov",
+  "km": "ទួលប្រាសាទកញ្ជាន់ថ្កូវ",
+  "category": "Temples",
+  "lat": 13.5661334,
+  "lng": 103.8028892,
+  "description": "OpenStreetMap · Siem Reap region · 13.56613, 103.80289"
+ },
+ {
+  "id": "osm-node-8825142018",
+  "name": "Prasat Kdei Ta Kom",
+  "km": "ប្រាសាទក្តីតាគម",
+  "category": "Temples",
+  "lat": 13.7335626,
+  "lng": 103.6454092,
+  "description": "OpenStreetMap · Siem Reap region · 13.73356, 103.64541"
+ },
+ {
+  "id": "osm-node-8825169519",
+  "name": "Koh Snuol",
+  "km": "គោះស្នូល",
+  "category": "Temples",
+  "lat": 13.7378776,
+  "lng": 103.6427662,
+  "description": "OpenStreetMap · Siem Reap region · 13.73788, 103.64277"
+ },
+ {
+  "id": "osm-node-8825207017",
+  "name": "Prasat Phnea Kol",
+  "km": "ប្រាសាទក្តីតាគមធំ",
+  "category": "Temples",
+  "lat": 13.7337586,
+  "lng": 103.6405467,
+  "description": "OpenStreetMap · Siem Reap region · 13.73376, 103.64055"
+ },
+ {
+  "id": "osm-node-8827068417",
+  "name": "Spean Memay (Kok Thmei)",
+  "km": "ស្ពានមេម៉ាយ",
+  "category": "Landmarks",
+  "lat": 13.4454143,
+  "lng": 103.761168,
+  "description": "OpenStreetMap · Siem Reap region · 13.44541, 103.76117"
+ },
+ {
+  "id": "osm-node-8827068517",
+  "name": "Ta Ouch temple",
+  "km": "ប្រាសាទតាអ៊ុច",
+  "category": "Temples",
+  "lat": 13.4643711,
+  "lng": 103.8186137,
+  "description": "OpenStreetMap · Siem Reap region · 13.46437, 103.81861"
+ },
+ {
+  "id": "osm-node-8827088117",
+  "name": "Prasat Lech (Leang Dai)",
+  "km": "ប្រាសាទលិច",
+  "category": "Temples",
+  "lat": 13.4817739,
+  "lng": 103.8265409,
+  "description": "OpenStreetMap · Siem Reap region · 13.48177, 103.82654"
+ },
+ {
+  "id": "osm-node-8827088217",
+  "name": "Prasat Sralau (Svay Chek)",
+  "km": "ប្រាសាទស្រឡៅ",
+  "category": "Temples",
+  "lat": 13.4905227,
+  "lng": 103.8240086,
+  "description": "OpenStreetMap · Siem Reap region · 13.49052, 103.82401"
+ },
+ {
+  "id": "osm-node-8827310717",
+  "name": "Prasat Sampeou",
+  "km": "ប្រាសាទសំពៅ",
+  "category": "Temples",
+  "lat": 13.5058249,
+  "lng": 103.8300546,
+  "description": "OpenStreetMap · Siem Reap region · 13.50582, 103.83005"
+ },
+ {
+  "id": "osm-node-8827310817",
+  "name": "Prasat Khpop",
+  "km": "ប្រាសាទខ្ពប",
+  "category": "Temples",
+  "lat": 13.5237899,
+  "lng": 103.8464659,
+  "description": "OpenStreetMap · Siem Reap region · 13.52379, 103.84647"
+ },
+ {
+  "id": "osm-node-8827310917",
+  "name": "Prasat Prei Vihear (Kok Kreul)",
+  "km": "ប្រាសាទព្រៃវិហារ",
+  "category": "Temples",
+  "lat": 13.5180749,
+  "lng": 103.8470674,
+  "description": "OpenStreetMap · Siem Reap region · 13.51807, 103.84707"
+ },
+ {
+  "id": "osm-node-8827336020",
+  "name": "Leak Neang temple",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4758408,
+  "lng": 103.9852796,
+  "description": "OpenStreetMap · Siem Reap region · 13.47584, 103.98528"
+ },
+ {
+  "id": "osm-node-8827336021",
+  "name": "Banteay Kbal Chen temple",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.421787,
+  "lng": 103.9880613,
+  "description": "OpenStreetMap · Siem Reap region · 13.42179, 103.98806"
+ },
+ {
+  "id": "osm-node-8827342320",
+  "name": "Prasat Kok Pongro (Kok Kreul)",
+  "km": "ប្រាសាទគោកពង្រ",
+  "category": "Temples",
+  "lat": 13.4856907,
+  "lng": 103.8403133,
+  "description": "OpenStreetMap · Siem Reap region · 13.48569, 103.84031"
+ },
+ {
+  "id": "osm-node-8827342321",
+  "name": "Prasat Kamnap (Leang Dai)",
+  "km": "ប្រាសាទកំណប់",
+  "category": "Temples",
+  "lat": 13.4719878,
+  "lng": 103.8477398,
+  "description": "OpenStreetMap · Siem Reap region · 13.47199, 103.84774"
+ },
+ {
+  "id": "osm-node-8827342917",
+  "name": "Prasat Phnom Dei (Spean Thmei)",
+  "km": "ប្រាសាទភ្នំដី",
+  "category": "Temples",
+  "lat": 13.524123,
+  "lng": 103.8569974,
+  "description": "OpenStreetMap · Siem Reap region · 13.52412, 103.85700"
+ },
+ {
+  "id": "osm-node-8827343017",
+  "name": "Prasat Top (East)",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4279175,
+  "lng": 103.9199954,
+  "description": "OpenStreetMap · Siem Reap region · 13.42792, 103.92000"
+ },
+ {
+  "id": "osm-node-8827545719",
+  "name": "Banteay Ampil temple",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4212834,
+  "lng": 104.0932297,
+  "description": "OpenStreetMap · Siem Reap region · 13.42128, 104.09323"
+ },
+ {
+  "id": "osm-node-8827554717",
+  "name": "Sanlong temple",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3569381,
+  "lng": 104.0860978,
+  "description": "OpenStreetMap · Siem Reap region · 13.35694, 104.08610"
+ },
+ {
+  "id": "osm-node-9019370776",
+  "name": "O Spean Daek",
+  "km": "អូរស្ពានដែក",
+  "category": "Landmarks",
+  "lat": 13.3614417,
+  "lng": 103.9497538,
+  "description": "OpenStreetMap · Siem Reap region · 13.36144, 103.94975"
+ },
+ {
+  "id": "osm-node-9085860169",
+  "name": "Bakheng Hill",
+  "km": "ភ្នំបាខែង",
+  "category": "Nature",
+  "lat": 13.4238954,
+  "lng": 103.8572516,
+  "description": "OpenStreetMap · Siem Reap region · 13.42390, 103.85725"
+ },
+ {
+  "id": "osm-node-9220513941",
+  "name": "Chamrieng Temple",
+  "km": "បា្រសាទចំរៀង",
+  "category": "Temples",
+  "lat": 13.2827893,
+  "lng": 104.0811957,
+  "description": "OpenStreetMap · Siem Reap region · 13.28279, 104.08120"
+ },
+ {
+  "id": "osm-node-9220513970",
+  "name": "100 Year old pagoda",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.2285724,
+  "lng": 104.0817276,
+  "description": "OpenStreetMap · Siem Reap region · 13.22857, 104.08173"
+ },
+ {
+  "id": "osm-node-9387644918",
+  "name": "Roka Pagoda",
+  "km": "វត្តច័ន្ទរង្សី (ហៅវត្តរកា ព្រៃផ្ដៅ) ។",
+  "category": "Temples",
+  "lat": 13.5059316,
+  "lng": 103.7073206,
+  "description": "OpenStreetMap · Siem Reap region · 13.50593, 103.70732"
+ },
+ {
+  "id": "osm-node-9457165417",
+  "name": "Prasat Snay La-a",
+  "km": "ប្រាសាទស្នាយល្អ",
+  "category": "Temples",
+  "lat": 13.7062365,
+  "lng": 103.6552355,
+  "description": "OpenStreetMap · Siem Reap region · 13.70624, 103.65524"
+ },
+ {
+  "id": "osm-node-9533980317",
+  "name": "Prasat Preah Phtau",
+  "km": "ប្រាសាទព្រះផ្ទោរ",
+  "category": "Temples",
+  "lat": 13.4696982,
+  "lng": 103.8675852,
+  "description": "OpenStreetMap · Siem Reap region · 13.46970, 103.86759"
+ },
+ {
+  "id": "osm-node-9555221717",
+  "name": "temple ruin   (with huge yoni)",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3381481,
+  "lng": 103.9735884,
+  "description": "OpenStreetMap · Siem Reap region · 13.33815, 103.97359"
+ },
+ {
+  "id": "osm-node-9555223317",
+  "name": "3 temple ruin",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3382186,
+  "lng": 103.9756453,
+  "description": "OpenStreetMap · Siem Reap region · 13.33822, 103.97565"
+ },
+ {
+  "id": "osm-node-9593274084",
+  "name": "Prasat Neam Rup",
+  "km": "ប្រាសាទនាមរូប",
+  "category": "Temples",
+  "lat": 13.4943524,
+  "lng": 103.778929,
+  "description": "OpenStreetMap · Siem Reap region · 13.49435, 103.77893"
+ },
+ {
+  "id": "osm-node-9593935463",
+  "name": "Buddha statue",
+  "km": "លោកតាក្រមាក្រហម",
+  "category": "Landmarks",
+  "lat": 13.4574704,
+  "lng": 103.858534,
+  "description": "OpenStreetMap · Siem Reap region · 13.45747, 103.85853"
+ },
+ {
+  "id": "osm-node-9602102518",
+  "name": "Ta Tnur temple",
+  "km": "ប្រាសាទតាធ្នូ",
+  "category": "Temples",
+  "lat": 13.4907187,
+  "lng": 103.7886779,
+  "description": "OpenStreetMap · Siem Reap region · 13.49072, 103.78868"
+ },
+ {
+  "id": "osm-node-9664894443",
+  "name": "Lions (entrance West Gate)",
+  "km": "តោ (ច្រកទ្វារខាងលិច)",
+  "category": "Landmarks",
+  "lat": 13.4237387,
+  "lng": 103.8537046,
+  "description": "OpenStreetMap · Siem Reap region · 13.42374, 103.85370"
+ },
+ {
+  "id": "osm-node-9664941845",
+  "name": "Prasat Banteay Prei",
+  "km": "ប្រាសាទបន្ទាយប្រី",
+  "category": "Temples",
+  "lat": 13.4693765,
+  "lng": 103.8766865,
+  "description": "OpenStreetMap · Siem Reap region · 13.46938, 103.87669"
+ },
+ {
+  "id": "osm-node-9664941846",
+  "name": "Ong Mong temple",
+  "km": "ប្រាសាទអុងម៉ុង",
+  "category": "Temples",
+  "lat": 13.4345442,
+  "lng": 103.9098874,
+  "description": "OpenStreetMap · Siem Reap region · 13.43454, 103.90989"
+ },
+ {
+  "id": "osm-node-9664941847",
+  "name": "Bat Chum temple",
+  "km": "ប្រាសាទបាទជុំ",
+  "category": "Temples",
+  "lat": 13.4248897,
+  "lng": 103.9077613,
+  "description": "OpenStreetMap · Siem Reap region · 13.42489, 103.90776"
+ },
+ {
+  "id": "osm-node-9664941849",
+  "name": "Kutisvara temple",
+  "km": "ប្រាសាទគូទិស្វរៈ",
+  "category": "Temples",
+  "lat": 13.4341917,
+  "lng": 103.8999068,
+  "description": "OpenStreetMap · Siem Reap region · 13.43419, 103.89991"
+ },
+ {
+  "id": "osm-node-9669431910",
+  "name": "Unamed ruine",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3387651,
+  "lng": 103.9767545,
+  "description": "OpenStreetMap · Siem Reap region · 13.33877, 103.97675"
+ },
+ {
+  "id": "osm-node-9669431911",
+  "name": "Prasat Sra Nge",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3425029,
+  "lng": 103.9793981,
+  "description": "OpenStreetMap · Siem Reap region · 13.34250, 103.97940"
+ },
+ {
+  "id": "osm-node-9669431912",
+  "name": "Prasat O Ka-ek",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3361131,
+  "lng": 103.9594405,
+  "description": "OpenStreetMap · Siem Reap region · 13.33611, 103.95944"
+ },
+ {
+  "id": "osm-node-9669431913",
+  "name": "Prasat Ou Kaek",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3405958,
+  "lng": 103.9648473,
+  "description": "OpenStreetMap · Siem Reap region · 13.34060, 103.96485"
+ },
+ {
+  "id": "osm-node-9669431914",
+  "name": "Prasat Ov Lok",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3379021,
+  "lng": 103.9656585,
+  "description": "OpenStreetMap · Siem Reap region · 13.33790, 103.96566"
+ },
+ {
+  "id": "osm-node-9669431915",
+  "name": "Prasat Prei Monti",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3280781,
+  "lng": 103.9715429,
+  "description": "OpenStreetMap · Siem Reap region · 13.32808, 103.97154"
+ },
+ {
+  "id": "osm-node-9669497171",
+  "name": "Wat Banteay Kbal Chen",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4222081,
+  "lng": 103.9881563,
+  "description": "OpenStreetMap · Siem Reap region · 13.42221, 103.98816"
+ },
+ {
+  "id": "osm-node-9669497172",
+  "name": "Prasat Trapeang Chombok",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4647281,
+  "lng": 103.9895741,
+  "description": "OpenStreetMap · Siem Reap region · 13.46473, 103.98957"
+ },
+ {
+  "id": "osm-node-9669497173",
+  "name": "Phnom Bok",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4661634,
+  "lng": 103.9832664,
+  "description": "OpenStreetMap · Siem Reap region · 13.46616, 103.98327"
+ },
+ {
+  "id": "osm-node-9685660599",
+  "name": "rocks with prehistoric paintings",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.5354688,
+  "lng": 104.1188813,
+  "description": "OpenStreetMap · Siem Reap region · 13.53547, 104.11888"
+ },
+ {
+  "id": "osm-node-9728522886",
+  "name": "Kok Yeay Ong",
+  "km": "គោកយាយអុង",
+  "category": "Temples",
+  "lat": 13.4002859,
+  "lng": 103.921282,
+  "description": "OpenStreetMap · Siem Reap region · 13.40029, 103.92128"
+ },
+ {
+  "id": "osm-node-9728522887",
+  "name": "Prei Prasat temple",
+  "km": "ប្រាសាទព្រៃប្រាសាទ",
+  "category": "Temples",
+  "lat": 13.3873292,
+  "lng": 103.9104153,
+  "description": "OpenStreetMap · Siem Reap region · 13.38733, 103.91042"
+ },
+ {
+  "id": "osm-node-9818976823",
+  "name": "Ta Prohm - East gate",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4350786,
+  "lng": 103.8948186,
+  "description": "OpenStreetMap · Siem Reap region · 13.43508, 103.89482"
+ },
+ {
+  "id": "osm-node-9994090048",
+  "name": "Angkorian Sandstone Quarry",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4812106,
+  "lng": 104.2256724,
+  "description": "OpenStreetMap · Siem Reap region · 13.48121, 104.22567"
+ },
+ {
+  "id": "osm-node-9994099417",
+  "name": "Peam So Hoh Waterfall",
+  "km": "ទឹកធ្លាក់ពាមសូហោះ",
+  "category": "Nature",
+  "lat": 13.6075622,
+  "lng": 104.0809186,
+  "description": "OpenStreetMap · Siem Reap region · 13.60756, 104.08092"
+ },
+ {
+  "id": "osm-node-11256590775",
+  "name": "កំណាយ​ឡ​បុរាណ",
+  "km": "កំណាយឡបុរាណ",
+  "category": "Landmarks",
+  "lat": 13.545616,
+  "lng": 104.141442,
+  "description": "OpenStreetMap · Siem Reap region · 13.54562, 104.14144"
+ },
+ {
+  "id": "osm-node-11257801048",
+  "name": "Anlong Ron Waterfall",
+  "km": "",
+  "category": "Nature",
+  "lat": 13.5783633,
+  "lng": 104.1152449,
+  "description": "OpenStreetMap · Siem Reap region · 13.57836, 104.11524"
+ },
+ {
+  "id": "osm-node-11257841671",
+  "name": "Poeng Eisei",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.5253967,
+  "lng": 104.1477952,
+  "description": "OpenStreetMap · Siem Reap region · 13.52540, 104.14780"
+ },
+ {
+  "id": "osm-node-12471153955",
+  "name": "Prasat Preah Phnom",
+  "km": "ប្រាសាទព្រះភ្នំ",
+  "category": "Temples",
+  "lat": 13.8040372,
+  "lng": 103.6411393,
+  "description": "OpenStreetMap · Siem Reap region · 13.80404, 103.64114"
+ },
+ {
+  "id": "osm-node-13011563186",
+  "name": "Prasat Phnom Hap",
+  "km": "ប្រាសាទភ្នំហប់",
+  "category": "Temples",
+  "lat": 13.6318599,
+  "lng": 104.0244605,
+  "description": "OpenStreetMap · Siem Reap region · 13.63186, 104.02446"
+ },
+ {
+  "id": "osm-node-13104302619",
+  "name": "Prasat Preah Enkosei",
+  "km": "ប្រាសាទព្រះឥន្ឌកោសីយ៍",
+  "category": "Temples",
+  "lat": 13.3720555,
+  "lng": 103.8665735,
+  "description": "OpenStreetMap · Siem Reap region · 13.37206, 103.86657"
+ },
+ {
+  "id": "osm-node-13104426588",
+  "name": "Wat Brasart Entrear",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.379049,
+  "lng": 103.8349071,
+  "description": "OpenStreetMap · Siem Reap region · 13.37905, 103.83491"
+ },
+ {
+  "id": "osm-node-13104516792",
+  "name": "Prasat Kok Singh",
+  "km": "ប្រាសាទគោកសុីង",
+  "category": "Temples",
+  "lat": 13.4373183,
+  "lng": 103.759056,
+  "description": "OpenStreetMap · Siem Reap region · 13.43732, 103.75906"
+ },
+ {
+  "id": "osm-node-13105842697",
+  "name": "Kok Ta Ngil",
+  "km": "គោកតាងីល",
+  "category": "Temples",
+  "lat": 13.47813,
+  "lng": 103.7673336,
+  "description": "OpenStreetMap · Siem Reap region · 13.47813, 103.76733"
+ },
+ {
+  "id": "osm-node-13105861986",
+  "name": "Tuol Prasat Kanhchan Reang",
+  "km": "ទួលប្រាសាទកញ្ចាន់រាំង",
+  "category": "Temples",
+  "lat": 13.4656958,
+  "lng": 103.7541945,
+  "description": "OpenStreetMap · Siem Reap region · 13.46570, 103.75419"
+ },
+ {
+  "id": "osm-node-13105890196",
+  "name": "Prasat Kok Prasat",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4697186,
+  "lng": 103.7501402,
+  "description": "OpenStreetMap · Siem Reap region · 13.46972, 103.75014"
+ },
+ {
+  "id": "osm-node-13106138576",
+  "name": "Prasat Banteay Thom",
+  "km": "ប្រាសាទបន្ទាយធំ",
+  "category": "Temples",
+  "lat": 13.4735426,
+  "lng": 103.8446536,
+  "description": "OpenStreetMap · Siem Reap region · 13.47354, 103.84465"
+ },
+ {
+  "id": "osm-node-13325135749",
+  "name": "Prasat Kok Mon",
+  "km": "ប្រាសាទគោកមន",
+  "category": "Temples",
+  "lat": 13.832709,
+  "lng": 103.5773328,
+  "description": "OpenStreetMap · Siem Reap region · 13.83271, 103.57733"
+ },
+ {
+  "id": "osm-node-13325698614",
+  "name": "Tuol Prasat Ta Pren",
+  "km": "ទួលប្រាសាទតាព្រេន",
+  "category": "Temples",
+  "lat": 13.7765701,
+  "lng": 103.5535455,
+  "description": "OpenStreetMap · Siem Reap region · 13.77657, 103.55355"
+ },
+ {
+  "id": "osm-node-13325727877",
+  "name": "Prasat Pram (Moung)",
+  "km": "ប្រាសាទប្រាំ",
+  "category": "Temples",
+  "lat": 13.794938,
+  "lng": 103.5501819,
+  "description": "OpenStreetMap · Siem Reap region · 13.79494, 103.55018"
+ },
+ {
+  "id": "osm-node-13325761754",
+  "name": "Prasat Kok O Chrung",
+  "km": "ប្រាសាទគោកអាជ្រឹង",
+  "category": "Temples",
+  "lat": 13.7441295,
+  "lng": 103.6466154,
+  "description": "OpenStreetMap · Siem Reap region · 13.74413, 103.64662"
+ },
+ {
+  "id": "osm-node-13326184560",
+  "name": "Spean Hal  (Ancient Bridge)",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.7365372,
+  "lng": 103.6498233,
+  "description": "OpenStreetMap · Siem Reap region · 13.73654, 103.64982"
+ },
+ {
+  "id": "osm-node-13326533938",
+  "name": "Spean Memay (Angkor Chum)  (Ancient Bridge)",
+  "km": "ស្ពានមេម៉ាយ",
+  "category": "Landmarks",
+  "lat": 13.7376135,
+  "lng": 103.6495725,
+  "description": "OpenStreetMap · Siem Reap region · 13.73761, 103.64957"
+ },
+ {
+  "id": "osm-node-13326577058",
+  "name": "Spean Damrong  (Ancient Bridge)",
+  "km": "ស្ពានតម្រង់",
+  "category": "Landmarks",
+  "lat": 13.7251331,
+  "lng": 103.6532138,
+  "description": "OpenStreetMap · Siem Reap region · 13.72513, 103.65321"
+ },
+ {
+  "id": "osm-node-13326599790",
+  "name": "Tuol Krop Bay (Siem Reap)",
+  "km": "ទួលគ្របបាយ",
+  "category": "Temples",
+  "lat": 13.7005389,
+  "lng": 103.6200325,
+  "description": "OpenStreetMap · Siem Reap region · 13.70054, 103.62003"
+ },
+ {
+  "id": "osm-node-13326628387",
+  "name": "Tuol Char Roka",
+  "km": "ទួលចាររកា",
+  "category": "Temples",
+  "lat": 13.6785354,
+  "lng": 103.6253127,
+  "description": "OpenStreetMap · Siem Reap region · 13.67854, 103.62531"
+ },
+ {
+  "id": "osm-node-13326629035",
+  "name": "Spean Thma I  (Svay Chum)  (Ancient Bridge)",
+  "km": "ស្ពានថ្ម",
+  "category": "Landmarks",
+  "lat": 13.6998497,
+  "lng": 103.6788906,
+  "description": "OpenStreetMap · Siem Reap region · 13.69985, 103.67889"
+ },
+ {
+  "id": "osm-node-13326633736",
+  "name": "Spean Thma (Trapeang Pluoh)  (Ancient Bridge)",
+  "km": "ស្ពានថ្ម",
+  "category": "Landmarks",
+  "lat": 13.7089357,
+  "lng": 103.6691179,
+  "description": "OpenStreetMap · Siem Reap region · 13.70894, 103.66912"
+ },
+ {
+  "id": "osm-node-13326655143",
+  "name": "Spean Thma II (Svay Chum)  (Ancient Bridge)",
+  "km": "ស្ពានថ្ម",
+  "category": "Landmarks",
+  "lat": 13.7011124,
+  "lng": 103.6776062,
+  "description": "OpenStreetMap · Siem Reap region · 13.70111, 103.67761"
+ },
+ {
+  "id": "osm-node-13326664063",
+  "name": "Tuol Phchit Samut",
+  "km": "ទួលផ្ចិតសមុទ្រ",
+  "category": "Temples",
+  "lat": 13.6748406,
+  "lng": 103.6188017,
+  "description": "OpenStreetMap · Siem Reap region · 13.67484, 103.61880"
+ },
+ {
+  "id": "osm-node-13326682650",
+  "name": "Tuol Kok Kbal Cham",
+  "km": "ទួលគោកក្បាលចាម",
+  "category": "Temples",
+  "lat": 13.6780733,
+  "lng": 103.6479446,
+  "description": "OpenStreetMap · Siem Reap region · 13.67807, 103.64794"
+ },
+ {
+  "id": "osm-node-13326778495",
+  "name": "Kok Preah Lean",
+  "km": "គោកព្រះលាន",
+  "category": "Temples",
+  "lat": 13.6751354,
+  "lng": 103.6499419,
+  "description": "OpenStreetMap · Siem Reap region · 13.67514, 103.64994"
+ },
+ {
+  "id": "osm-node-13326785605",
+  "name": "Prasat Kok Kamnap",
+  "km": "ប្រាសាទគោកកំណប់",
+  "category": "Temples",
+  "lat": 13.6826676,
+  "lng": 103.6481703,
+  "description": "OpenStreetMap · Siem Reap region · 13.68267, 103.64817"
+ },
+ {
+  "id": "osm-node-13326963164",
+  "name": "Kok Ku (Angkor Chum)",
+  "km": "គោកគូ",
+  "category": "Temples",
+  "lat": 13.6667015,
+  "lng": 103.6066123,
+  "description": "OpenStreetMap · Siem Reap region · 13.66670, 103.60661"
+ },
+ {
+  "id": "osm-node-13326982734",
+  "name": "Tuol Kok Thnong (Thmei)",
+  "km": "ទួលគោកធ្នង់",
+  "category": "Temples",
+  "lat": 13.6598557,
+  "lng": 103.617392,
+  "description": "OpenStreetMap · Siem Reap region · 13.65986, 103.61739"
+ },
+ {
+  "id": "osm-node-13327008856",
+  "name": "Kok Pram Damloeng",
+  "km": "គោកប្រាំដំឡឹង",
+  "category": "Temples",
+  "lat": 13.6802284,
+  "lng": 103.6611289,
+  "description": "OpenStreetMap · Siem Reap region · 13.68023, 103.66113"
+ },
+ {
+  "id": "osm-node-13329930901",
+  "name": "រៀនភាសារុស្ស៊ី",
+  "km": "រៀនភាសារុស្ស៊ី",
+  "category": "Landmarks",
+  "lat": 13.4653394,
+  "lng": 103.9841061,
+  "description": "OpenStreetMap · Siem Reap region · 13.46534, 103.98411"
+ },
+ {
+  "id": "osm-node-13356340345",
+  "name": "Spean Memay (Kralanh)   (Ancient Bridge)",
+  "km": "ស្ពានមេម៉ាយ",
+  "category": "Landmarks",
+  "lat": 13.5866029,
+  "lng": 103.5558135,
+  "description": "OpenStreetMap · Siem Reap region · 13.58660, 103.55581"
+ },
+ {
+  "id": "osm-node-13356436316",
+  "name": "Prasat Prei Lngieng",
+  "km": "ប្រាសាទតាស្រី",
+  "category": "Temples",
+  "lat": 13.6575551,
+  "lng": 103.5642646,
+  "description": "OpenStreetMap · Siem Reap region · 13.65756, 103.56426"
+ },
+ {
+  "id": "osm-node-13356441114",
+  "name": "Prasat Ta Srei (Saen Sok)",
+  "km": "ប្រាសាទតាស្រី",
+  "category": "Temples",
+  "lat": 13.6620211,
+  "lng": 103.5602445,
+  "description": "OpenStreetMap · Siem Reap region · 13.66202, 103.56024"
+ },
+ {
+  "id": "osm-node-13356446356",
+  "name": "Tuol Prasat (Saen Sok)",
+  "km": "ទួលប្រាសាទ",
+  "category": "Temples",
+  "lat": 13.6640356,
+  "lng": 103.5651241,
+  "description": "OpenStreetMap · Siem Reap region · 13.66404, 103.56512"
+ },
+ {
+  "id": "osm-node-13356446361",
+  "name": "Prasat Kei (Saen Sok)",
+  "km": "ប្រាសាទកី",
+  "category": "Temples",
+  "lat": 13.6665659,
+  "lng": 103.5624436,
+  "description": "OpenStreetMap · Siem Reap region · 13.66657, 103.56244"
+ },
+ {
+  "id": "osm-node-13356448674",
+  "name": "Prasat Thnal Khang Cheung",
+  "km": "ប្រាសាទថ្នល់ខាងខាងជើង",
+  "category": "Temples",
+  "lat": 13.6926828,
+  "lng": 103.5788617,
+  "description": "OpenStreetMap · Siem Reap region · 13.69268, 103.57886"
+ },
+ {
+  "id": "osm-node-13356457014",
+  "name": "Kok Ponlei (Saen Sok)",
+  "km": "គោកពន្លៃ",
+  "category": "Temples",
+  "lat": 13.6747366,
+  "lng": 103.5650808,
+  "description": "OpenStreetMap · Siem Reap region · 13.67474, 103.56508"
+ },
+ {
+  "id": "osm-node-13356457768",
+  "name": "Prasat Khnar Tboung",
+  "km": "ប្រាសាទខ្នារត្បូង",
+  "category": "Temples",
+  "lat": 13.685802,
+  "lng": 103.5814615,
+  "description": "OpenStreetMap · Siem Reap region · 13.68580, 103.58146"
+ },
+ {
+  "id": "osm-node-13356473035",
+  "name": "Prasat Wat Khnar",
+  "km": "ប្រាសាទវត្តខ្នារ",
+  "category": "Temples",
+  "lat": 13.684029,
+  "lng": 103.5815998,
+  "description": "OpenStreetMap · Siem Reap region · 13.68403, 103.58160"
+ },
+ {
+  "id": "osm-node-13356488039",
+  "name": "Prasat Thnal Khang Tboung",
+  "km": "ប្រាសាទថ្នល់ខាងខាងត្បូង",
+  "category": "Temples",
+  "lat": 13.692112,
+  "lng": 103.5788965,
+  "description": "OpenStreetMap · Siem Reap region · 13.69211, 103.57890"
+ },
+ {
+  "id": "osm-node-13356505681",
+  "name": "Prasat Ta Khot",
+  "km": "ប្រាសាទតាឃុត",
+  "category": "Temples",
+  "lat": 13.7145877,
+  "lng": 103.5610499,
+  "description": "OpenStreetMap · Siem Reap region · 13.71459, 103.56105"
+ },
+ {
+  "id": "osm-node-13356990587",
+  "name": "Prasat Kok Kor",
+  "km": "ប្រាសាទគោកគ",
+  "category": "Temples",
+  "lat": 13.7297944,
+  "lng": 103.5588086,
+  "description": "OpenStreetMap · Siem Reap region · 13.72979, 103.55881"
+ },
+ {
+  "id": "osm-node-13356993866",
+  "name": "Kok Run (Kroch Kor)",
+  "km": "គោករុន",
+  "category": "Temples",
+  "lat": 13.7174097,
+  "lng": 103.580679,
+  "description": "OpenStreetMap · Siem Reap region · 13.71741, 103.58068"
+ },
+ {
+  "id": "osm-node-13356997385",
+  "name": "Prasat Ta Ma",
+  "km": "ប្រាសាទតាមា",
+  "category": "Temples",
+  "lat": 13.7166729,
+  "lng": 103.5891093,
+  "description": "OpenStreetMap · Siem Reap region · 13.71667, 103.58911"
+ },
+ {
+  "id": "osm-node-13357148631",
+  "name": "Tuol Anlong La-ak",
+  "km": "ទួលអន្លង់ល្អក់",
+  "category": "Temples",
+  "lat": 13.6650294,
+  "lng": 103.7910789,
+  "description": "OpenStreetMap · Siem Reap region · 13.66503, 103.79108"
+ },
+ {
+  "id": "osm-node-13357152700",
+  "name": "Kok Chan (Nokor Pheas Muoy)",
+  "km": "គេាកច័ន្ទ",
+  "category": "Temples",
+  "lat": 13.5921322,
+  "lng": 103.7105651,
+  "description": "OpenStreetMap · Siem Reap region · 13.59213, 103.71057"
+ },
+ {
+  "id": "osm-node-13357153374",
+  "name": "Kok Chan Khang Cheung",
+  "km": "គោកចាន់ខាងជើង",
+  "category": "Temples",
+  "lat": 13.6663924,
+  "lng": 103.6752897,
+  "description": "OpenStreetMap · Siem Reap region · 13.66639, 103.67529"
+ },
+ {
+  "id": "osm-node-13357190986",
+  "name": "Phnom Aksar Lak",
+  "km": "ភ្នំអក្សរឡាក់",
+  "category": "Landmarks",
+  "lat": 13.7241807,
+  "lng": 103.8345065,
+  "description": "OpenStreetMap · Siem Reap region · 13.72418, 103.83451"
+ },
+ {
+  "id": "osm-node-13357220136",
+  "name": "Kok Chan Khang Kaeut",
+  "km": "គោកចាន់ខាងកើត",
+  "category": "Temples",
+  "lat": 13.6641246,
+  "lng": 103.6780735,
+  "description": "OpenStreetMap · Siem Reap region · 13.66412, 103.67807"
+ },
+ {
+  "id": "osm-node-13357220140",
+  "name": "Kok Chrap",
+  "km": "គោកច្រាប់",
+  "category": "Temples",
+  "lat": 13.6717511,
+  "lng": 103.7673412,
+  "description": "OpenStreetMap · Siem Reap region · 13.67175, 103.76734"
+ },
+ {
+  "id": "osm-node-13357248533",
+  "name": "Prasat Chranieng (Siem Reap)",
+  "km": "ប្រាសាទច្រនៀង",
+  "category": "Temples",
+  "lat": 13.6376818,
+  "lng": 103.720491,
+  "description": "OpenStreetMap · Siem Reap region · 13.63768, 103.72049"
+ },
+ {
+  "id": "osm-node-13357251045",
+  "name": "Tuol Chomnik Khang Kaeut",
+  "km": "ទួលជំនីកខាងកើត",
+  "category": "Temples",
+  "lat": 13.646468,
+  "lng": 103.5974497,
+  "description": "OpenStreetMap · Siem Reap region · 13.64647, 103.59745"
+ },
+ {
+  "id": "osm-node-13357274213",
+  "name": "Tuol Chomnik Khang Lech",
+  "km": "ទួលជំនីកខាងលិច",
+  "category": "Temples",
+  "lat": 13.6492116,
+  "lng": 103.5903905,
+  "description": "OpenStreetMap · Siem Reap region · 13.64921, 103.59039"
+ },
+ {
+  "id": "osm-node-13357281701",
+  "name": "Tuol Prasat Kok Thnong (Char Chhouk)",
+  "km": "ទួលប្រាសាទគោកធ្នង់",
+  "category": "Temples",
+  "lat": 13.6492271,
+  "lng": 103.5943512,
+  "description": "OpenStreetMap · Siem Reap region · 13.64923, 103.59435"
+ },
+ {
+  "id": "osm-node-13376615938",
+  "name": "Kok Daung (Angkor Chum)",
+  "km": "គេាកដូង",
+  "category": "Temples",
+  "lat": 13.6785485,
+  "lng": 103.7656191,
+  "description": "OpenStreetMap · Siem Reap region · 13.67855, 103.76562"
+ },
+ {
+  "id": "osm-node-13376637339",
+  "name": "Wat Damnak Sdach",
+  "km": "វត្តដំណាក់ស្តេច",
+  "category": "Temples",
+  "lat": 13.68981,
+  "lng": 103.7655313,
+  "description": "OpenStreetMap · Siem Reap region · 13.68981, 103.76553"
+ },
+ {
+  "id": "osm-node-13376657884",
+  "name": "Prasat Kok Prei Kou (Angkor Chum)",
+  "km": "ប្រាសាទគោកព្រៃគូ",
+  "category": "Temples",
+  "lat": 13.6425083,
+  "lng": 103.6794373,
+  "description": "OpenStreetMap · Siem Reap region · 13.64251, 103.67944"
+ },
+ {
+  "id": "osm-node-13376694618",
+  "name": "Kok Run (Ta Saom)",
+  "km": "គោករុន",
+  "category": "Temples",
+  "lat": 13.6502281,
+  "lng": 103.6533485,
+  "description": "OpenStreetMap · Siem Reap region · 13.65023, 103.65335"
+ },
+ {
+  "id": "osm-node-13376697917",
+  "name": "Kok Ream",
+  "km": "គោករាម",
+  "category": "Temples",
+  "lat": 13.6993497,
+  "lng": 103.6928453,
+  "description": "OpenStreetMap · Siem Reap region · 13.69935, 103.69285"
+ },
+ {
+  "id": "osm-node-13376700796",
+  "name": "Kok Ta Khlang",
+  "km": "គោកតាឃ្លាំង",
+  "category": "Temples",
+  "lat": 13.7193124,
+  "lng": 103.6948397,
+  "description": "OpenStreetMap · Siem Reap region · 13.71931, 103.69484"
+ },
+ {
+  "id": "osm-node-13376748013",
+  "name": "Kok Ka Rolom",
+  "km": "គោកករលំ",
+  "category": "Temples",
+  "lat": 13.7232213,
+  "lng": 103.6877872,
+  "description": "OpenStreetMap · Siem Reap region · 13.72322, 103.68779"
+ },
+ {
+  "id": "osm-node-13376773420",
+  "name": "Kok Khlang Han",
+  "km": "គោកខ្លាំងហាន",
+  "category": "Temples",
+  "lat": 13.6377968,
+  "lng": 103.6649021,
+  "description": "OpenStreetMap · Siem Reap region · 13.63780, 103.66490"
+ },
+ {
+  "id": "osm-node-13382112566",
+  "name": "Kok Kol",
+  "km": "គោកគោល",
+  "category": "Temples",
+  "lat": 13.7302436,
+  "lng": 103.6341973,
+  "description": "OpenStreetMap · Siem Reap region · 13.73024, 103.63420"
+ },
+ {
+  "id": "osm-node-13382126237",
+  "name": "Kok Khour",
+  "km": "គោកឃួរ",
+  "category": "Temples",
+  "lat": 13.6648608,
+  "lng": 103.6674177,
+  "description": "OpenStreetMap · Siem Reap region · 13.66486, 103.66742"
+ },
+ {
+  "id": "osm-node-13382126238",
+  "name": "Kok Khpuos (Angkor Chum)",
+  "km": "គេាកខ្ពស់",
+  "category": "Temples",
+  "lat": 13.6447507,
+  "lng": 103.5881231,
+  "description": "OpenStreetMap · Siem Reap region · 13.64475, 103.58812"
+ },
+ {
+  "id": "osm-node-13382151423",
+  "name": "Prasat Kok Kroes (Pong Toek)",
+  "km": "ប្រាសាទស្មាន់តេង",
+  "category": "Temples",
+  "lat": 13.6273041,
+  "lng": 103.7529517,
+  "description": "OpenStreetMap · Siem Reap region · 13.62730, 103.75295"
+ },
+ {
+  "id": "osm-node-13382170198",
+  "name": "Prasat Kok Danghit",
+  "km": "ប្រាសាទគោកដង្ហិត",
+  "category": "Temples",
+  "lat": 13.744049,
+  "lng": 103.6150111,
+  "description": "OpenStreetMap · Siem Reap region · 13.74405, 103.61501"
+ },
+ {
+  "id": "osm-node-13382194623",
+  "name": "Prasat Seman Teng",
+  "km": "ប្រាសាទស្មាន់តេង",
+  "category": "Temples",
+  "lat": 13.6295009,
+  "lng": 103.7580194,
+  "description": "OpenStreetMap · Siem Reap region · 13.62950, 103.75802"
+ },
+ {
+  "id": "osm-node-13390869070",
+  "name": "Tuol Kok Arak",
+  "km": "ទួលគោកអារក្ស",
+  "category": "Temples",
+  "lat": 13.6809813,
+  "lng": 103.7595239,
+  "description": "OpenStreetMap · Siem Reap region · 13.68098, 103.75952"
+ },
+ {
+  "id": "osm-node-13390873451",
+  "name": "Tuol Kanchoan Kou",
+  "km": "ទួលកញ្ជាន់គូ",
+  "category": "Temples",
+  "lat": 13.6765591,
+  "lng": 103.7834667,
+  "description": "OpenStreetMap · Siem Reap region · 13.67656, 103.78347"
+ },
+ {
+  "id": "osm-node-13390881179",
+  "name": "Tuol Kok Thnong (Char Chhouk)",
+  "km": "ទួលគោកធ្នង់",
+  "category": "Temples",
+  "lat": 13.6474342,
+  "lng": 103.5950599,
+  "description": "OpenStreetMap · Siem Reap region · 13.64743, 103.59506"
+ },
+ {
+  "id": "osm-node-13390888677",
+  "name": "Tuol Kok Roka (Angkor Chum)",
+  "km": "ទួលគេាករកា",
+  "category": "Temples",
+  "lat": 13.6454109,
+  "lng": 103.5906149,
+  "description": "OpenStreetMap · Siem Reap region · 13.64541, 103.59061"
+ },
+ {
+  "id": "osm-node-13390973739",
+  "name": "Prasat Seman Yong",
+  "km": "ប្រាសាទស្មាន់យោង",
+  "category": "Temples",
+  "lat": 13.6687074,
+  "lng": 103.7592351,
+  "description": "OpenStreetMap · Siem Reap region · 13.66871, 103.75924"
+ },
+ {
+  "id": "osm-node-13390976430",
+  "name": "Neak Ta Oun",
+  "km": "នាគតាអូន",
+  "category": "Landmarks",
+  "lat": 13.6107502,
+  "lng": 103.6882787,
+  "description": "OpenStreetMap · Siem Reap region · 13.61075, 103.68828"
+ },
+ {
+  "id": "osm-node-13390977708",
+  "name": "Wat Nokor Pheas",
+  "km": "វត្តនគរភាស",
+  "category": "Temples",
+  "lat": 13.6072688,
+  "lng": 103.7233409,
+  "description": "OpenStreetMap · Siem Reap region · 13.60727, 103.72334"
+ },
+ {
+  "id": "osm-node-13390994750",
+  "name": "Prasat O Yeang",
+  "km": "ប្រាសាទអូរយាង",
+  "category": "Temples",
+  "lat": 13.6846978,
+  "lng": 103.7597594,
+  "description": "OpenStreetMap · Siem Reap region · 13.68470, 103.75976"
+ },
+ {
+  "id": "osm-node-13391053092",
+  "name": "Prasat Tumroap",
+  "km": "ប្រាសាទទំរាប់",
+  "category": "Temples",
+  "lat": 13.6563171,
+  "lng": 103.7544181,
+  "description": "OpenStreetMap · Siem Reap region · 13.65632, 103.75442"
+ },
+ {
+  "id": "osm-node-13391558445",
+  "name": "Tuol Prasat Yeang Bay Reay",
+  "km": "ទួលប្រាសាទយាងបាយរាយ",
+  "category": "Temples",
+  "lat": 13.7681899,
+  "lng": 103.6553646,
+  "description": "OpenStreetMap · Siem Reap region · 13.76819, 103.65536"
+ },
+ {
+  "id": "osm-node-13391590360",
+  "name": "Tuol Prasat Yeang Chrov",
+  "km": "ទួលប្រាសាទយាងជ្រៅ",
+  "category": "Temples",
+  "lat": 13.7746567,
+  "lng": 103.6576045,
+  "description": "OpenStreetMap · Siem Reap region · 13.77466, 103.65760"
+ },
+ {
+  "id": "osm-node-13391625295",
+  "name": "Tuol Prasat Rovieng Thmei",
+  "km": "ទួលប្រាសាទរវៀងថ្មី",
+  "category": "Temples",
+  "lat": 13.7541452,
+  "lng": 103.6272787,
+  "description": "OpenStreetMap · Siem Reap region · 13.75415, 103.62728"
+ },
+ {
+  "id": "osm-node-13391659451",
+  "name": "Kok Prasat (Kok Phnov)",
+  "km": "គេាកប្រាសាទ",
+  "category": "Temples",
+  "lat": 13.6980404,
+  "lng": 103.7673957,
+  "description": "OpenStreetMap · Siem Reap region · 13.69804, 103.76740"
+ },
+ {
+  "id": "osm-node-13391698339",
+  "name": "Neak Ta Phum Kok Chan",
+  "km": "អ្នកតាភូមិគោកចាន់",
+  "category": "Landmarks",
+  "lat": 13.6640691,
+  "lng": 103.6753201,
+  "description": "OpenStreetMap · Siem Reap region · 13.66407, 103.67532"
+ },
+ {
+  "id": "osm-node-13391711132",
+  "name": "Thnal Prasat",
+  "km": "នល់ប្រាសាទ",
+  "category": "Temples",
+  "lat": 13.6382255,
+  "lng": 103.6223115,
+  "description": "OpenStreetMap · Siem Reap region · 13.63823, 103.62231"
+ },
+ {
+  "id": "osm-node-13391714301",
+  "name": "Prasat Kok Prasat (Char Chhouk)",
+  "km": "គេាកប្រាសាទ",
+  "category": "Temples",
+  "lat": 13.6449036,
+  "lng": 103.6228099,
+  "description": "OpenStreetMap · Siem Reap region · 13.64490, 103.62281"
+ },
+ {
+  "id": "osm-node-13391729276",
+  "name": "Tuol Trapeang Prasat (Ta Saom)",
+  "km": "ទួលត្រពាំងប្រាសាទ",
+  "category": "Temples",
+  "lat": 13.6593757,
+  "lng": 103.6971209,
+  "description": "OpenStreetMap · Siem Reap region · 13.65938, 103.69712"
+ },
+ {
+  "id": "osm-node-13391734924",
+  "name": "Tuol Prasat Kok Rahal (Angkor Chum)",
+  "km": "ទួលប្រាសាទគោករហាល",
+  "category": "Temples",
+  "lat": 13.6483377,
+  "lng": 103.5956131,
+  "description": "OpenStreetMap · Siem Reap region · 13.64834, 103.59561"
+ },
+ {
+  "id": "osm-node-13391739050",
+  "name": "Kok Sakor",
+  "km": "គោកសាគរ",
+  "category": "Temples",
+  "lat": 13.726087,
+  "lng": 103.7118163,
+  "description": "OpenStreetMap · Siem Reap region · 13.72609, 103.71182"
+ },
+ {
+  "id": "osm-node-13391756302",
+  "name": "Prasat Smonh",
+  "km": "ប្រាសាទស្មោញ",
+  "category": "Temples",
+  "lat": 13.6377646,
+  "lng": 103.7557864,
+  "description": "OpenStreetMap · Siem Reap region · 13.63776, 103.75579"
+ },
+ {
+  "id": "osm-node-13392717056",
+  "name": "Kok Ta Eth",
+  "km": "គោកតាអិត",
+  "category": "Temples",
+  "lat": 13.7411641,
+  "lng": 103.709787,
+  "description": "OpenStreetMap · Siem Reap region · 13.74116, 103.70979"
+ },
+ {
+  "id": "osm-node-13392931722",
+  "name": "Kuk Treng",
+  "km": "គុកត្រែង",
+  "category": "Temples",
+  "lat": 13.7064497,
+  "lng": 103.7719761,
+  "description": "OpenStreetMap · Siem Reap region · 13.70645, 103.77198"
+ },
+ {
+  "id": "osm-node-13392935463",
+  "name": "Kok Ta Ker",
+  "km": "គេាកតាកេរ",
+  "category": "Temples",
+  "lat": 13.6194002,
+  "lng": 103.7118461,
+  "description": "OpenStreetMap · Siem Reap region · 13.61940, 103.71185"
+ },
+ {
+  "id": "osm-node-13392939043",
+  "name": "Kok Ta Mau (Kok Trabaek)",
+  "km": "គោកតាម៉ៅ",
+  "category": "Temples",
+  "lat": 13.6750616,
+  "lng": 103.7942826,
+  "description": "OpenStreetMap · Siem Reap region · 13.67506, 103.79428"
+ },
+ {
+  "id": "osm-node-13392943828",
+  "name": "Kok Ta Ku",
+  "km": "គោកតាគូ",
+  "category": "Temples",
+  "lat": 13.7446995,
+  "lng": 103.6940637,
+  "description": "OpenStreetMap · Siem Reap region · 13.74470, 103.69406"
+ },
+ {
+  "id": "osm-node-13392949667",
+  "name": "Prasat Thnong",
+  "km": "ប្រាសាទធ្នង់",
+  "category": "Temples",
+  "lat": 13.6531256,
+  "lng": 103.6797601,
+  "description": "OpenStreetMap · Siem Reap region · 13.65313, 103.67976"
+ },
+ {
+  "id": "osm-node-13392970805",
+  "name": "Kok Yeang Vien",
+  "km": "គោកយាងវៀន",
+  "category": "Temples",
+  "lat": 13.7842968,
+  "lng": 103.6841164,
+  "description": "OpenStreetMap · Siem Reap region · 13.78430, 103.68412"
+ },
+ {
+  "id": "osm-node-13392985206",
+  "name": "Yeang Sloek Kray",
+  "km": "យាងស្លឹកគ្រៃ",
+  "category": "Temples",
+  "lat": 13.7845659,
+  "lng": 103.6702347,
+  "description": "OpenStreetMap · Siem Reap region · 13.78457, 103.67023"
+ },
+ {
+  "id": "osm-node-13392989701",
+  "name": "Kok Yeang (Angkor Chum)",
+  "km": "គេាកយៀង",
+  "category": "Temples",
+  "lat": 13.7029345,
+  "lng": 103.7220486,
+  "description": "OpenStreetMap · Siem Reap region · 13.70293, 103.72205"
+ },
+ {
+  "id": "osm-node-13393213897",
+  "name": "Tuol Samraong (Leang Dai)",
+  "km": "ទួលសំរោង",
+  "category": "Temples",
+  "lat": 13.4922475,
+  "lng": 103.8934171,
+  "description": "OpenStreetMap · Siem Reap region · 13.49225, 103.89342"
+ },
+ {
+  "id": "osm-node-13393283665",
+  "name": "Tuol Bos Thma",
+  "km": "ទួលបុស្សថ្ម",
+  "category": "Temples",
+  "lat": 13.5262665,
+  "lng": 103.8383316,
+  "description": "OpenStreetMap · Siem Reap region · 13.52627, 103.83833"
+ },
+ {
+  "id": "osm-node-13393377588",
+  "name": "Kroes Trapeang Chhouk Toch",
+  "km": "គ្រឹះត្រពាំងឈូកតូច",
+  "category": "Temples",
+  "lat": 13.4999658,
+  "lng": 103.9001806,
+  "description": "OpenStreetMap · Siem Reap region · 13.49997, 103.90018"
+ },
+ {
+  "id": "osm-node-13393610876",
+  "name": "Prasat Daun Tei",
+  "km": "ប្រាសាទដូនតី",
+  "category": "Temples",
+  "lat": 13.529743,
+  "lng": 103.8562297,
+  "description": "OpenStreetMap · Siem Reap region · 13.52974, 103.85623"
+ },
+ {
+  "id": "osm-node-13393669353",
+  "name": "Kok Kak",
+  "km": "គោកកក់",
+  "category": "Temples",
+  "lat": 13.5104149,
+  "lng": 103.7973252,
+  "description": "OpenStreetMap · Siem Reap region · 13.51041, 103.79733"
+ },
+ {
+  "id": "osm-node-13393725045",
+  "name": "Kok Kandal",
+  "km": "គោកកណ្តាល",
+  "category": "Temples",
+  "lat": 13.5162443,
+  "lng": 103.8153723,
+  "description": "OpenStreetMap · Siem Reap region · 13.51624, 103.81537"
+ },
+ {
+  "id": "osm-node-13393770749",
+  "name": "Kroes Ta Loun",
+  "km": "គ្រិះតាលោន",
+  "category": "Temples",
+  "lat": 13.4769516,
+  "lng": 103.8875943,
+  "description": "OpenStreetMap · Siem Reap region · 13.47695, 103.88759"
+ },
+ {
+  "id": "osm-node-13393772044",
+  "name": "Kok Phluong",
+  "km": "គោកភ្លួង",
+  "category": "Temples",
+  "lat": 13.5031713,
+  "lng": 103.8037105,
+  "description": "OpenStreetMap · Siem Reap region · 13.50317, 103.80371"
+ },
+ {
+  "id": "osm-node-13393808539",
+  "name": "Kroes Sangkha Chea",
+  "km": "គ្រឹះសង្កាជា",
+  "category": "Temples",
+  "lat": 13.4746681,
+  "lng": 103.8922879,
+  "description": "OpenStreetMap · Siem Reap region · 13.47467, 103.89229"
+ },
+ {
+  "id": "osm-node-13404419903",
+  "name": "Kok Kdei (Kandaol)",
+  "km": "គោកក្តី",
+  "category": "Temples",
+  "lat": 13.5310927,
+  "lng": 103.824781,
+  "description": "OpenStreetMap · Siem Reap region · 13.53109, 103.82478"
+ },
+ {
+  "id": "osm-node-13404422545",
+  "name": "Kok Kroes Neang Thvear",
+  "km": "គោកគ្រឹះនាងទ្វារ",
+  "category": "Temples",
+  "lat": 13.4992221,
+  "lng": 103.8848251,
+  "description": "OpenStreetMap · Siem Reap region · 13.49922, 103.88483"
+ },
+ {
+  "id": "osm-node-13405874357",
+  "name": "Prasat Kamboch",
+  "km": "ប្រាសាទកំបុច",
+  "category": "Temples",
+  "lat": 13.5438567,
+  "lng": 103.8661217,
+  "description": "OpenStreetMap · Siem Reap region · 13.54386, 103.86612"
+ },
+ {
+  "id": "osm-node-13405884889",
+  "name": "Prasat Kbal Khla (Siem Reap)",
+  "km": "ប្រាសាទក្បាលខ្លា",
+  "category": "Temples",
+  "lat": 13.5513179,
+  "lng": 103.8060959,
+  "description": "OpenStreetMap · Siem Reap region · 13.55132, 103.80610"
+ },
+ {
+  "id": "osm-node-13406047002",
+  "name": "Prasat Kbal Romeas (Svay Chek)",
+  "km": "ប្រាសាទក្បាលរមាស",
+  "category": "Temples",
+  "lat": 13.5270931,
+  "lng": 103.7921447,
+  "description": "OpenStreetMap · Siem Reap region · 13.52709, 103.79214"
+ },
+ {
+  "id": "osm-node-13406377629",
+  "name": "Prasat Kok Ae Tboung",
+  "km": "ប្រាសាទគោកឯត្បូង",
+  "category": "Temples",
+  "lat": 13.5123587,
+  "lng": 103.8123151,
+  "description": "OpenStreetMap · Siem Reap region · 13.51236, 103.81232"
+ },
+ {
+  "id": "osm-node-13406394878",
+  "name": "Prasat Wat Slat",
+  "km": "ប្រាសាទវត្តស្លាត",
+  "category": "Temples",
+  "lat": 13.5410271,
+  "lng": 103.815087,
+  "description": "OpenStreetMap · Siem Reap region · 13.54103, 103.81509"
+ },
+ {
+  "id": "osm-node-13406403068",
+  "name": "Prasat Kok Pongro Tboung",
+  "km": "ប្រាសាទគោកពង្រត្បូង",
+  "category": "Temples",
+  "lat": 13.5560224,
+  "lng": 103.832466,
+  "description": "OpenStreetMap · Siem Reap region · 13.55602, 103.83247"
+ },
+ {
+  "id": "osm-node-13406422618",
+  "name": "Prasat Kraom Tomnup",
+  "km": "ប្រាសាទក្រោមទំនប់",
+  "category": "Temples",
+  "lat": 13.5063173,
+  "lng": 103.8283083,
+  "description": "OpenStreetMap · Siem Reap region · 13.50632, 103.82831"
+ },
+ {
+  "id": "osm-node-13406459566",
+  "name": "Tuol Kamnap (Kandaol)",
+  "km": "ទួលកំណប់",
+  "category": "Temples",
+  "lat": 13.530203,
+  "lng": 103.8329349,
+  "description": "OpenStreetMap · Siem Reap region · 13.53020, 103.83293"
+ },
+ {
+  "id": "osm-node-13406464156",
+  "name": "Kok Trapeang Kraol",
+  "km": "គោកត្រពាំងក្រោល",
+  "category": "Temples",
+  "lat": 13.5472478,
+  "lng": 103.7949107,
+  "description": "OpenStreetMap · Siem Reap region · 13.54725, 103.79491"
+ },
+ {
+  "id": "osm-node-13406474838",
+  "name": "Tuol Kanlok Tarin",
+  "km": "ទួលកន្លក់តារិន",
+  "category": "Temples",
+  "lat": 13.4900355,
+  "lng": 103.8523876,
+  "description": "OpenStreetMap · Siem Reap region · 13.49004, 103.85239"
+ },
+ {
+  "id": "osm-node-13406516327",
+  "name": "Tuol Kok Kreul",
+  "km": "ទួល",
+  "category": "Temples",
+  "lat": 13.4935164,
+  "lng": 103.8245443,
+  "description": "OpenStreetMap · Siem Reap region · 13.49352, 103.82454"
+ },
+ {
+  "id": "osm-node-13406618036",
+  "name": "Wat Moha Te",
+  "km": "វត្តមហាថេរ",
+  "category": "Temples",
+  "lat": 13.6432003,
+  "lng": 103.8754314,
+  "description": "OpenStreetMap · Siem Reap region · 13.64320, 103.87543"
+ },
+ {
+  "id": "osm-node-13406626447",
+  "name": "Prasat Makao",
+  "km": "ប្រាសាទម៉ាកៅ",
+  "category": "Temples",
+  "lat": 13.5511408,
+  "lng": 103.8450133,
+  "description": "OpenStreetMap · Siem Reap region · 13.55114, 103.84501"
+ },
+ {
+  "id": "osm-node-13406628511",
+  "name": "Prasat Neang Kangrei",
+  "km": "ប្រាសាទនាងកង្រី",
+  "category": "Temples",
+  "lat": 13.6599452,
+  "lng": 103.8632976,
+  "description": "OpenStreetMap · Siem Reap region · 13.65995, 103.86330"
+ },
+ {
+  "id": "osm-node-13408193683",
+  "name": "Prasat Pong Toek (Siem Reap)",
+  "km": "ប្រាសាទពងទឹក",
+  "category": "Temples",
+  "lat": 13.5039458,
+  "lng": 103.9105871,
+  "description": "OpenStreetMap · Siem Reap region · 13.50395, 103.91059"
+ },
+ {
+  "id": "osm-node-13408245328",
+  "name": "Prasat Pongro  (Kok Kandaol)",
+  "km": "ប្រាសាទពង្រ",
+  "category": "Temples",
+  "lat": 13.5344479,
+  "lng": 103.8399479,
+  "description": "OpenStreetMap · Siem Reap region · 13.53445, 103.83995"
+ },
+ {
+  "id": "osm-node-13408292449",
+  "name": "Prasat Phlov Prasat",
+  "km": "ប្រាសាទផ្លូវប្រាសាទ",
+  "category": "Temples",
+  "lat": 13.5292561,
+  "lng": 103.9161623,
+  "description": "OpenStreetMap · Siem Reap region · 13.52926, 103.91616"
+ },
+ {
+  "id": "osm-node-13408306797",
+  "name": "Kroes Prasat Lech",
+  "km": "គ្រឹះប្រាសាទលិច",
+  "category": "Temples",
+  "lat": 13.5254082,
+  "lng": 103.8313766,
+  "description": "OpenStreetMap · Siem Reap region · 13.52541, 103.83138"
+ },
+ {
+  "id": "osm-node-13408310603",
+  "name": "Kok Prasat (Phlong)",
+  "km": "គេាកប្រាសាទ",
+  "category": "Temples",
+  "lat": 13.4700749,
+  "lng": 103.8709193,
+  "description": "OpenStreetMap · Siem Reap region · 13.47007, 103.87092"
+ },
+ {
+  "id": "osm-node-13409348279",
+  "name": "Prasat Phnom Dei Kandal",
+  "km": "ប្រាសាទភ្នំដីកណ្តាល",
+  "category": "Temples",
+  "lat": 13.5267855,
+  "lng": 103.8571131,
+  "description": "OpenStreetMap · Siem Reap region · 13.52679, 103.85711"
+ },
+ {
+  "id": "osm-node-13409370435",
+  "name": "Kok Trapeang Ponlei",
+  "km": "គោកត្រពាំងពន្លៃ",
+  "category": "Temples",
+  "lat": 13.5133886,
+  "lng": 103.8045754,
+  "description": "OpenStreetMap · Siem Reap region · 13.51339, 103.80458"
+ },
+ {
+  "id": "osm-node-13409376935",
+  "name": "Prasat Preah Khan (Toap Svay)",
+  "km": "ប្រាសាទព្រះខ័ន",
+  "category": "Temples",
+  "lat": 13.6171072,
+  "lng": 103.7771844,
+  "description": "OpenStreetMap · Siem Reap region · 13.61711, 103.77718"
+ },
+ {
+  "id": "osm-node-13409407876",
+  "name": "Prasat Prei Vihear (Bampenh Reach)",
+  "km": "ប្រាសាទព្រៃវិហារ",
+  "category": "Temples",
+  "lat": 13.5225582,
+  "lng": 103.8703429,
+  "description": "OpenStreetMap · Siem Reap region · 13.52256, 103.87034"
+ },
+ {
+  "id": "osm-node-13409449093",
+  "name": "Prasat Slat Meanchey",
+  "km": "ប្រាសាទស្លាតមានជ័យ",
+  "category": "Temples",
+  "lat": 13.5252783,
+  "lng": 103.8156811,
+  "description": "OpenStreetMap · Siem Reap region · 13.52528, 103.81568"
+ },
+ {
+  "id": "osm-node-13409509056",
+  "name": "Prasat Sralau Srong",
+  "km": "ប្រាសាទស្រឡៅស្រោង",
+  "category": "Temples",
+  "lat": 13.6499654,
+  "lng": 103.8368178,
+  "description": "OpenStreetMap · Siem Reap region · 13.64997, 103.83682"
+ },
+ {
+  "id": "osm-node-13410249486",
+  "name": "Prasat Ta Som",
+  "km": "ប្រាសាទតាសោម",
+  "category": "Temples",
+  "lat": 13.464582,
+  "lng": 103.9130075,
+  "description": "OpenStreetMap · Siem Reap region · 13.46458, 103.91301"
+ },
+ {
+  "id": "osm-node-13410251221",
+  "name": "Kroes Trapeang Thkov",
+  "km": "គ្រឹះត្រពាំងថ្កូវ",
+  "category": "Temples",
+  "lat": 13.5043492,
+  "lng": 103.8187783,
+  "description": "OpenStreetMap · Siem Reap region · 13.50435, 103.81878"
+ },
+ {
+  "id": "osm-node-13410284706",
+  "name": "Tuol Trapeang Svay (Angkor Thom)",
+  "km": "ទួលត្រពាំងស្វាយ",
+  "category": "Temples",
+  "lat": 13.5012701,
+  "lng": 103.8696614,
+  "description": "OpenStreetMap · Siem Reap region · 13.50127, 103.86966"
+ },
+ {
+  "id": "osm-node-13410304572",
+  "name": "Neak Ta Trapeang Thkov",
+  "km": "អ្នាកតាត្រពាំងថ្កូវ",
+  "category": "Landmarks",
+  "lat": 13.5037318,
+  "lng": 103.8205545,
+  "description": "OpenStreetMap · Siem Reap region · 13.50373, 103.82055"
+ },
+ {
+  "id": "osm-node-13410311281",
+  "name": "Neak Ta Trapeang Phnai",
+  "km": "អ្នកតាត្រពាំងព្ណៃ",
+  "category": "Landmarks",
+  "lat": 13.5129466,
+  "lng": 103.8801709,
+  "description": "OpenStreetMap · Siem Reap region · 13.51295, 103.88017"
+ },
+ {
+  "id": "osm-node-13410319676",
+  "name": "Eastern Gate of Ta Som",
+  "km": "ប្រាសាទតាសោមក្លោងទ្វារខាងកើត",
+  "category": "Landmarks",
+  "lat": 13.4646444,
+  "lng": 103.9143275,
+  "description": "OpenStreetMap · Siem Reap region · 13.46464, 103.91433"
+ },
+ {
+  "id": "osm-node-13410329366",
+  "name": "West Gate of Ta Som",
+  "km": "ប្រាសាទតាសោមក្លោងទ្វារខាងលិច",
+  "category": "Landmarks",
+  "lat": 13.4645045,
+  "lng": 103.9121,
+  "description": "OpenStreetMap · Siem Reap region · 13.46450, 103.91210"
+ },
+ {
+  "id": "osm-node-13410336325",
+  "name": "Tuol Wat Chas (Angkor Thom)",
+  "km": "ទួលវត្តចាស់",
+  "category": "Temples",
+  "lat": 13.558071,
+  "lng": 103.8760467,
+  "description": "OpenStreetMap · Siem Reap region · 13.55807, 103.87605"
+ },
+ {
+  "id": "osm-node-13410395583",
+  "name": "Prasat Wat Prasat (Siem Reap)",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.6214718,
+  "lng": 103.8076164,
+  "description": "OpenStreetMap · Siem Reap region · 13.62147, 103.80762"
+ },
+ {
+  "id": "osm-node-13410401172",
+  "name": "Tuol (Svay Chek)",
+  "km": "ទួល",
+  "category": "Temples",
+  "lat": 13.5053372,
+  "lng": 103.8234745,
+  "description": "OpenStreetMap · Siem Reap region · 13.50534, 103.82347"
+ },
+ {
+  "id": "osm-node-13410414952",
+  "name": "Tuol Yeay Nak",
+  "km": "ទួលយាយណក",
+  "category": "Temples",
+  "lat": 13.6539518,
+  "lng": 103.8828538,
+  "description": "OpenStreetMap · Siem Reap region · 13.65395, 103.88285"
+ },
+ {
+  "id": "osm-node-13411248099",
+  "name": "Angkor Thom Depository",
+  "km": "ដេប៉ូអង្គរធំ",
+  "category": "Landmarks",
+  "lat": 13.4414795,
+  "lng": 103.8551549,
+  "description": "OpenStreetMap · Siem Reap region · 13.44148, 103.85515"
+ },
+ {
+  "id": "osm-node-13411310569",
+  "name": "Angkor Thom - East Gate, Gate of the Dead",
+  "km": "អង្គរធំខ្លោងទ្វារខ្មោច",
+  "category": "Landmarks",
+  "lat": 13.4414873,
+  "lng": 103.8731374,
+  "description": "OpenStreetMap · Siem Reap region · 13.44149, 103.87314"
+ },
+ {
+  "id": "osm-node-13411326534",
+  "name": "Angkor Thom Victory Gate",
+  "km": "អង្គរធំខ្លោងទ្វារជ័យ",
+  "category": "Landmarks",
+  "lat": 13.4460716,
+  "lng": 103.8730495,
+  "description": "OpenStreetMap · Siem Reap region · 13.44607, 103.87305"
+ },
+ {
+  "id": "osm-node-13411373913",
+  "name": "Angkor Thom Laterite Edicule N",
+  "km": "ប្រាសាទជ្រុងភាគឥសាន្ត",
+  "category": "Landmarks",
+  "lat": 13.4529101,
+  "lng": 103.8724042,
+  "description": "OpenStreetMap · Siem Reap region · 13.45291, 103.87240"
+ },
+ {
+  "id": "osm-node-13411485644",
+  "name": "Kroes Andos",
+  "km": "គ្រឹះអណ្តោះ",
+  "category": "Temples",
+  "lat": 13.4578931,
+  "lng": 103.8282054,
+  "description": "OpenStreetMap · Siem Reap region · 13.45789, 103.82821"
+ },
+ {
+  "id": "osm-node-13411496524",
+  "name": "Kok Ampil (Krabei Riel)",
+  "km": "គោកអំពិល",
+  "category": "Temples",
+  "lat": 13.3828502,
+  "lng": 103.7648758,
+  "description": "OpenStreetMap · Siem Reap region · 13.38285, 103.76488"
+ },
+ {
+  "id": "osm-node-13413193332",
+  "name": "Neak Ta Banteay Chheu",
+  "km": "អ្នកតាបន្ទាយឈើ",
+  "category": "Landmarks",
+  "lat": 13.4194954,
+  "lng": 103.7969961,
+  "description": "OpenStreetMap · Siem Reap region · 13.41950, 103.79700"
+ },
+ {
+  "id": "osm-node-13414349044",
+  "name": "Prasat Bay Ka-aek",
+  "km": "ប្រាសាទបាយក្អែក",
+  "category": "Temples",
+  "lat": 13.4117338,
+  "lng": 103.856729,
+  "description": "OpenStreetMap · Siem Reap region · 13.41173, 103.85673"
+ },
+ {
+  "id": "osm-node-13414361700",
+  "name": "Tuol Boeng Kray",
+  "km": "ទួលបឹងក្រាយ",
+  "category": "Temples",
+  "lat": 13.3897082,
+  "lng": 103.7905432,
+  "description": "OpenStreetMap · Siem Reap region · 13.38971, 103.79054"
+ },
+ {
+  "id": "osm-node-13414369213",
+  "name": "Sthani Lor Borann Bangkaong",
+  "km": "ស្ថានីយ៍ឡបុរាណបង្កោង",
+  "category": "Landmarks",
+  "lat": 13.3799616,
+  "lng": 103.9845537,
+  "description": "OpenStreetMap · Siem Reap region · 13.37996, 103.98455"
+ },
+ {
+  "id": "osm-node-13414387410",
+  "name": "Tuol Bakong",
+  "km": "ទួលបាគង",
+  "category": "Temples",
+  "lat": 13.3784122,
+  "lng": 103.9491368,
+  "description": "OpenStreetMap · Siem Reap region · 13.37841, 103.94914"
+ },
+ {
+  "id": "osm-node-13421746424",
+  "name": "Prasat Kok Ballangk (Chreav)",
+  "km": "ប្រាសាទគោកបល្ល័ង្គ",
+  "category": "Temples",
+  "lat": 13.3314302,
+  "lng": 103.8610349,
+  "description": "OpenStreetMap · Siem Reap region · 13.33143, 103.86103"
+ },
+ {
+  "id": "osm-node-13423763165",
+  "name": "Kok Chroeng",
+  "km": "គោកជ្រឹង",
+  "category": "Temples",
+  "lat": 13.3226711,
+  "lng": 103.858938,
+  "description": "OpenStreetMap · Siem Reap region · 13.32267, 103.85894"
+ },
+ {
+  "id": "osm-node-13423785303",
+  "name": "Prasat Chedei (Siem Reap)",
+  "km": "ប្រាសាទចេតិយ៍",
+  "category": "Temples",
+  "lat": 13.3267935,
+  "lng": 103.7979305,
+  "description": "OpenStreetMap · Siem Reap region · 13.32679, 103.79793"
+ },
+ {
+  "id": "osm-node-13424379733",
+  "name": "Tuol Chan Pongro",
+  "km": "ទួលច័ន្ទពង្រ",
+  "category": "Temples",
+  "lat": 13.4557513,
+  "lng": 103.8115748,
+  "description": "OpenStreetMap · Siem Reap region · 13.45575, 103.81157"
+ },
+ {
+  "id": "osm-node-13424383248",
+  "name": "Kok Daun Kom",
+  "km": "គោកដូនគោម",
+  "category": "Temples",
+  "lat": 13.3762923,
+  "lng": 103.7815611,
+  "description": "OpenStreetMap · Siem Reap region · 13.37629, 103.78156"
+ },
+ {
+  "id": "osm-node-13424396311",
+  "name": "Wat Chanlaong",
+  "km": "ត្តចន្លោង",
+  "category": "Temples",
+  "lat": 13.3664679,
+  "lng": 103.8012293,
+  "description": "OpenStreetMap · Siem Reap region · 13.36647, 103.80123"
+ },
+ {
+  "id": "osm-node-13424402593",
+  "name": "Kuk Duek Por",
+  "km": "គុកដឹកពរ",
+  "category": "Temples",
+  "lat": 13.3472578,
+  "lng": 103.8052722,
+  "description": "OpenStreetMap · Siem Reap region · 13.34726, 103.80527"
+ },
+ {
+  "id": "osm-node-13424419042",
+  "name": "Kok Daung (Chreav)",
+  "km": "គោកដូង",
+  "category": "Temples",
+  "lat": 13.3193777,
+  "lng": 103.8846059,
+  "description": "OpenStreetMap · Siem Reap region · 13.31938, 103.88461"
+ },
+ {
+  "id": "osm-node-13424456651",
+  "name": "Neak Ta Dek",
+  "km": "អ្នកតាដេក",
+  "category": "Temples",
+  "lat": 13.4384365,
+  "lng": 103.8955772,
+  "description": "OpenStreetMap · Siem Reap region · 13.43844, 103.89558"
+ },
+ {
+  "id": "osm-node-13424506318",
+  "name": "Prasat Hae Phka",
+  "km": "ប្រាសាទហែផ្កា",
+  "category": "Temples",
+  "lat": 13.3160976,
+  "lng": 103.8996537,
+  "description": "OpenStreetMap · Siem Reap region · 13.31610, 103.89965"
+ },
+ {
+  "id": "osm-node-13424595221",
+  "name": "Kok Kanhchoan",
+  "km": "គោកកញ្ជន់",
+  "category": "Temples",
+  "lat": 13.3569115,
+  "lng": 103.8427036,
+  "description": "OpenStreetMap · Siem Reap region · 13.35691, 103.84270"
+ },
+ {
+  "id": "osm-node-13424616830",
+  "name": "Kok Kamnap (Krasang)",
+  "km": "គោកកំណប់",
+  "category": "Temples",
+  "lat": 13.3300224,
+  "lng": 103.86717,
+  "description": "OpenStreetMap · Siem Reap region · 13.33002, 103.86717"
+ },
+ {
+  "id": "osm-node-13424625734",
+  "name": "Kok Kamnhaeng",
+  "km": "គោកកំញែង",
+  "category": "Temples",
+  "lat": 13.3470497,
+  "lng": 103.8004232,
+  "description": "OpenStreetMap · Siem Reap region · 13.34705, 103.80042"
+ },
+ {
+  "id": "osm-node-13426358016",
+  "name": "Kok Kbal Romeas (Siem Reap)",
+  "km": "គោកក្បាលរមាស",
+  "category": "Temples",
+  "lat": 13.3998078,
+  "lng": 103.821148,
+  "description": "OpenStreetMap · Siem Reap region · 13.39981, 103.82115"
+ },
+ {
+  "id": "osm-node-13426416185",
+  "name": "Prasat Kok Prasat (Kok Dong)",
+  "km": "ប្រាសាទគេាកប្រាសាទ",
+  "category": "Temples",
+  "lat": 13.3896926,
+  "lng": 103.8247068,
+  "description": "OpenStreetMap · Siem Reap region · 13.38969, 103.82471"
+ },
+ {
+  "id": "osm-node-13426431790",
+  "name": "Kok Kmaoch",
+  "km": "គេាកខ្មោច",
+  "category": "Temples",
+  "lat": 13.3887532,
+  "lng": 103.8216507,
+  "description": "OpenStreetMap · Siem Reap region · 13.38875, 103.82165"
+ },
+ {
+  "id": "osm-node-13426440621",
+  "name": "Kok Kdei (Veal)",
+  "km": "គោកក្តី",
+  "category": "Temples",
+  "lat": 13.336419,
+  "lng": 103.8139852,
+  "description": "OpenStreetMap · Siem Reap region · 13.33642, 103.81399"
+ },
+ {
+  "id": "osm-node-13426464896",
+  "name": "Kok Kroes (Bos Kralanh)",
+  "km": "គោកគ្រឹះ",
+  "category": "Temples",
+  "lat": 13.3325148,
+  "lng": 103.9030694,
+  "description": "OpenStreetMap · Siem Reap region · 13.33251, 103.90307"
+ },
+ {
+  "id": "osm-node-13426480217",
+  "name": "Kok Krabei Riel",
+  "km": "គេាកក្របីរៀល",
+  "category": "Temples",
+  "lat": 13.358814,
+  "lng": 103.7804793,
+  "description": "OpenStreetMap · Siem Reap region · 13.35881, 103.78048"
+ },
+ {
+  "id": "osm-node-13426486356",
+  "name": "Kok Kroes (Prei Koy)",
+  "km": "គេាកគ្រឹះ",
+  "category": "Temples",
+  "lat": 13.3750702,
+  "lng": 103.9146372,
+  "description": "OpenStreetMap · Siem Reap region · 13.37507, 103.91464"
+ },
+ {
+  "id": "osm-node-13426858789",
+  "name": "Prasat Kandal Srah Srang",
+  "km": "ប្រាសាទកណ្តាលស្រះស្រង់",
+  "category": "Temples",
+  "lat": 13.4308384,
+  "lng": 103.9069369,
+  "description": "OpenStreetMap · Siem Reap region · 13.43084, 103.90694"
+ },
+ {
+  "id": "osm-node-13426888311",
+  "name": "Kroes Kok Kanhchoan",
+  "km": "គ្រឹះគោកកញ្ជាន់",
+  "category": "Temples",
+  "lat": 13.3835072,
+  "lng": 103.9598505,
+  "description": "OpenStreetMap · Siem Reap region · 13.38351, 103.95985"
+ },
+ {
+  "id": "osm-node-13426927092",
+  "name": "Neak Ta Kok Krau",
+  "km": "អ្នកតាគេាកក្រៅ",
+  "category": "Landmarks",
+  "lat": 13.4577444,
+  "lng": 103.8504971,
+  "description": "OpenStreetMap · Siem Reap region · 13.45774, 103.85050"
+ },
+ {
+  "id": "osm-node-13427250247",
+  "name": "Prasat Kok Daun Bok",
+  "km": "ប្រាសាទគោកដូនប៉ុក",
+  "category": "Temples",
+  "lat": 13.325966,
+  "lng": 103.8351105,
+  "description": "OpenStreetMap · Siem Reap region · 13.32597, 103.83511"
+ },
+ {
+  "id": "osm-node-13427274465",
+  "name": "Prasat Kok Ku (Siem Reap)",
+  "km": "ប្រាសាទគោកគូ",
+  "category": "Temples",
+  "lat": 13.3200676,
+  "lng": 103.8834145,
+  "description": "OpenStreetMap · Siem Reap region · 13.32007, 103.88341"
+ },
+ {
+  "id": "osm-node-13427347929",
+  "name": "Prasat Kok Pongro (Nokor Phnom)",
+  "km": "ប្រាសាទគោកពង្រ",
+  "category": "Temples",
+  "lat": 13.4036163,
+  "lng": 103.9027593,
+  "description": "OpenStreetMap · Siem Reap region · 13.40362, 103.90276"
+ },
+ {
+  "id": "osm-node-13427352916",
+  "name": "Prasat Kok Neak Ta",
+  "km": "ប្រាសាទគោកអ្នកតា",
+  "category": "Temples",
+  "lat": 13.3177487,
+  "lng": 103.8588375,
+  "description": "OpenStreetMap · Siem Reap region · 13.31775, 103.85884"
+ },
+ {
+  "id": "osm-node-13427367435",
+  "name": "Prasat Kok Pongro (Kok Chan)",
+  "km": "ប្រាសាទគោកពង្រ",
+  "category": "Temples",
+  "lat": 13.3902515,
+  "lng": 103.9124354,
+  "description": "OpenStreetMap · Siem Reap region · 13.39025, 103.91244"
+ },
+ {
+  "id": "osm-node-13427407457",
+  "name": "Prasat Kok Sla Ket",
+  "km": "ប្រាសាទគោកស្លាកែត",
+  "category": "Temples",
+  "lat": 13.3855282,
+  "lng": 103.7973605,
+  "description": "OpenStreetMap · Siem Reap region · 13.38553, 103.79736"
+ },
+ {
+  "id": "osm-node-13427435086",
+  "name": "Prasat Kok Ta Snah",
+  "km": "ប្រាសាទគោកតាស្នា",
+  "category": "Temples",
+  "lat": 13.3461785,
+  "lng": 103.8075401,
+  "description": "OpenStreetMap · Siem Reap region · 13.34618, 103.80754"
+ },
+ {
+  "id": "osm-node-13427485207",
+  "name": "Prasat Kroes (Siem Reap)",
+  "km": "ប្រាសាទគ្រឹះ",
+  "category": "Temples",
+  "lat": 13.3536138,
+  "lng": 103.8806955,
+  "description": "OpenStreetMap · Siem Reap region · 13.35361, 103.88070"
+ },
+ {
+  "id": "osm-node-13428522613",
+  "name": "Kbal Damrei",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4059182,
+  "lng": 103.8555735,
+  "description": "OpenStreetMap · Siem Reap region · 13.40592, 103.85557"
+ },
+ {
+  "id": "osm-node-13428618133",
+  "name": "Neak Ta Trapeang Khnar",
+  "km": "នកតាត្រពាំងខ្នា",
+  "category": "Landmarks",
+  "lat": 13.3393689,
+  "lng": 103.8984267,
+  "description": "OpenStreetMap · Siem Reap region · 13.33937, 103.89843"
+ },
+ {
+  "id": "osm-node-13428659566",
+  "name": "Tuol Prasat Khnar",
+  "km": "ទួលប្រាសាទខ្នារ",
+  "category": "Temples",
+  "lat": 13.3762258,
+  "lng": 103.7690228,
+  "description": "OpenStreetMap · Siem Reap region · 13.37623, 103.76902"
+ },
+ {
+  "id": "osm-node-13429292863",
+  "name": "Tuol Kamnap (Sla Kram)",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3683056,
+  "lng": 103.8749484,
+  "description": "OpenStreetMap · Siem Reap region · 13.36831, 103.87495"
+ },
+ {
+  "id": "osm-node-13430296781",
+  "name": "Tuol Kanhchoan Ta Sek",
+  "km": "កញ្ជាន់តាសេក",
+  "category": "Temples",
+  "lat": 13.3629766,
+  "lng": 103.8904362,
+  "description": "OpenStreetMap · Siem Reap region · 13.36298, 103.89044"
+ },
+ {
+  "id": "osm-node-13430455382",
+  "name": "Tuol Kanhchoan Ta Vaen",
+  "km": "ទួលកញ្ជាន់តាវែង",
+  "category": "Temples",
+  "lat": 13.3597801,
+  "lng": 103.9004566,
+  "description": "OpenStreetMap · Siem Reap region · 13.35978, 103.90046"
+ },
+ {
+  "id": "osm-node-13430584158",
+  "name": "Tuol Khlok Khowng",
+  "km": "ទួលឃ្លោកកោង",
+  "category": "Temples",
+  "lat": 13.4541628,
+  "lng": 103.8118477,
+  "description": "OpenStreetMap · Siem Reap region · 13.45416, 103.81185"
+ },
+ {
+  "id": "osm-node-13430586017",
+  "name": "Tuol Kau",
+  "km": "ទួលកៅ",
+  "category": "Temples",
+  "lat": 13.3209322,
+  "lng": 103.8990369,
+  "description": "OpenStreetMap · Siem Reap region · 13.32093, 103.89904"
+ },
+ {
+  "id": "osm-node-13430714739",
+  "name": "Tuol Koh Kou",
+  "km": "ទួលកោះគូ",
+  "category": "Temples",
+  "lat": 13.396106,
+  "lng": 103.822435,
+  "description": "OpenStreetMap · Siem Reap region · 13.39611, 103.82243"
+ },
+ {
+  "id": "osm-node-13431024761",
+  "name": "Tuol Kok Putrea",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3365929,
+  "lng": 103.8179488,
+  "description": "OpenStreetMap · Siem Reap region · 13.33659, 103.81795"
+ },
+ {
+  "id": "osm-node-13431058095",
+  "name": "Tuol Kok Ta Lon",
+  "km": "ទួលគោកតាលន់",
+  "category": "Temples",
+  "lat": 13.3893539,
+  "lng": 103.8243231,
+  "description": "OpenStreetMap · Siem Reap region · 13.38935, 103.82432"
+ },
+ {
+  "id": "osm-node-13431063960",
+  "name": "Tuol Kok Roka (Siem Reap)",
+  "km": "ទួលគេាករកា",
+  "category": "Temples",
+  "lat": 13.3926671,
+  "lng": 103.8253359,
+  "description": "OpenStreetMap · Siem Reap region · 13.39267, 103.82534"
+ },
+ {
+  "id": "osm-node-13431091180",
+  "name": "Tuol Krapeu Slap",
+  "km": "ទួលក្រពេីស្លាប់",
+  "category": "Temples",
+  "lat": 13.3140935,
+  "lng": 103.9018839,
+  "description": "OpenStreetMap · Siem Reap region · 13.31409, 103.90188"
+ },
+ {
+  "id": "osm-node-13431202843",
+  "name": "Kok Louk",
+  "km": "គេាកលោក",
+  "category": "Temples",
+  "lat": 13.3382279,
+  "lng": 103.7935477,
+  "description": "OpenStreetMap · Siem Reap region · 13.33823, 103.79355"
+ },
+ {
+  "id": "osm-node-13432340629",
+  "name": "Prasat Lbeuk Daun Om",
+  "km": "ប្រាសាទល្បើកដូនអុំ",
+  "category": "Temples",
+  "lat": 13.3822691,
+  "lng": 103.7887467,
+  "description": "OpenStreetMap · Siem Reap region · 13.38227, 103.78875"
+ },
+ {
+  "id": "osm-node-13432671436",
+  "name": "Ta Noreay temple",
+  "km": "អ្នកតានរាយណ៍",
+  "category": "Temples",
+  "lat": 13.4203726,
+  "lng": 103.8087589,
+  "description": "OpenStreetMap · Siem Reap region · 13.42037, 103.80876"
+ },
+ {
+  "id": "osm-node-13434078591",
+  "name": "Prei temple",
+  "km": "ប្រាសាទព្រៃ",
+  "category": "Temples",
+  "lat": 13.3997722,
+  "lng": 103.8099906,
+  "description": "OpenStreetMap · Siem Reap region · 13.39977, 103.80999"
+ },
+ {
+  "id": "osm-node-13434162444",
+  "name": "Prasat Srok Russei",
+  "km": "ប្រាសាទស្រុកឫស្សី",
+  "category": "Temples",
+  "lat": 13.3299031,
+  "lng": 103.8733423,
+  "description": "OpenStreetMap · Siem Reap region · 13.32990, 103.87334"
+ },
+ {
+  "id": "osm-node-13564842589",
+  "name": "Buddha footprint",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.423832,
+  "lng": 103.85728,
+  "description": "OpenStreetMap · Siem Reap region · 13.42383, 103.85728"
+ },
+ {
+  "id": "osm-node-13619627364",
+  "name": "វត្តកោះកែវិជ័យ ព្រៃបង្ហើយ (ហៅវត្តព្រៃដង្ហើម)",
+  "km": "វត្តកោះកែវិជ័យ ព្រៃបង្ហើយ (ហៅវត្តព្រៃដង្ហើម)",
+  "category": "Temples",
+  "lat": 13.3669674,
+  "lng": 103.7448819,
+  "description": "OpenStreetMap · Siem Reap region · 13.36697, 103.74488"
+ },
+ {
+  "id": "osm-node-13711396282",
+  "name": "Prasat Toap Chey Thom",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4488285,
+  "lng": 104.3495186,
+  "description": "OpenStreetMap · Siem Reap region · 13.44883, 104.34952"
+ },
+ {
+  "id": "osm-node-13711429907",
+  "name": "Kroes Ka Baen",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.509222,
+  "lng": 104.3117611,
+  "description": "OpenStreetMap · Siem Reap region · 13.50922, 104.31176"
+ },
+ {
+  "id": "osm-node-13748862500",
+  "name": "KLBC2",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.6219128,
+  "lng": 104.1034109,
+  "description": "OpenStreetMap · Siem Reap region · 13.62191, 104.10341"
+ },
+ {
+  "id": "osm-way-26749066",
+  "name": "Former Siem Reap International Airport",
+  "km": "អាកាសយានដ្ឋានអន្តរជាតិសៀមរាប",
+  "category": "Nature",
+  "lat": 13.4109079,
+  "lng": 103.8126787,
+  "description": "OpenStreetMap · Siem Reap region · 13.41091, 103.81268"
+ },
+ {
+  "id": "osm-way-39842240",
+  "name": "Southern Library",
+  "km": "ប្រាសាទអង្គរវត្ត បណ្ណាល័យខាងជើង",
+  "category": "Temples",
+  "lat": 13.4121957,
+  "lng": 103.8635197,
+  "description": "OpenStreetMap · Siem Reap region · 13.41220, 103.86352"
+ },
+ {
+  "id": "osm-way-39849825",
+  "name": "Thommanon",
+  "km": "ប្រាសាទធម្មនន្ទ",
+  "category": "Landmarks",
+  "lat": 13.44729,
+  "lng": 103.8775949,
+  "description": "OpenStreetMap · Siem Reap region · 13.44729, 103.87759"
+ },
+ {
+  "id": "osm-way-39849826",
+  "name": "Prasat Chau Say Tevoda",
+  "km": "ប្រាសាទចៅសាយទេវតា",
+  "category": "Temples",
+  "lat": 13.4454049,
+  "lng": 103.8775596,
+  "description": "OpenStreetMap · Siem Reap region · 13.44540, 103.87756"
+ },
+ {
+  "id": "osm-way-91214791",
+  "name": "Spean Kampong Kdei",
+  "km": "ស្ពានព្រះទិស",
+  "category": "Landmarks",
+  "lat": 13.1265651,
+  "lng": 104.3392755,
+  "description": "OpenStreetMap · Siem Reap region · 13.12657, 104.33928"
+ },
+ {
+  "id": "osm-way-120320892",
+  "name": "Library",
+  "km": "ប្រាសាទអង្គរវត្ត បណ្ណាល័យព្រះពាន់ខាងជើង",
+  "category": "Temples",
+  "lat": 13.4130778,
+  "lng": 103.8661072,
+  "description": "OpenStreetMap · Siem Reap region · 13.41308, 103.86611"
+ },
+ {
+  "id": "osm-way-120320893",
+  "name": "Library",
+  "km": "ប្រាសាទអង្គរវត្ត បណ្ណាល័យព្រះពាន់ខាងជើង",
+  "category": "Temples",
+  "lat": 13.4118626,
+  "lng": 103.8661112,
+  "description": "OpenStreetMap · Siem Reap region · 13.41186, 103.86611"
+ },
+ {
+  "id": "osm-way-168084293",
+  "name": "Ta Som",
+  "km": "ប្រាសាទតាសោម",
+  "category": "Landmarks",
+  "lat": 13.4645539,
+  "lng": 103.9132121,
+  "description": "OpenStreetMap · Siem Reap region · 13.46455, 103.91321"
+ },
+ {
+  "id": "osm-way-172870508",
+  "name": "Wat Prom Rath",
+  "km": "វត្តព្រហ្មរតន៍",
+  "category": "Temples",
+  "lat": 13.3551378,
+  "lng": 103.8565756,
+  "description": "OpenStreetMap · Siem Reap region · 13.35514, 103.85658"
+ },
+ {
+  "id": "osm-way-172870509",
+  "name": "Wat Bo",
+  "km": "វត្តបូព៌",
+  "category": "Temples",
+  "lat": 13.3563568,
+  "lng": 103.8625299,
+  "description": "OpenStreetMap · Siem Reap region · 13.35636, 103.86253"
+ },
+ {
+  "id": "osm-way-172870511",
+  "name": "Wat Preah Enkoasa",
+  "km": "វត្តព្រះអង្គកោសា",
+  "category": "Temples",
+  "lat": 13.3689802,
+  "lng": 103.8650435,
+  "description": "OpenStreetMap · Siem Reap region · 13.36898, 103.86504"
+ },
+ {
+  "id": "osm-way-172870512",
+  "name": "Wat Preah Enkoasey",
+  "km": "វត្តព្រះអង្គកោសី",
+  "category": "Temples",
+  "lat": 13.3723064,
+  "lng": 103.8664356,
+  "description": "OpenStreetMap · Siem Reap region · 13.37231, 103.86644"
+ },
+ {
+  "id": "osm-way-172870514",
+  "name": "Wat Kauk Ba Trey",
+  "km": "វត្តគោកបាទ្រី",
+  "category": "Temples",
+  "lat": 13.3790606,
+  "lng": 103.8348538,
+  "description": "OpenStreetMap · Siem Reap region · 13.37906, 103.83485"
+ },
+ {
+  "id": "osm-way-172870515",
+  "name": "Wat Kesararam",
+  "km": "វត្តកេសារារាម",
+  "category": "Temples",
+  "lat": 13.3649061,
+  "lng": 103.855261,
+  "description": "OpenStreetMap · Siem Reap region · 13.36491, 103.85526"
+ },
+ {
+  "id": "osm-way-190539324",
+  "name": "Wat Polanka",
+  "km": "វត្តពោធិលង្កា",
+  "category": "Temples",
+  "lat": 13.3650734,
+  "lng": 103.863835,
+  "description": "OpenStreetMap · Siem Reap region · 13.36507, 103.86383"
+ },
+ {
+  "id": "osm-way-190543096",
+  "name": "Wat Svay",
+  "km": "វត្តស្វាយ",
+  "category": "Temples",
+  "lat": 13.3419498,
+  "lng": 103.85398,
+  "description": "OpenStreetMap · Siem Reap region · 13.34195, 103.85398"
+ },
+ {
+  "id": "osm-way-190543555",
+  "name": "Wat Chork",
+  "km": "វត្តចក",
+  "category": "Temples",
+  "lat": 13.3422365,
+  "lng": 103.8327168,
+  "description": "OpenStreetMap · Siem Reap region · 13.34224, 103.83272"
+ },
+ {
+  "id": "osm-way-190678938",
+  "name": "Wat Svay Romeat",
+  "km": "វត្តស្វាយរមៀត",
+  "category": "Temples",
+  "lat": 13.4242923,
+  "lng": 103.8170487,
+  "description": "OpenStreetMap · Siem Reap region · 13.42429, 103.81705"
+ },
+ {
+  "id": "osm-way-190678997",
+  "name": "Wat Tuol Khpos",
+  "km": "វត្តទោលខ្ពស់",
+  "category": "Temples",
+  "lat": 13.4501884,
+  "lng": 103.7642158,
+  "description": "OpenStreetMap · Siem Reap region · 13.45019, 103.76422"
+ },
+ {
+  "id": "osm-way-194604371",
+  "name": "Baksei Chamkrong",
+  "km": "ប្រាសាទបក្សីចាំក្រុង",
+  "category": "Temples",
+  "lat": 13.4252343,
+  "lng": 103.858269,
+  "description": "OpenStreetMap · Siem Reap region · 13.42523, 103.85827"
+ },
+ {
+  "id": "osm-way-194605064",
+  "name": "Prasat Prei",
+  "km": "ប្រាសាទរ៌ព",
+  "category": "Temples",
+  "lat": 13.4679092,
+  "lng": 103.877125,
+  "description": "OpenStreetMap · Siem Reap region · 13.46791, 103.87713"
+ },
+ {
+  "id": "osm-way-194605065",
+  "name": "Krol Romeas",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4582809,
+  "lng": 103.8635508,
+  "description": "OpenStreetMap · Siem Reap region · 13.45828, 103.86355"
+ },
+ {
+  "id": "osm-way-194606854",
+  "name": "South Khleang temple",
+  "km": "ប្រាសាទឃ្លាំងខាងត្បូង",
+  "category": "Temples",
+  "lat": 13.4444628,
+  "lng": 103.8607471,
+  "description": "OpenStreetMap · Siem Reap region · 13.44446, 103.86075"
+ },
+ {
+  "id": "osm-way-194606858",
+  "name": "Preah Palilay",
+  "km": "ប្រាសាទព្រះប៉ាលីឡៃ",
+  "category": "Landmarks",
+  "lat": 13.4489973,
+  "lng": 103.8552289,
+  "description": "OpenStreetMap · Siem Reap region · 13.44900, 103.85523"
+ },
+ {
+  "id": "osm-way-194608120",
+  "name": "Phnom Bok",
+  "km": "ប្រាសាទភ្នំបូក",
+  "category": "Landmarks",
+  "lat": 13.4661705,
+  "lng": 103.9833107,
+  "description": "OpenStreetMap · Siem Reap region · 13.46617, 103.98331"
+ },
+ {
+  "id": "osm-way-194615994",
+  "name": "Kbal Spean",
+  "km": "ក្បាលស្ពាន",
+  "category": "Landmarks",
+  "lat": 13.6860067,
+  "lng": 104.0159358,
+  "description": "OpenStreetMap · Siem Reap region · 13.68601, 104.01594"
+ },
+ {
+  "id": "osm-way-194617666",
+  "name": "Prei Monti Temple",
+  "km": "ប្រាសាទព្រៃមន្ទីរ",
+  "category": "Temples",
+  "lat": 13.3278399,
+  "lng": 103.9710482,
+  "description": "OpenStreetMap · Siem Reap region · 13.32784, 103.97105"
+ },
+ {
+  "id": "osm-way-194617668",
+  "name": "Prasat Prei Khmeng (Boeng Khnar)",
+  "km": "ប្រាសាទព្រៃក្មេង",
+  "category": "Temples",
+  "lat": 13.4280175,
+  "lng": 103.7575166,
+  "description": "OpenStreetMap · Siem Reap region · 13.42802, 103.75752"
+ },
+ {
+  "id": "osm-way-194617982",
+  "name": "Koh Ho temple",
+  "km": "ប្រាសាទកោះហូរ",
+  "category": "Temples",
+  "lat": 13.42209,
+  "lng": 103.7909827,
+  "description": "OpenStreetMap · Siem Reap region · 13.42209, 103.79098"
+ },
+ {
+  "id": "osm-way-194785525",
+  "name": "Phnom Rung Temple",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4505101,
+  "lng": 103.7708888,
+  "description": "OpenStreetMap · Siem Reap region · 13.45051, 103.77089"
+ },
+ {
+  "id": "osm-way-194787399",
+  "name": "Kok Por Temple",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4657832,
+  "lng": 103.7754931,
+  "description": "OpenStreetMap · Siem Reap region · 13.46578, 103.77549"
+ },
+ {
+  "id": "osm-way-204936836",
+  "name": "Prasat Neam Rup",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4946106,
+  "lng": 103.7795276,
+  "description": "OpenStreetMap · Siem Reap region · 13.49461, 103.77953"
+ },
+ {
+  "id": "osm-way-205040958",
+  "name": "Prasat Vat Chedai",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3268371,
+  "lng": 103.7972951,
+  "description": "OpenStreetMap · Siem Reap region · 13.32684, 103.79730"
+ },
+ {
+  "id": "osm-way-205078328",
+  "name": "Wat Athvear",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3235298,
+  "lng": 103.8410196,
+  "description": "OpenStreetMap · Siem Reap region · 13.32353, 103.84102"
+ },
+ {
+  "id": "osm-way-219638950",
+  "name": "Wat PorthiBanteay Chey",
+  "km": "វត្តពោធិ៍បន្ទាយជ័យ",
+  "category": "Temples",
+  "lat": 13.3164134,
+  "lng": 103.8517842,
+  "description": "OpenStreetMap · Siem Reap region · 13.31641, 103.85178"
+ },
+ {
+  "id": "osm-way-219639044",
+  "name": "Wat Aragn Sakor",
+  "km": "វត្តអារញ្ញសាគរ",
+  "category": "Temples",
+  "lat": 13.3101318,
+  "lng": 103.8499589,
+  "description": "OpenStreetMap · Siem Reap region · 13.31013, 103.84996"
+ },
+ {
+  "id": "osm-way-219640674",
+  "name": "Wat Chonlaong",
+  "km": "វត្តចន្លោង",
+  "category": "Temples",
+  "lat": 13.3666282,
+  "lng": 103.8010348,
+  "description": "OpenStreetMap · Siem Reap region · 13.36663, 103.80103"
+ },
+ {
+  "id": "osm-way-219641017",
+  "name": "Wat Than Noko Reach Thorm Meta",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3724631,
+  "lng": 103.8242853,
+  "description": "OpenStreetMap · Siem Reap region · 13.37246, 103.82429"
+ },
+ {
+  "id": "osm-way-219641235",
+  "name": "Wat Svay Thom",
+  "km": "វត្តស្វាយធំ",
+  "category": "Temples",
+  "lat": 13.355112,
+  "lng": 103.9205163,
+  "description": "OpenStreetMap · Siem Reap region · 13.35511, 103.92052"
+ },
+ {
+  "id": "osm-way-222058354",
+  "name": "Neak Poun temple",
+  "km": "ប្រាសាទនាគព័ន្ធ",
+  "category": "Temples",
+  "lat": 13.4631911,
+  "lng": 103.8948403,
+  "description": "OpenStreetMap · Siem Reap region · 13.46319, 103.89484"
+ },
+ {
+  "id": "osm-way-226055850",
+  "name": "Wat Aranh Reangsei",
+  "km": "វត្តអរញ្ញរង្សី",
+  "category": "Temples",
+  "lat": 13.3280205,
+  "lng": 103.9200587,
+  "description": "OpenStreetMap · Siem Reap region · 13.32802, 103.92006"
+ },
+ {
+  "id": "osm-way-226055904",
+  "name": "Run Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4793845,
+  "lng": 103.9983317,
+  "description": "OpenStreetMap · Siem Reap region · 13.47938, 103.99833"
+ },
+ {
+  "id": "osm-way-227956208",
+  "name": "Knang Phnom Krom Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.2858214,
+  "lng": 103.8137284,
+  "description": "OpenStreetMap · Siem Reap region · 13.28582, 103.81373"
+ },
+ {
+  "id": "osm-way-227956213",
+  "name": "Phnom Krom",
+  "km": "ភ្នំក្រោម",
+  "category": "Landmarks",
+  "lat": 13.2854799,
+  "lng": 103.81228,
+  "description": "OpenStreetMap · Siem Reap region · 13.28548, 103.81228"
+ },
+ {
+  "id": "osm-way-227962059",
+  "name": "Phnom Krom Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.2889626,
+  "lng": 103.8167315,
+  "description": "OpenStreetMap · Siem Reap region · 13.28896, 103.81673"
+ },
+ {
+  "id": "osm-way-227968458",
+  "name": "Banteay Srei Temple",
+  "km": "ប្រាសាទបន្ទាយស្រី",
+  "category": "Temples",
+  "lat": 13.5989359,
+  "lng": 103.9630516,
+  "description": "OpenStreetMap · Siem Reap region · 13.59894, 103.96305"
+ },
+ {
+  "id": "osm-way-227985222",
+  "name": "Ak Yum",
+  "km": "ប្រាសាទអកយំ",
+  "category": "Temples",
+  "lat": 13.4246656,
+  "lng": 103.7768001,
+  "description": "OpenStreetMap · Siem Reap region · 13.42467, 103.77680"
+ },
+ {
+  "id": "osm-way-227985233",
+  "name": "Kravan temple",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4197051,
+  "lng": 103.8998126,
+  "description": "OpenStreetMap · Siem Reap region · 13.41971, 103.89981"
+ },
+ {
+  "id": "osm-way-227985264",
+  "name": "Kravan Temple",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4196935,
+  "lng": 103.8998788,
+  "description": "OpenStreetMap · Siem Reap region · 13.41969, 103.89988"
+ },
+ {
+  "id": "osm-way-227985269",
+  "name": "Bat Chum",
+  "km": "ប្រាសាទបាទជុំ",
+  "category": "Landmarks",
+  "lat": 13.4248966,
+  "lng": 103.9077803,
+  "description": "OpenStreetMap · Siem Reap region · 13.42490, 103.90778"
+ },
+ {
+  "id": "osm-way-227985276",
+  "name": "Lolei Temple",
+  "km": "ប្រាសាទលលៃ",
+  "category": "Temples",
+  "lat": 13.3526121,
+  "lng": 103.9738671,
+  "description": "OpenStreetMap · Siem Reap region · 13.35261, 103.97387"
+ },
+ {
+  "id": "osm-way-228042136",
+  "name": "Krol Ko",
+  "km": "ប្រាសាទក្រោលគោ",
+  "category": "Landmarks",
+  "lat": 13.4682796,
+  "lng": 103.8954818,
+  "description": "OpenStreetMap · Siem Reap region · 13.46828, 103.89548"
+ },
+ {
+  "id": "osm-way-228049177",
+  "name": "East Mebon temple",
+  "km": "ប្រាសាទមេបុណ្យខាងកើត",
+  "category": "Temples",
+  "lat": 13.446609,
+  "lng": 103.9201826,
+  "description": "OpenStreetMap · Siem Reap region · 13.44661, 103.92018"
+ },
+ {
+  "id": "osm-way-228054152",
+  "name": "Chau Srei Vibol",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4181709,
+  "lng": 104.0220757,
+  "description": "OpenStreetMap · Siem Reap region · 13.41817, 104.02208"
+ },
+ {
+  "id": "osm-way-228054153",
+  "name": "Chau Srei Vibol Temple",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4180028,
+  "lng": 104.0225268,
+  "description": "OpenStreetMap · Siem Reap region · 13.41800, 104.02253"
+ },
+ {
+  "id": "osm-way-228152964",
+  "name": "Ta Keo",
+  "km": "ប្រាសាទតាកែវ",
+  "category": "Landmarks",
+  "lat": 13.4446941,
+  "lng": 103.8826204,
+  "description": "OpenStreetMap · Siem Reap region · 13.44469, 103.88262"
+ },
+ {
+  "id": "osm-way-228153343",
+  "name": "Ta Prohm Kel",
+  "km": "ប្រាសាទតាព្រហ្មកិល",
+  "category": "Landmarks",
+  "lat": 13.4156134,
+  "lng": 103.8586366,
+  "description": "OpenStreetMap · Siem Reap region · 13.41561, 103.85864"
+ },
+ {
+  "id": "osm-way-228153660",
+  "name": "Prasat Thma Bay Kaek",
+  "km": "ប្រាសាទតាយកក",
+  "category": "Temples",
+  "lat": 13.4262019,
+  "lng": 103.8590552,
+  "description": "OpenStreetMap · Siem Reap region · 13.42620, 103.85906"
+ },
+ {
+  "id": "osm-way-228154426",
+  "name": "Prasat Bei",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4261685,
+  "lng": 103.8565622,
+  "description": "OpenStreetMap · Siem Reap region · 13.42617, 103.85656"
+ },
+ {
+  "id": "osm-way-228256028",
+  "name": "Krol Ko temple",
+  "km": "ប្រាសាទក្រោលគោ",
+  "category": "Temples",
+  "lat": 13.468229,
+  "lng": 103.8954736,
+  "description": "OpenStreetMap · Siem Reap region · 13.46823, 103.89547"
+ },
+ {
+  "id": "osm-way-228275782",
+  "name": "Pre Rup",
+  "km": "ប្រាសាទប្រែរូប",
+  "category": "Landmarks",
+  "lat": 13.4349829,
+  "lng": 103.9206233,
+  "description": "OpenStreetMap · Siem Reap region · 13.43498, 103.92062"
+ },
+ {
+  "id": "osm-way-228284686",
+  "name": "Phnom Bakheng",
+  "km": "ប្រាសាទភ្នំបាខែង",
+  "category": "Landmarks",
+  "lat": 13.4237688,
+  "lng": 103.8561521,
+  "description": "OpenStreetMap · Siem Reap region · 13.42377, 103.85615"
+ },
+ {
+  "id": "osm-way-240011220",
+  "name": "Northern Library",
+  "km": "ប្រាសាទអង្គរវត្ត បណ្ណាល័យខាងជើង",
+  "category": "Temples",
+  "lat": 13.4127734,
+  "lng": 103.8635255,
+  "description": "OpenStreetMap · Siem Reap region · 13.41277, 103.86353"
+ },
+ {
+  "id": "osm-way-240141751",
+  "name": "Baphuon temple",
+  "km": "ប្រាសាទបាពួន",
+  "category": "Temples",
+  "lat": 13.4437968,
+  "lng": 103.8562169,
+  "description": "OpenStreetMap · Siem Reap region · 13.44380, 103.85622"
+ },
+ {
+  "id": "osm-way-279502654",
+  "name": "Wat Thmei",
+  "km": "វត្តថ្មី",
+  "category": "Temples",
+  "lat": 13.3828867,
+  "lng": 103.8600032,
+  "description": "OpenStreetMap · Siem Reap region · 13.38289, 103.86000"
+ },
+ {
+  "id": "osm-way-358474638",
+  "name": "Korean Presbyterian Church in Siem Reap",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3699612,
+  "lng": 103.8495548,
+  "description": "OpenStreetMap · Siem Reap region · 13.36996, 103.84955"
+ },
+ {
+  "id": "osm-way-395152962",
+  "name": "Al-Nikmatul",
+  "km": "វិហារឥស្លាម អាន់នៀកម៉ាស់",
+  "category": "Temples",
+  "lat": 13.3530267,
+  "lng": 103.8487217,
+  "description": "OpenStreetMap · Siem Reap region · 13.35303, 103.84872"
+ },
+ {
+  "id": "osm-way-397574961",
+  "name": "Artisans Angkor Silk Farm",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4372367,
+  "lng": 103.7452128,
+  "description": "OpenStreetMap · Siem Reap region · 13.43724, 103.74521"
+ },
+ {
+  "id": "osm-way-429258571",
+  "name": "Wat Svay Dangkum",
+  "km": "វត្តស្វាយដង្គំ",
+  "category": "Temples",
+  "lat": 13.353993,
+  "lng": 103.8434556,
+  "description": "OpenStreetMap · Siem Reap region · 13.35399, 103.84346"
+ },
+ {
+  "id": "osm-way-429266940",
+  "name": "វត្តពោធិបន្ទាយជ័យ",
+  "km": "វត្តពោធិបន្ទាយជ័យ",
+  "category": "Temples",
+  "lat": 13.365211,
+  "lng": 103.8106164,
+  "description": "OpenStreetMap · Siem Reap region · 13.36521, 103.81062"
+ },
+ {
+  "id": "osm-way-429549211",
+  "name": "Wat Poa",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4190054,
+  "lng": 103.72541,
+  "description": "OpenStreetMap · Siem Reap region · 13.41901, 103.72541"
+ },
+ {
+  "id": "osm-way-430298735",
+  "name": "Wat Kandorl Potipreuk",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5255048,
+  "lng": 103.8161537,
+  "description": "OpenStreetMap · Siem Reap region · 13.52550, 103.81615"
+ },
+ {
+  "id": "osm-way-431817432",
+  "name": "HemWan Buddhist Temple",
+  "km": "វត្តហេមវ័ន",
+  "category": "Temples",
+  "lat": 13.7985001,
+  "lng": 104.0262453,
+  "description": "OpenStreetMap · Siem Reap region · 13.79850, 104.02625"
+ },
+ {
+  "id": "osm-way-432299318",
+  "name": "Wat Pren",
+  "km": "វត្តព្រិន្ទភូមិក្រសាំង",
+  "category": "Temples",
+  "lat": 13.3274309,
+  "lng": 103.8666851,
+  "description": "OpenStreetMap · Siem Reap region · 13.32743, 103.86669"
+ },
+ {
+  "id": "osm-way-432918801",
+  "name": "St John's Catholic Church",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3645303,
+  "lng": 103.862529,
+  "description": "OpenStreetMap · Siem Reap region · 13.36453, 103.86253"
+ },
+ {
+  "id": "osm-way-436983161",
+  "name": "G.A.E.A. Plc",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3496979,
+  "lng": 103.8906815,
+  "description": "OpenStreetMap · Siem Reap region · 13.34970, 103.89068"
+ },
+ {
+  "id": "osm-way-471873113",
+  "name": "Angkor Thom West Gate",
+  "km": "អង្គរធំខ្លោងទ្វារតាកាវ",
+  "category": "Landmarks",
+  "lat": 13.4409846,
+  "lng": 103.8448559,
+  "description": "OpenStreetMap · Siem Reap region · 13.44098, 103.84486"
+ },
+ {
+  "id": "osm-way-471873115",
+  "name": "Angkor Thom South Gate",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.427559,
+  "lng": 103.8595151,
+  "description": "OpenStreetMap · Siem Reap region · 13.42756, 103.85952"
+ },
+ {
+  "id": "osm-way-471873117",
+  "name": "Angkor Thom North Gate",
+  "km": "អង្គរធំខ្លោងទ្វារតានុក",
+  "category": "Landmarks",
+  "lat": 13.4548853,
+  "lng": 103.8590343,
+  "description": "OpenStreetMap · Siem Reap region · 13.45489, 103.85903"
+ },
+ {
+  "id": "osm-way-474709780",
+  "name": "Wat Preah Se Ametrey",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.435415,
+  "lng": 103.8580093,
+  "description": "OpenStreetMap · Siem Reap region · 13.43542, 103.85801"
+ },
+ {
+  "id": "osm-way-474802331",
+  "name": "Prasat Top West",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4391586,
+  "lng": 103.8518569,
+  "description": "OpenStreetMap · Siem Reap region · 13.43916, 103.85186"
+ },
+ {
+  "id": "osm-way-489255074",
+  "name": "Angkor Centre for Conservation of Biodiversity",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.6781641,
+  "lng": 104.0258568,
+  "description": "OpenStreetMap · Siem Reap region · 13.67816, 104.02586"
+ },
+ {
+  "id": "osm-way-502755968",
+  "name": "Preah Angchorm",
+  "km": "ព្រះអង្គចម",
+  "category": "Temples",
+  "lat": 13.3624196,
+  "lng": 103.8588456,
+  "description": "OpenStreetMap · Siem Reap region · 13.36242, 103.85885"
+ },
+ {
+  "id": "osm-way-502932535",
+  "name": "South Gate",
+  "km": "ប្រាសាទអង្គរវត្ត គុកតាពេជ្រ",
+  "category": "Landmarks",
+  "lat": 13.4088059,
+  "lng": 103.8669287,
+  "description": "OpenStreetMap · Siem Reap region · 13.40881, 103.86693"
+ },
+ {
+  "id": "osm-way-503074884",
+  "name": "Khamer Habitat Interpretation Center",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4327454,
+  "lng": 103.9010911,
+  "description": "OpenStreetMap · Siem Reap region · 13.43275, 103.90109"
+ },
+ {
+  "id": "osm-way-503616854",
+  "name": "Wat Damrei Senchey",
+  "km": "វត្តដំរីសែនជ័យ",
+  "category": "Temples",
+  "lat": 13.4552665,
+  "lng": 103.8387847,
+  "description": "OpenStreetMap · Siem Reap region · 13.45527, 103.83878"
+ },
+ {
+  "id": "osm-way-503853353",
+  "name": "Wat Damnak",
+  "km": "វត្តដំណាក់",
+  "category": "Temples",
+  "lat": 13.3512707,
+  "lng": 103.8584355,
+  "description": "OpenStreetMap · Siem Reap region · 13.35127, 103.85844"
+ },
+ {
+  "id": "osm-way-526496308",
+  "name": "Watermill",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4145228,
+  "lng": 103.8804088,
+  "description": "OpenStreetMap · Siem Reap region · 13.41452, 103.88041"
+ },
+ {
+  "id": "osm-way-544723807",
+  "name": "Banteysrey Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.25436,
+  "lng": 104.1208702,
+  "description": "OpenStreetMap · Siem Reap region · 13.25436, 104.12087"
+ },
+ {
+  "id": "osm-way-572405613",
+  "name": "Beng Mealea",
+  "km": "ប្រាសាទបឹងមាលា",
+  "category": "Landmarks",
+  "lat": 13.475867,
+  "lng": 104.2291614,
+  "description": "OpenStreetMap · Siem Reap region · 13.47587, 104.22916"
+ },
+ {
+  "id": "osm-way-576746164",
+  "name": "Prasat Suor Prat",
+  "km": "ប្រាសាទសួព្រ័ត",
+  "category": "Temples",
+  "lat": 13.4459465,
+  "lng": 103.8607358,
+  "description": "OpenStreetMap · Siem Reap region · 13.44595, 103.86074"
+ },
+ {
+  "id": "osm-way-605876854",
+  "name": "Wat Khleang",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.1045523,
+  "lng": 104.1260349,
+  "description": "OpenStreetMap · Siem Reap region · 13.10455, 104.12603"
+ },
+ {
+  "id": "osm-way-614620846",
+  "name": "Chong Kneas floating village",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.2251494,
+  "lng": 103.8253754,
+  "description": "OpenStreetMap · Siem Reap region · 13.22515, 103.82538"
+ },
+ {
+  "id": "osm-way-625509562",
+  "name": "Butterfly Paradise",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3505266,
+  "lng": 103.8191562,
+  "description": "OpenStreetMap · Siem Reap region · 13.35053, 103.81916"
+ },
+ {
+  "id": "osm-way-785186867",
+  "name": "Queen Tara",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.2272937,
+  "lng": 103.8286352,
+  "description": "OpenStreetMap · Siem Reap region · 13.22729, 103.82864"
+ },
+ {
+  "id": "osm-way-785463225",
+  "name": "Victory Gate",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4460625,
+  "lng": 103.8730511,
+  "description": "OpenStreetMap · Siem Reap region · 13.44606, 103.87305"
+ },
+ {
+  "id": "osm-way-785658867",
+  "name": "Prasat Khleang Khang Cheung Toch",
+  "km": "ប្រាសាទឃ្លាំងខាងជើងតូច",
+  "category": "Temples",
+  "lat": 13.4471815,
+  "lng": 103.8612337,
+  "description": "OpenStreetMap · Siem Reap region · 13.44718, 103.86123"
+ },
+ {
+  "id": "osm-way-785712470",
+  "name": "Kor Sak temple",
+  "km": "ប្រាសាទកោរសក់",
+  "category": "Temples",
+  "lat": 13.4483689,
+  "lng": 103.8606218,
+  "description": "OpenStreetMap · Siem Reap region · 13.44837, 103.86062"
+ },
+ {
+  "id": "osm-way-786554278",
+  "name": "Bakong",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3361478,
+  "lng": 103.9744175,
+  "description": "OpenStreetMap · Siem Reap region · 13.33615, 103.97442"
+ },
+ {
+  "id": "osm-way-786575314",
+  "name": "Bakong",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.335921,
+  "lng": 103.9741023,
+  "description": "OpenStreetMap · Siem Reap region · 13.33592, 103.97410"
+ },
+ {
+  "id": "osm-way-805991289",
+  "name": "Dharmasala (House of Fire), Preah Khan",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4620824,
+  "lng": 103.8738916,
+  "description": "OpenStreetMap · Siem Reap region · 13.46208, 103.87389"
+ },
+ {
+  "id": "osm-way-806985511",
+  "name": "Lingam",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4667484,
+  "lng": 103.9820092,
+  "description": "OpenStreetMap · Siem Reap region · 13.46675, 103.98201"
+ },
+ {
+  "id": "osm-way-978589284",
+  "name": "Roluos Pagoda",
+  "km": "វត្តព្រះស្នេហាបរិឆ្ឆគ្គព្រឹកក្ស ហៅ វត្តរលួស",
+  "category": "Temples",
+  "lat": 13.3338576,
+  "lng": 104.0022589,
+  "description": "OpenStreetMap · Siem Reap region · 13.33386, 104.00226"
+ },
+ {
+  "id": "osm-way-986830932",
+  "name": "Wat Prasat Kauk Chok",
+  "km": "វត្តប្រាសាទគោកចក",
+  "category": "Temples",
+  "lat": 13.385579,
+  "lng": 103.8450734,
+  "description": "OpenStreetMap · Siem Reap region · 13.38558, 103.84507"
+ },
+ {
+  "id": "osm-way-986834934",
+  "name": "Wat Prasat Tramneak",
+  "km": "វត្តប្រាសាទត្រាំនាគ",
+  "category": "Temples",
+  "lat": 13.3620807,
+  "lng": 103.8987377,
+  "description": "OpenStreetMap · Siem Reap region · 13.36208, 103.89874"
+ },
+ {
+  "id": "osm-way-986837978",
+  "name": "Wat Koh Decho Senchey",
+  "km": "វត្តគោកតាឡុន",
+  "category": "Temples",
+  "lat": 13.4025752,
+  "lng": 103.9026521,
+  "description": "OpenStreetMap · Siem Reap region · 13.40258, 103.90265"
+ },
+ {
+  "id": "osm-way-986839223",
+  "name": "Wat Domrey Senchey",
+  "km": "វត្តដំរី",
+  "category": "Temples",
+  "lat": 13.4554791,
+  "lng": 103.8386938,
+  "description": "OpenStreetMap · Siem Reap region · 13.45548, 103.83869"
+ },
+ {
+  "id": "osm-way-986844639",
+  "name": "Broma Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3641749,
+  "lng": 103.7705657,
+  "description": "OpenStreetMap · Siem Reap region · 13.36417, 103.77057"
+ },
+ {
+  "id": "osm-way-986845469",
+  "name": "Wat Chethey",
+  "km": "វត្តចេតិយ៍",
+  "category": "Temples",
+  "lat": 13.3268017,
+  "lng": 103.797597,
+  "description": "OpenStreetMap · Siem Reap region · 13.32680, 103.79760"
+ },
+ {
+  "id": "osm-way-987938418",
+  "name": "Indratataka baray",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3514587,
+  "lng": 103.9741112,
+  "description": "OpenStreetMap · Siem Reap region · 13.35146, 103.97411"
+ },
+ {
+  "id": "osm-way-988194957",
+  "name": "Ancient Bridge",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4665673,
+  "lng": 103.7098182,
+  "description": "OpenStreetMap · Siem Reap region · 13.46657, 103.70982"
+ },
+ {
+  "id": "osm-way-988277099",
+  "name": "Bakong",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3358473,
+  "lng": 103.9742538,
+  "description": "OpenStreetMap · Siem Reap region · 13.33585, 103.97425"
+ },
+ {
+  "id": "osm-way-988277100",
+  "name": "Preah Koh",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3443142,
+  "lng": 103.9712393,
+  "description": "OpenStreetMap · Siem Reap region · 13.34431, 103.97124"
+ },
+ {
+  "id": "osm-way-993558509",
+  "name": "Phimeanakas",
+  "km": "ប្រាសាទភិមានអាកាស",
+  "category": "Landmarks",
+  "lat": 13.4456812,
+  "lng": 103.8561933,
+  "description": "OpenStreetMap · Siem Reap region · 13.44568, 103.85619"
+ },
+ {
+  "id": "osm-way-993595712",
+  "name": "Neak Pean",
+  "km": "នាគព័ន្ធ",
+  "category": "Landmarks",
+  "lat": 13.4632369,
+  "lng": 103.8948473,
+  "description": "OpenStreetMap · Siem Reap region · 13.46324, 103.89485"
+ },
+ {
+  "id": "osm-way-993603114",
+  "name": "Prasat Preah Monti",
+  "km": "ប្រាសាទព្រៃមន្ទីរ",
+  "category": "Temples",
+  "lat": 13.3278152,
+  "lng": 103.9696034,
+  "description": "OpenStreetMap · Siem Reap region · 13.32782, 103.96960"
+ },
+ {
+  "id": "osm-way-995200568",
+  "name": "Sam Yot Temple",
+  "km": "បា្រសាទសំយ៉ុត",
+  "category": "Temples",
+  "lat": 13.4538485,
+  "lng": 104.1888938,
+  "description": "OpenStreetMap · Siem Reap region · 13.45385, 104.18889"
+ },
+ {
+  "id": "osm-way-995497129",
+  "name": "East gate - Gate of the dead",
+  "km": "ខ្លោងទ្វារខ្មោច",
+  "category": "Landmarks",
+  "lat": 13.4414362,
+  "lng": 103.8731433,
+  "description": "OpenStreetMap · Siem Reap region · 13.44144, 103.87314"
+ },
+ {
+  "id": "osm-way-995497135",
+  "name": "Prasat Chrung Northwest",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.454564,
+  "lng": 103.8446006,
+  "description": "OpenStreetMap · Siem Reap region · 13.45456, 103.84460"
+ },
+ {
+  "id": "osm-way-995497137",
+  "name": "Prasat Chrung Southeast",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4279429,
+  "lng": 103.8731963,
+  "description": "OpenStreetMap · Siem Reap region · 13.42794, 103.87320"
+ },
+ {
+  "id": "osm-way-995497138",
+  "name": "Prasat Chrung Southwest",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4274437,
+  "lng": 103.8454026,
+  "description": "OpenStreetMap · Siem Reap region · 13.42744, 103.84540"
+ },
+ {
+  "id": "osm-way-998664399",
+  "name": "Leam Prolung Pagoda",
+  "km": "វត្តលោមព្រលឹង",
+  "category": "Temples",
+  "lat": 13.2287806,
+  "lng": 104.0815628,
+  "description": "OpenStreetMap · Siem Reap region · 13.22878, 104.08156"
+ },
+ {
+  "id": "osm-way-1065104327",
+  "name": "Wat Thipdei",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5718634,
+  "lng": 103.6983908,
+  "description": "OpenStreetMap · Siem Reap region · 13.57186, 103.69839"
+ },
+ {
+  "id": "osm-way-1065104328",
+  "name": "Wat Preah Ang Trung",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4680985,
+  "lng": 103.725573,
+  "description": "OpenStreetMap · Siem Reap region · 13.46810, 103.72557"
+ },
+ {
+  "id": "osm-way-1065104329",
+  "name": "Wat Reul",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5407463,
+  "lng": 103.7380177,
+  "description": "OpenStreetMap · Siem Reap region · 13.54075, 103.73802"
+ },
+ {
+  "id": "osm-way-1065104330",
+  "name": "Wat Prolit",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.511473,
+  "lng": 103.7361168,
+  "description": "OpenStreetMap · Siem Reap region · 13.51147, 103.73612"
+ },
+ {
+  "id": "osm-way-1065104331",
+  "name": "Wat Takam",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5011269,
+  "lng": 103.7516011,
+  "description": "OpenStreetMap · Siem Reap region · 13.50113, 103.75160"
+ },
+ {
+  "id": "osm-way-1065104332",
+  "name": "Tok Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4390491,
+  "lng": 103.7297425,
+  "description": "OpenStreetMap · Siem Reap region · 13.43905, 103.72974"
+ },
+ {
+  "id": "osm-way-1065104333",
+  "name": "Pouk Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4347719,
+  "lng": 103.730802,
+  "description": "OpenStreetMap · Siem Reap region · 13.43477, 103.73080"
+ },
+ {
+  "id": "osm-way-1065104340",
+  "name": "Sasarsdam Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5032988,
+  "lng": 103.6096077,
+  "description": "OpenStreetMap · Siem Reap region · 13.50330, 103.60961"
+ },
+ {
+  "id": "osm-way-1065385833",
+  "name": "Kokhpors Muri Rangsey Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.3866032,
+  "lng": 103.7498772,
+  "description": "OpenStreetMap · Siem Reap region · 13.38660, 103.74988"
+ },
+ {
+  "id": "osm-way-1076882835",
+  "name": "Nokor Pheas Pagoda",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.6079786,
+  "lng": 103.7228427,
+  "description": "OpenStreetMap · Siem Reap region · 13.60798, 103.72284"
+ },
+ {
+  "id": "osm-way-1092279918",
+  "name": "North Gate",
+  "km": "ប្រាសាទអង្គរវត្ត គុកតាឡឹក",
+  "category": "Landmarks",
+  "lat": 13.4161387,
+  "lng": 103.8669482,
+  "description": "OpenStreetMap · Siem Reap region · 13.41614, 103.86695"
+ },
+ {
+  "id": "osm-way-1092292990",
+  "name": "West Gate",
+  "km": "ប្រាសាទអង្គរវត្ត គុកតារាជ",
+  "category": "Landmarks",
+  "lat": 13.412524,
+  "lng": 103.8617847,
+  "description": "OpenStreetMap · Siem Reap region · 13.41252, 103.86178"
+ },
+ {
+  "id": "osm-way-1206871321",
+  "name": "Wat Damnak",
+  "km": "វត្ត ដំំណាក់",
+  "category": "Temples",
+  "lat": 13.3517175,
+  "lng": 103.8568669,
+  "description": "OpenStreetMap · Siem Reap region · 13.35172, 103.85687"
+ },
+ {
+  "id": "osm-way-1215088068",
+  "name": "Chrei Temple ប្រាសាទជ្រៃ",
+  "km": "Chrei Temple ប្រាសាទជ្រៃ",
+  "category": "Temples",
+  "lat": 13.5038266,
+  "lng": 104.1620923,
+  "description": "OpenStreetMap · Siem Reap region · 13.50383, 104.16209"
+ },
+ {
+  "id": "osm-way-1254308752",
+  "name": "Ta Keo Watermill",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4469328,
+  "lng": 103.8795569,
+  "description": "OpenStreetMap · Siem Reap region · 13.44693, 103.87956"
+ },
+ {
+  "id": "osm-way-1354096851",
+  "name": "Wat Svay Romiet",
+  "km": "វត្តស្វាយរមៀត",
+  "category": "Temples",
+  "lat": 13.4245313,
+  "lng": 103.8167141,
+  "description": "OpenStreetMap · Siem Reap region · 13.42453, 103.81671"
+ },
+ {
+  "id": "osm-way-1459700456",
+  "name": "Wat Yeang",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.5490262,
+  "lng": 103.6096439,
+  "description": "OpenStreetMap · Siem Reap region · 13.54903, 103.60964"
+ },
+ {
+  "id": "osm-way-1459701317",
+  "name": "Wat Char Chhouk",
+  "km": "វត្តចារឈូក",
+  "category": "Temples",
+  "lat": 13.6847396,
+  "lng": 103.6378889,
+  "description": "OpenStreetMap · Siem Reap region · 13.68474, 103.63789"
+ },
+ {
+  "id": "osm-way-1459706583",
+  "name": "Rohal Pagoda",
+  "km": "វត្តរហាល",
+  "category": "Temples",
+  "lat": 13.6102464,
+  "lng": 104.2464834,
+  "description": "OpenStreetMap · Siem Reap region · 13.61025, 104.24648"
+ },
+ {
+  "id": "osm-way-1462271693",
+  "name": "East Gate",
+  "km": "ប្រាសាទអង្គរវត្ត គុកតាគុកគូ",
+  "category": "Landmarks",
+  "lat": 13.4123789,
+  "lng": 103.8713702,
+  "description": "OpenStreetMap · Siem Reap region · 13.41238, 103.87137"
+ },
+ {
+  "id": "osm-way-1462321373",
+  "name": "Khloung Thvear Khang Cheung",
+  "km": "ប្រាសាទបន្ទាយក្តីក្លោងទ្វារខាងជើង",
+  "category": "Landmarks",
+  "lat": 13.4320661,
+  "lng": 103.8983058,
+  "description": "OpenStreetMap · Siem Reap region · 13.43207, 103.89831"
+ },
+ {
+  "id": "osm-way-1462322489",
+  "name": "Khloung Thvear Khang Kaeut",
+  "km": "ប្រាសាទបន្ទាយក្តីក្លោងទ្វារខាងកើត",
+  "category": "Landmarks",
+  "lat": 13.4301986,
+  "lng": 103.9018411,
+  "description": "OpenStreetMap · Siem Reap region · 13.43020, 103.90184"
+ },
+ {
+  "id": "osm-way-1462328120",
+  "name": "Khloung Thvear Khang Lech",
+  "km": "ប្រាសាទបន្ទាយក្តីក្លោងទ្វារខាងលិច",
+  "category": "Landmarks",
+  "lat": 13.4296993,
+  "lng": 103.8952407,
+  "description": "OpenStreetMap · Siem Reap region · 13.42970, 103.89524"
+ },
+ {
+  "id": "osm-way-1462330744",
+  "name": "Khloung Thvear Khang Tboung",
+  "km": "ប្រាសាទបន្ទាយក្តីក្លោងទ្វារខាងត្បូង",
+  "category": "Landmarks",
+  "lat": 13.4278318,
+  "lng": 103.89868,
+  "description": "OpenStreetMap · Siem Reap region · 13.42783, 103.89868"
+ },
+ {
+  "id": "osm-way-1548791140",
+  "name": "Kapilapura temple",
+  "km": "ប្រាសាទកបិលបុរៈ",
+  "category": "Landmarks",
+  "lat": 13.419779,
+  "lng": 103.8745376,
+  "description": "OpenStreetMap · Siem Reap region · 13.41978, 103.87454"
+ },
+ {
+  "id": "osm-way-1549330341",
+  "name": "Leak Neang temple",
+  "km": "ប្រាសាទលាក់នាង",
+  "category": "Temples",
+  "lat": 13.445306,
+  "lng": 103.8807963,
+  "description": "OpenStreetMap · Siem Reap region · 13.44531, 103.88080"
+ },
+ {
+  "id": "osm-way-1550298132",
+  "name": "Sâk Krâop temple",
+  "km": "ប្រាសាទស្រះក្រប",
+  "category": "Landmarks",
+  "lat": 13.4261978,
+  "lng": 103.8549219,
+  "description": "OpenStreetMap · Siem Reap region · 13.42620, 103.85492"
+ },
+ {
+  "id": "osm-way-1555863756",
+  "name": "Wat Preah Vihear Bram Pi Lveng",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4454281,
+  "lng": 103.8620662,
+  "description": "OpenStreetMap · Siem Reap region · 13.44543, 103.86207"
+ },
+ {
+  "id": "osm-way-1555863757",
+  "name": "Mangalartha",
+  "km": "មង្គលាថ៌",
+  "category": "Landmarks",
+  "lat": 13.4436136,
+  "lng": 103.86789,
+  "description": "OpenStreetMap · Siem Reap region · 13.44361, 103.86789"
+ },
+ {
+  "id": "osm-way-1595416485",
+  "name": "Prasat Rorng Ramong",
+  "km": "ប្រាសាទរុងរ៉ុង",
+  "category": "Temples",
+  "lat": 13.4220047,
+  "lng": 103.859957,
+  "description": "OpenStreetMap · Siem Reap region · 13.42200, 103.85996"
+ },
+ {
+  "id": "osm-way-1595416486",
+  "name": "Prasat Rorng Ramong",
+  "km": "ប្រាសាទរុងរ៉ុង",
+  "category": "Temples",
+  "lat": 13.4220882,
+  "lng": 103.8599557,
+  "description": "OpenStreetMap · Siem Reap region · 13.42209, 103.85996"
+ },
+ {
+  "id": "osm-relation-3045426",
+  "name": "Banteay Samré",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.442144,
+  "lng": 103.959142,
+  "description": "OpenStreetMap · Siem Reap region · 13.44214, 103.95914"
+ },
+ {
+  "id": "osm-relation-3045428",
+  "name": "Phnom Krom",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.2854799,
+  "lng": 103.81228,
+  "description": "OpenStreetMap · Siem Reap region · 13.28548, 103.81228"
+ },
+ {
+  "id": "osm-relation-3045499",
+  "name": "Banteay Prei",
+  "km": "ប្រាសាទបនាយរ៌ព",
+  "category": "Landmarks",
+  "lat": 13.4693825,
+  "lng": 103.8767555,
+  "description": "OpenStreetMap · Siem Reap region · 13.46938, 103.87676"
+ },
+ {
+  "id": "osm-relation-3046217",
+  "name": "Preah Khan",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4619298,
+  "lng": 103.871638,
+  "description": "OpenStreetMap · Siem Reap region · 13.46193, 103.87164"
+ },
+ {
+  "id": "osm-relation-3049435",
+  "name": "Phnom Bakheng",
+  "km": "ប្រាសាទភ្នំបាខែង",
+  "category": "Landmarks",
+  "lat": 13.4237683,
+  "lng": 103.8561124,
+  "description": "OpenStreetMap · Siem Reap region · 13.42377, 103.85611"
+ },
+ {
+  "id": "osm-relation-6644694",
+  "name": "Preah Khan",
+  "km": "ប្រាសាទព្រះខ័ន",
+  "category": "Landmarks",
+  "lat": 13.4619053,
+  "lng": 103.8724007,
+  "description": "OpenStreetMap · Siem Reap region · 13.46191, 103.87240"
+ },
+ {
+  "id": "osm-relation-6647487",
+  "name": "East Baray",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4474091,
+  "lng": 103.9207924,
+  "description": "OpenStreetMap · Siem Reap region · 13.44741, 103.92079"
+ },
+ {
+  "id": "osm-relation-6950775",
+  "name": "Preah Pithu",
+  "km": "ប្រាសាទព្រះពិធូរ",
+  "category": "Landmarks",
+  "lat": 13.4487209,
+  "lng": 103.8610379,
+  "description": "OpenStreetMap · Siem Reap region · 13.44872, 103.86104"
+ },
+ {
+  "id": "osm-relation-6983044",
+  "name": "West Mebon",
+  "km": "",
+  "category": "Temples",
+  "lat": 13.4342179,
+  "lng": 103.8004488,
+  "description": "OpenStreetMap · Siem Reap region · 13.43422, 103.80045"
+ },
+ {
+  "id": "osm-relation-6983213",
+  "name": "Bantaey Prei temple",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.4693868,
+  "lng": 103.8766912,
+  "description": "OpenStreetMap · Siem Reap region · 13.46939, 103.87669"
+ },
+ {
+  "id": "osm-relation-6983650",
+  "name": "West Baray",
+  "km": "បារាយណ៍ទឹកថ្លា",
+  "category": "Nature",
+  "lat": 13.4343354,
+  "lng": 103.7968712,
+  "description": "OpenStreetMap · Siem Reap region · 13.43434, 103.79687"
+ },
+ {
+  "id": "osm-relation-6987295",
+  "name": "Banteay Kdei",
+  "km": "ប្រាសាទបន្ទាយក្តី",
+  "category": "Landmarks",
+  "lat": 13.4299571,
+  "lng": 103.8986434,
+  "description": "OpenStreetMap · Siem Reap region · 13.42996, 103.89864"
+ },
+ {
+  "id": "osm-relation-8130798",
+  "name": "Angkor Thom Royal Palace",
+  "km": "ព្រះបរមរាជវាំងអង្គរធំ",
+  "category": "Landmarks",
+  "lat": 13.4457163,
+  "lng": 103.8580381,
+  "description": "OpenStreetMap · Siem Reap region · 13.44572, 103.85804"
+ },
+ {
+  "id": "osm-relation-10928315",
+  "name": "Terrace of the Elephants",
+  "km": "លានជល់ដំរី",
+  "category": "Landmarks",
+  "lat": 13.4457859,
+  "lng": 103.8587967,
+  "description": "OpenStreetMap · Siem Reap region · 13.44579, 103.85880"
+ },
+ {
+  "id": "osm-relation-10928316",
+  "name": "Terrace of the Leper King",
+  "km": "លានស្តេចគំលង់",
+  "category": "Landmarks",
+  "lat": 13.447671,
+  "lng": 103.8588945,
+  "description": "OpenStreetMap · Siem Reap region · 13.44767, 103.85889"
+ },
+ {
+  "id": "osm-relation-10928400",
+  "name": "North Khleang temple",
+  "km": "ប្រាសាទឃ្លាំងខាងជើង",
+  "category": "Temples",
+  "lat": 13.4472048,
+  "lng": 103.8608072,
+  "description": "OpenStreetMap · Siem Reap region · 13.44720, 103.86081"
+ },
+ {
+  "id": "osm-relation-10930121",
+  "name": "Srah Srang",
+  "km": "ស្រះស្រង់",
+  "category": "Nature",
+  "lat": 13.4308985,
+  "lng": 103.9069043,
+  "description": "OpenStreetMap · Siem Reap region · 13.43090, 103.90690"
+ },
+ {
+  "id": "osm-relation-10947570",
+  "name": "Bakong",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.3359223,
+  "lng": 103.974109,
+  "description": "OpenStreetMap · Siem Reap region · 13.33592, 103.97411"
+ },
+ {
+  "id": "osm-relation-13276236",
+  "name": "Ancient Royal Road (northwest)",
+  "km": "",
+  "category": "Landmarks",
+  "lat": 13.6089487,
+  "lng": 103.5465112,
+  "description": "OpenStreetMap · Siem Reap region · 13.60895, 103.54651"
+ },
+ {
+  "id": "osm-relation-13337382",
+  "name": "Jayatataka Baray",
+  "km": "វាលរាជដាក",
+  "category": "Nature",
+  "lat": 13.4631162,
+  "lng": 103.8948066,
+  "description": "OpenStreetMap · Siem Reap region · 13.46312, 103.89481"
+ },
+ {
+  "id": "osm-relation-18329247",
+  "name": "Baksei Chamkrong",
+  "km": "ប្រាសាទបក្សីចាំក្រុង",
+  "category": "Landmarks",
+  "lat": 13.4252332,
+  "lng": 103.8582706,
+  "description": "OpenStreetMap · Siem Reap region · 13.42523, 103.85827"
+ },
+ {
+  "id": "osm-relation-21223838",
+  "name": "Ta Nei",
+  "km": "ប្រាសាទតានៃ",
+  "category": "Landmarks",
+  "lat": 13.45246,
+  "lng": 103.8854887,
+  "description": "OpenStreetMap · Siem Reap region · 13.45246, 103.88549"
+ }
+]

@@ -1,6 +1,9 @@
-export type Place={id:string;name:string;km:string;category:string;description:string;lng:number;lat:number}
+export type Place={evidence?:string;id:string;name:string;km:string;category:string;description:string;lng:number;lat:number}
 
 const aliases:Record<string,string[]>={
+ 'osm-way-227968458':['Banteay Srei','Banteay Srey','Bantey Srei','Bantey Srey','បន្ទាយស្រី'],
+ 'osm-way-572405613':['Beng Mealea Temple','Bung Mealea','Boeng Mealea','បឹងមាលា'],
+ 'osm-relation-6987295':['Banteay Kdey','បន្ទាយក្តី','បន្ទាយក្ដី'],
  'angkor-wat':['Angkor Vat','Angkorwat'],
  'phnom-kulen':['Phnom Koulen','Kulen Mountain'],
  'kampong-phluk':['Kompong Phluk','Kampong Pluk','Kompong Pluk'],
@@ -43,10 +46,15 @@ export function mentions(places:Place[],text:string){
  const latin=(value:string)=>clean(value).replace(/[^a-z0-9]+/g,' ').trim()
  const tokens=' '+latin(input)+' '
  const khmer=input.replace(/\s/g,'')
- return places.filter(p=>{
+ const found:Place[]=[]
+ for(const p of places){
   const localName=visible(p.km).replace(/\s/g,'')
-  if(localName.length>=4 && khmer.includes(localName))return true
-  return [p.name,...(aliases[p.id]??[])].some(value=>{
+  if(localName.length>=4 && khmer.includes(localName)){
+   found.push({...p,evidence:'Khmer name · '+p.km})
+   continue
+  }
+  const match=[p.name,...(aliases[p.id]??[])].find(value=>{
+   if(/[ក-៿]/.test(value)&&khmer.includes(visible(value).replace(/\s/g,'')))return true
    const name=latin(value)
    if(!/[a-z]/.test(name) || name.length<4)return false
    if(p.id.startsWith('osm-') && /^(restaurant|hotel|coffee|cafe|guest house|guesthouse|pub|siem reap|angkor|temple|cambodia|market|museum|village|coffee shop|garden|central|shop)$/.test(name))return false
@@ -57,6 +65,14 @@ export function mentions(places:Place[],text:string){
    }
    return tokens.includes(' '+name+' ')||tokens.includes(' '+name.replaceAll(' ','')+' ')
   })
+  if(match)found.push({...p,evidence:(match===p.name?'Name':'Spelling variant')+' · '+match})
+ }
+ const seen=new Set<string>()
+ return found.filter(p=>{
+  const key=JSON.stringify([p.name,p.lat,p.lng])
+  if(seen.has(key))return false
+  seen.add(key)
+  return true
  })
 }
 
@@ -78,4 +94,21 @@ export function tiktokPlayer(raw:string){
  if(!['www.tiktok.com','m.tiktok.com','tiktok.com'].includes(u.hostname))return null
  const id=u.pathname.match(/^\/(?:@[\w.-]+\/video\/|v\/)(\d{1,22})(?:\.html)?\/?$/)?.[1]
  return id?'https://www.tiktok.com/player/v1/'+id+'?description=1&autoplay=0':null
+}
+
+// Return short, literal name candidates only. Never treat a suggestion as a pin.
+export function nameHints(text:string,matched:Place[],extra:unknown=[]){
+ const source=visible(text.slice(0,12000)).normalize('NFC')
+ const hints=new Set<string>()
+ function add(raw:unknown){
+  if(typeof raw!=='string'||hints.size>=5)return
+  const name=raw.trim().normalize('NFC')
+  if(name.length<4||name.length>64||!source.includes(name)||!/^\p{L}[\p{L}\p{M} '’-]+$/u.test(name))return
+  if(name.split(' ').length>6||mentions(matched,name).length)return
+  hints.add(name)
+ }
+ if(Array.isArray(extra))extra.slice(0,5).forEach(add)
+ for(const m of source.matchAll(/(?:📍\s*|#|\b(?:at|to|visit|visiting|near|from)\s+)([A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+){0,4})/gu))add(m[1])
+ for(const m of source.matchAll(/(?:ប្រាសាទ|ទឹកធ្លាក់|វត្ត|ភ្នំ|ផ្សារ|សណ្ឋាគារ)[\u1780-\u17d3]{2,36}/gu))add(m[0])
+ return [...hints]
 }

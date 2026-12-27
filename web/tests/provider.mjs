@@ -27,3 +27,11 @@ test('slow transcript, catalog outage and account errors have separate messages'
  assert.deepEqual(failures.map(([code])=>code),[504,503,502,502,429])
  assert.equal(new Set(failures.map(([,message])=>message)).size,5)
 })
+import {localNames} from '../server/local-names.mjs'
+test('optional model only uses loopback and fails gracefully',async()=>{
+ assert.deepEqual(await localNames('x','model',async url=>{
+  assert.equal(url,'http://127.0.0.1:11434/api/generate')
+  return Response.json({response:'{"names":["Lotus Moon"]}'})
+ }),['Lotus Moon'])
+ assert.deepEqual(await localNames('x','model',async()=>{throw Error()}),[])
+})
