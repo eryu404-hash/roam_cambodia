@@ -24,7 +24,7 @@ export async function POST(req:Request){
     if(bytes.byteLength!==size)return error('Incomplete clip.',400)
     await writeFile(join(dir,'clip'),new Uint8Array(bytes))
     const root=resolve(process.cwd(),'../media')
-    const {stdout}=await promisify(execFile)(join(root,'.venv/bin/python'),[join(root,'analyze.py'),dir,req.headers.get('x-roam-source')==='tab'?'tab':'clip'],{timeout:175000})
+    const {stdout}=await promisify(execFile)(join(root,'.venv/bin/python'),[join(root,'analyze.py'),dir,req.headers.get('x-roam-source')==='tab'?'tab':'clip'],{timeout:175000,env:{NODE_ENV:process.env.NODE_ENV,PATH:process.env.PATH,HOME:dir,TMPDIR:dir,LANG:'en_US.UTF-8'}})
     const result=JSON.parse(stdout)
     return Response.json(result,{status:result.error?422:200})
   }catch{

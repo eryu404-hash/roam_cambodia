@@ -26,3 +26,17 @@ test('preview only uses the numeric TikTok ID',()=>{
  assert.equal(tiktokPlayer('https://www.tiktok.com/@scout2015/video/6718335390845095173?tracking=test'),'https://www.tiktok.com/player/v1/6718335390845095173?description=1&autoplay=0')
  for(const v of ['https://vt.tiktok.com/short','https://www.instagram.com/p/123','https://tiktok.com.fake/@test/video/123'])assert.equal(tiktokPlayer(v),null)
 })
+import {groupMatches} from '../app/catalog.ts'
+const venues=JSON.parse(readFileSync('app/venues.json'))
+test('missing local names never match arbitrary captions',()=>{
+ assert.equal(mentions(venues,'zzz').length,0)
+})
+test('duplicate business names require branch selection',()=>{
+ const groups=groupMatches(mentions(venues,'Today at Jungle Burger'))
+ assert.ok(groups.some(g=>g.length>1&&g[0].name==='Jungle Burger'))
+})
+test('ordinary speech does not pin a single-word business',()=>{
+ assert.deepEqual(mentions(venues,'Go upstairs and look for the brown ducks'),[])
+ assert.ok(mentions(venues,'UP2U Guesthouse').some(p=>p.id==='osm-node-312076011'))
+ assert.ok(mentions(venues,'ផ្ទះសំណាក់ យូភីធូយូ').some(p=>p.id==='osm-node-312076011'))
+})
