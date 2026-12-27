@@ -14,3 +14,14 @@ media/.py39-old/
 media/approved/*.txt
 media/.venv
 media/.venv
+
+# Local Spring configuration and credentials at any directory depth
+application.yaml
+application.yml
+application-*.yaml
+application-*.yml
+application-*.properties
+*.pem
+*.key
+*.p12
+*.jks
