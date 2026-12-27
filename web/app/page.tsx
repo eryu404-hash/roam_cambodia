@@ -1,11 +1,14 @@
 'use client'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {House,Map as MapIcon,Plus,Heart,UserRound,Search,X,MapPin,Sun} from 'lucide-react'
+import sites from './sites.json'
 import venues from "./venues.json"
-import {groupMatches,search,toggle,type Place} from './catalog'
+import rows from './geonames.json'
+import {geoPlaces,groupMatches,search,toggle,type Place} from './catalog'
 import ImportForm from './ImportForm'
 import MapView from './MapView'
 
+const national=geoPlaces(rows)
 const tabs=['Home','Explore','Import','Saved','Me']
 const icons=[House,MapIcon,Plus,Heart,UserRound]
 const key='roam.saved.v2'
@@ -37,7 +40,7 @@ export default function Home(){
   setSaved(next)
   if(!temporary)try{localStorage.setItem(key,JSON.stringify(next))}catch{setTemporary(true)}
  }
- const catalog=useMemo(()=>[...data,...venues],[data])
+ const catalog=useMemo(()=>[...data,...venues,...sites,...national],[data])
  const [branches,setBranches]=useState<Place[][]>([])
  function review(found:Place[]){
   const groups=groupMatches(found)
@@ -65,7 +68,7 @@ export default function Home(){
  <label className="search"><Search size={20}/><input type="search" aria-label="Search places" placeholder="Search in English or Khmer" value={query} onChange={e=>setQuery(e.target.value)}/></label>
  {matches&&<p>Check names and locations before saving. Places outside our catalog may be missing. <button className="pill" onClick={()=>visit('Explore')}>Show all places</button></p>}
  {branches.map(group=><label key={group[0].id} className="branch">
-  {group[0].name} · Choose a location
+  {group[0].name} · Ambiguous match · Choose a location
   <select defaultValue="" onChange={event=>{
    const choice=group.find(p=>p.id===event.target.value)
    setMatches(current=>[...(current??[]).filter(p=>!group.includes(p)),...(choice?[choice]:[])])
@@ -73,7 +76,7 @@ export default function Home(){
    <option value="">Leave unpinned</option>
    {group.map(p=><option key={p.id} value={p.id}>{p.category} · {p.lat.toFixed(5)}, {p.lng.toFixed(5)}</option>)}
   </select>
-  {group.map(p=><a key={p.id} href={'https://www.openstreetmap.org/'+p.id.slice(4).replace('-','/')} target="_blank" rel="noreferrer">View {p.lat.toFixed(5)}, {p.lng.toFixed(5)} ↗ </a>)}
+  {group.map(p=><a key={p.id} href={p.id.startsWith('geo-')?'https://www.geonames.org/'+p.id.slice(4):'https://www.openstreetmap.org/'+p.id.slice(4).replace('-','/')} target="_blank" rel="noreferrer">View {p.lat.toFixed(5)}, {p.lng.toFixed(5)} ↗ </a>)}
  </label>)}
  <div className="filters">{['All','Temples','Nature','Villages'].map(c=><button key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>
  {temporary?<p>Browser storage unavailable. Saves last for this session only.</p>:tab==='Saved'&&<p>Saved privately in this browser.</p>}
@@ -85,17 +88,17 @@ export default function Home(){
  <section><div className="heading"><h2>{tab==='Home'?'Places to discover':'Places'}</h2><small>{list.length} / {matches?.length??(tab==='Saved'?saved.length:data.length)}</small></div>
  <div className="grid">{list.map((p,i)=><article key={p.id}>
  <button className="tile" onClick={()=>open(p)}>
- {p.id.startsWith('osm-')?<div className="venue"><MapPin/>Siem Reap</div>:<img src={'/'+p.id+'.svg'} alt=""/>}
- <div><small>{tab==='Explore'&&String(i+1)+' · '}{p.category}</small><h3>{p.name}</h3><span lang="km">{p.km}</span></div>
+ {p.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:p.id.startsWith('osm-')?<div className="venue"><MapPin/>Siem Reap</div>:<img src={'/'+p.id+'.svg'} alt=""/>}
+ <div><small>{tab==='Explore'&&String(i+1)+' · '}{p.category}</small><h3>{p.name}</h3>{p.evidence&&<small>{p.evidence}</small>} {!p.evidence?.startsWith('Khmer name')&&<span lang="km">{p.km}</span>}</div>
  </button>
  <button className="heart" aria-label={'Save '+p.name} aria-pressed={saved.includes(p.id)} onClick={()=>save(p.id)}><Heart size={19} fill={saved.includes(p.id)?'currentColor':'none'}/></button>
  </article>)}</div></section></div>}
- <p><a href="https://www.openstreetmap.org/copyright">Venue data © OpenStreetMap contributors · ODbL</a></p>
+ <p><a href="https://www.openstreetmap.org/copyright">Venue data © OpenStreetMap contributors · ODbL</a> · <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
  </main>
  <nav>{tabs.map((name,i)=>{const Icon=icons[i];return <button key={name} aria-current={tab===name?'page':undefined} onClick={()=>visit(name)}><Icon/>{name}</button>})}</nav>
  <dialog ref={modal} onCancel={()=>open(null)} aria-label={panel==='Import'?'Import':'Details'}>
  <button className="heart" aria-label="Close" onClick={()=>open(null)}><X/></button>
- {place?<>{place.id.startsWith('osm-')?<div className="venue"><MapPin/>Siem Reap</div>:<img src={'/'+place.id+'.svg'} alt=""/>}<section><small>{place.category}</small><h2>{place.name}</h2><span lang="km">{place.km}</span><p>{place.description}</p>
+ {place?<>{place.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:place.id.startsWith('osm-')?<div className="venue"><MapPin/>Siem Reap</div>:<img src={'/'+place.id+'.svg'} alt=""/>}<section><small>{place.category}</small><h2>{place.name}</h2><span lang="km">{place.km}</span><p>{place.description}</p>{place.evidence&&<p>{place.evidence}</p>}
  <button className="pill" onClick={()=>save(place.id)}>{saved.includes(place.id)?'Remove from saved':'Save place'}</button></section></>:
  panel==='Import'?<ImportForm places={catalog} select={open} showMap={review}/>: <section><small>Guest profile</small><h2>Travel as a guest</h2><p>{saved.length} saved here. Accounts and cross-device sync are coming later.</p><button className="pill" onClick={()=>{open(null);visit('Saved')}}>View saved places</button></section>}
  </dialog></>

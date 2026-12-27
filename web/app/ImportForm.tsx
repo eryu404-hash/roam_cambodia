@@ -1,11 +1,22 @@
 import TabAudio from './TabAudio'
 import {useEffect,useState} from 'react'
-import {mentions,tiktokPlayer,videoLink,type Place} from './catalog'
+import {nameHints,mentions,tiktokPlayer,videoLink,type Place} from './catalog'
 
 export default function ImportForm({places,select,showMap}:{places:Place[],showMap:(places:Place[])=>void,select:(p:Place)=>void}){
  const [link,setLink]=useState('')
  const [caption,setCaption]=useState('')
  const [message,setMessage]=useState('')
+ const [hints,setHints]=useState<string[]>([])
+ const [term,setTerm]=useState('')
+ const [review,setReview]=useState(false)
+ function present(found:Place[],suggestions:string[],automatic=false){
+  if(automatic&&found.length&&!suggestions.length)return showMap(found)
+  setResults(found)
+  setReview(true)
+  setHints(suggestions)
+  setTerm(suggestions[0]??'')
+  setMessage(found.length?'Possible matches · Check the names before saving.':'No local match. No pin added.')
+ }
  const [results,setResults]=useState<Place[]>([])
  const [clip,setClip]=useState<File>()
  const [busy,setBusy]=useState(false)
@@ -21,7 +32,8 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
    if(text){
     const combined=[caption,text].filter(Boolean).join('\n')
     setCaption(combined)
-    setResults(mentions(places,combined))
+    const found=mentions(places,combined)
+    present(found,nameHints(combined,found))
    }
    setReport([text?'Extracted text added above. Check suggested names against the clip. Speech recognition favors local names.':'No readable text detected. Enter a caption above.',...data.warnings].join(' '))
   }catch{setReport('Analysis unavailable. Try a smaller video or enter a caption.')}
@@ -29,7 +41,7 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
  }
  const [preview,setPreview]=useState('')
  useEffect(()=>()=>{if(preview)URL.revokeObjectURL(preview)},[preview])
- function clear(){setResults([]);setMessage('')}
+ function clear(){setHints([]);setTerm('');setReview(false);setResults([]);setMessage('')}
  async function paste(){
   try{const value=await navigator.clipboard.readText();clear();setPlaying('');setLink(value.trim())}
   catch{setMessage('Paste directly into the video link field.')}
@@ -52,21 +64,19 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
      const result=await response.json()
      if(!response.ok)return setMessage(result.error)
      const matches=places.filter(p=>result.ids.includes(p.id))
-     if(matches.length)return showMap(matches)
-     return setMessage('Transcript checked. No names matched the current catalog.')
+     return present(matches.map(p=>({...p,evidence:result.evidence?.[p.id]})),result.hints??[],true)
     }
     if(!response.ok)throw Error()
-    const found=mentions(places,(await response.json()).text)
-    if(found.length)return showMap(found)
-    setMessage('Transcript checked. No names matched the current catalog.')
+    const {text,tags}=await response.json()
+    const found=mentions(places,text,tags)
+    return present(found,nameHints(text,found,tags),true)
    }catch{setMessage('Transcript lookup failed. Try again.')}
    finally{setBusy(false)}
    return
   }
   if(!caption.trim())return setMessage('Use a full TikTok video link or enter place names.')
   const found=mentions(places,caption)
-  setResults(found)
-  setMessage(found.length?'Possible matches · Select a place to check it.':'No local match. No pin added. Try a full place name in English or Khmer.')
+  present(found,nameHints(caption,found))
  }
  return <section className="import">
  <small>Import</small><h2>Find destinations</h2>
@@ -85,7 +95,16 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
  </form>
  <div role="status">{message}</div>
  {results.length>0&&<button className="pill" onClick={()=>showMap(results)}>Show matches on map</button>}
- {results.map(p=><button className="match" key={p.id} onClick={()=>select(p)}>{p.name} {p.km} {p.id.startsWith('osm-')&&p.lat.toFixed(5)+', '+p.lng.toFixed(5)} ↗</button>)}
+ {results.map(p=><button className="match" key={p.id} onClick={()=>select(p)}>{p.name} {p.km} {p.evidence} {(p.id.startsWith('osm-')||p.id.startsWith('geo-'))&&p.lat.toFixed(5)+', '+p.lng.toFixed(5)} ↗</button>)}
+ {review&&<details open={hints.length>0||!results.length}>
+  <summary>Missing a place? Search beyond Roam</summary>
+  <p>Low confidence · Check the spelling. Suggestions stay unpinned.</p>
+  {hints.map(name=><button type="button" className="match" key={name} onClick={()=>setTerm(name)}>{name}</button>)}
+  <label htmlFor="map-term">Public place name</label>
+  <input id="map-term" maxLength={80} value={term} onChange={e=>setTerm(e.target.value)}/>
+  <p>Opening the search shares this name and “Cambodia” with OpenStreetMap. Remove any personal details first.</p>
+  {term.trim()&&<a href={'https://www.openstreetmap.org/search?'+new URLSearchParams({query:term.trim()+', Cambodia'})} target="_blank" rel="noreferrer">Search OpenStreetMap ↗</a>}
+ </details>}
  <details><summary>Analyze a local video</summary>
  <input aria-label="Choose a local video" disabled={busy} type="file" accept="video/mp4,video/quicktime,video/webm" onChange={e=>{const file=e.target.files?.[0];clear();setReport('');setClip(undefined);setPreview('');if(!file)return;if(file.size>15*1024*1024)return setReport('Choose a video up to 15 MB.');setClip(file);setPreview(URL.createObjectURL(file))}}/>
  {preview&&<video controls playsInline src={preview}/>}
