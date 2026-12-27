@@ -67,9 +67,9 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
      return present(matches.map(p=>({...p,evidence:result.evidence?.[p.id]})),result.hints??[],true)
     }
     if(!response.ok)throw Error()
-    const text=(await response.json()).text
-    const found=mentions(places,text)
-    return present(found,nameHints(text,found),true)
+    const {text,tags}=await response.json()
+    const found=mentions(places,text,tags)
+    return present(found,nameHints(text,found,tags),true)
    }catch{setMessage('Transcript lookup failed. Try again.')}
    finally{setBusy(false)}
    return
@@ -95,7 +95,7 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
  </form>
  <div role="status">{message}</div>
  {results.length>0&&<button className="pill" onClick={()=>showMap(results)}>Show matches on map</button>}
- {results.map(p=><button className="match" key={p.id} onClick={()=>select(p)}>{p.name} {p.km} {p.evidence} {p.id.startsWith('osm-')&&p.lat.toFixed(5)+', '+p.lng.toFixed(5)} ↗</button>)}
+ {results.map(p=><button className="match" key={p.id} onClick={()=>select(p)}>{p.name} {p.km} {p.evidence} {(p.id.startsWith('osm-')||p.id.startsWith('geo-'))&&p.lat.toFixed(5)+', '+p.lng.toFixed(5)} ↗</button>)}
  {review&&<details open={hints.length>0||!results.length}>
   <summary>Missing a place? Search beyond Roam</summary>
   <p>Low confidence · Check the spelling. Suggestions stay unpinned.</p>

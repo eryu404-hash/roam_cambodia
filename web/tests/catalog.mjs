@@ -57,3 +57,25 @@ test('unrecognized mentions are suggestions only, even with fabricated model out
  assert.deepEqual(matches.map(p=>p.id),['angkor-wat'])
  assert.deepEqual(nameHints(text,matches,['Fake Place','<script>','Lotus Moon Cafe']),['Lotus Moon Cafe','ភ្នំសាកល្បង'])
 })
+import {geoPlaces} from '../app/catalog.ts'
+const national=geoPlaces(JSON.parse(readFileSync('app/geonames.json')))
+const resolveNames=(text,tags=[])=>mentions([...all,...national],text,tags).map(p=>p.name)
+test('offline Cambodia geocoder supports Khmer and English without a provider',()=>{
+ assert.deepEqual(resolveNames('From Phnom Penh to បាត់ដំបង').sort(),['Battambang','Phnom Penh'])
+ assert.deepEqual(resolveNames('កោះរ៉ុងសន្លឹម'),['Koh Rong Sanloem'])
+ assert.deepEqual(resolveNames('Koh Rong Sanloem'),['Koh Rong Sanloem'])
+ assert.deepEqual(resolveNames('Koh Rong Sanloem then Koh Rong').sort(),['Koh Rong','Koh Rong Sanloem'])
+ assert.deepEqual(resolveNames('Koh Rong and Koh Rong Sanloem').sort(),['Koh Rong','Koh Rong Sanloem'])
+ assert.deepEqual(resolveNames('Angkor Wat and Bayon'),['Angkor Wat','Bayon'])
+ assert.deepEqual(resolveNames('Nothing here',['Kampot']),[])
+})
+
+test('Kampot stays ambiguous across scripts and model availability',()=>{
+ for(const text of ['Visit Kampot','ទៅកំពត']){
+  for(const tags of [[],['Kampot']]){
+   const groups=groupMatches(mentions(national,text,tags))
+   assert.equal(groups.length,1)
+   assert.deepEqual(groups[0].map(p=>p.category).sort(),['City','Town'])
+  }
+ }
+})

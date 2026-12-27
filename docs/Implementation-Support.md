@@ -72,3 +72,5 @@ For future changes, copy the template into a dated Markdown note and link it her
 - 2026-12-27 — [Local Spring settings and credential exclusions](local-secrets.md).
 
 - 2026-12-27 — [Regional matches and unfamiliar name review](regional-matching.md).
+
+- 2026-12-27 — [Cambodia geocoding and on-device extraction](cambodia-geocoding.md).

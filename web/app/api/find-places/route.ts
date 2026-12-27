@@ -1,8 +1,10 @@
 import sites from '../../sites.json'
-import {localNames} from '../../../server/local-names.mjs'
+import rows from '../../geonames.json'
+import {appleNames,localNames} from '../../../server/local-names.mjs'
 import venues from '../../venues.json'
 import {transcript,lookupFailure} from '../../../server/transcript.mjs'
-import {nameHints,mentions,tiktokPlayer,type Place} from '../../catalog'
+import {geoPlaces,nameHints,mentions,tiktokPlayer,type Place} from '../../catalog'
+const national=geoPlaces(rows)
 let requests:number[]=[]
 type Result={ids:string[],evidence:Record<string,string|undefined>,hints:string[]}
 const pending=new Map<string,Promise<Result>>()
@@ -13,8 +15,9 @@ async function find(url:string){
  const places:Place[]=await response.json()
  const mode=process.env.ROAM_AUTO_SPEECH==='true'?'auto':'native'
  const {text}=await transcript(url,process.env.SUPADATA_API_KEY,mode)
- const matches=mentions([...places,...venues,...sites],text)
- const extra=await localNames(text,process.env.ROAM_LOCAL_MODEL)
+ const [tags,model]=await Promise.all([appleNames(text),localNames(text,process.env.ROAM_LOCAL_MODEL)])
+ const extra=[...tags,...(Array.isArray(model)?model:[])]
+ const matches=mentions([...places,...venues,...sites,...national],text,tags)
  return {ids:matches.map(p=>p.id),evidence:Object.fromEntries(matches.map(p=>[p.id,p.evidence])),hints:nameHints(text,matches,extra)}
 }
 export async function POST(req:Request){

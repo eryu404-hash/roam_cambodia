@@ -23,7 +23,7 @@ Open [Roam](http://127.0.0.1:3000). Stop each process with Ctrl+C. Run `npm run 
 
 ## Find places from a TikTok link
 
-Set `SUPADATA_API_KEY` in `web/.env.local` and restart Next.js. In Import, paste a full TikTok post URL, leave the caption blank and select **Find destinations**. Roam checks for an approved local transcript first, then requests existing captions through Supadata. Provider lookups can consume credits. Matching uses English names, Khmer names and aliases for six sample destinations plus [1,534 local OpenStreetMap records](docs/regional-matching.md). Choose a location for duplicate names before mapping. Review unfamiliar names before opening an external map search. Select a suggested pin to review its details.
+Set `SUPADATA_API_KEY` in `web/.env.local` and restart Next.js. In Import, paste a full TikTok post URL, leave the caption blank and select **Find destinations**. Roam checks for an approved local transcript first, then requests existing captions through Supadata. Provider lookups can consume credits. Matching uses English names, Khmer names and aliases for six sample destinations plus [1,534 local OpenStreetMap records](docs/regional-matching.md) and [1,229 GeoNames records with optional macOS name detection](docs/cambodia-geocoding.md). Choose a location for duplicate names before mapping. Review unfamiliar names before opening an external map search. Select a suggested pin to review its details.
 
 Browser tests matched Angkor Wat and Bayon in two different posts. Videos without usable captions can use the manual caption or local video workflow. For provider errors and reproduction steps see the [transcript support notes](docs/provider-test.md).
 
