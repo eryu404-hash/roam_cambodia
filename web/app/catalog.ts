@@ -40,13 +40,35 @@ export function videoLink(raw:string){
 export function mentions(places:Place[],text:string){
  const clean=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  const input=visible(text)
- const tokens=' '+clean(input).replace(/[^a-z0-9]+/g,' ')+' '
+ const latin=(value:string)=>clean(value).replace(/[^a-z0-9]+/g,' ').trim()
+ const tokens=' '+latin(input)+' '
  const khmer=input.replace(/\s/g,'')
- return places.filter(p=>khmer.includes(p.km.replace(/\s/g,''))||
-  [p.name,...(aliases[p.id]??[])].some(value=>{
-   const name=clean(value)
+ return places.filter(p=>{
+  const localName=visible(p.km).replace(/\s/g,'')
+  if(localName.length>=4 && khmer.includes(localName))return true
+  return [p.name,...(aliases[p.id]??[])].some(value=>{
+   const name=latin(value)
+   if(!/[a-z]/.test(name) || name.length<4)return false
+   if(p.id.startsWith('osm-') && /^(restaurant|hotel|coffee|cafe|guest house|guesthouse|pub|siem reap|angkor|temple|cambodia|market|museum|village|coffee shop|garden|central|shop)$/.test(name))return false
+   // Single words such as Upstairs and Brown often occur in ordinary speech.
+   if(p.id.startsWith('osm-') && !name.includes(' ') && tokens.trim()!==name){
+    const category=latin(p.category)
+    return tokens.includes(' '+category+' '+name+' ')||tokens.includes(' '+name+' '+category+' ')
+   }
    return tokens.includes(' '+name+' ')||tokens.includes(' '+name.replaceAll(' ','')+' ')
-  }))
+  })
+ })
+}
+
+export function groupMatches(places:Place[]){
+ const groups=new Map<string,Place[]>()
+ for(const place of places){
+  const key=visible(place.name).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'')
+  const group=groups.get(key)??[]
+  group.push(place)
+  groups.set(key,group)
+ }
+ return [...groups.values()]
 }
 
 export function tiktokPlayer(raw:string){

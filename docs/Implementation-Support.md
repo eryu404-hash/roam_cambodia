@@ -66,3 +66,7 @@ For future changes, copy the template into a dated Markdown note and link it her
 - [December 24 transcript error diagnosis and retry](provider-test.md)
 
 - 2026-12-26 — Refreshed [website setup and TikTok import instructions](../README.md). All 15 unit tests passed.
+
+- 2026-12-27 — [Venue matching, branch review and request safeguards](venue-review.md).
+
+- 2026-12-27 — [Local Spring settings and credential exclusions](local-secrets.md).
