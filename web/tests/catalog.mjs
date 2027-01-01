@@ -132,3 +132,27 @@ test('ignore URL search terms while preserving actual Khmer and English stops',(
  assert.deepEqual(resolveNames(link),[])
  assert.deepEqual(resolveNames(link+' Bayon and បាត់ដំបង').sort(),['Battambang','Bayon'])
 })
+
+test('short Khmer landmark names and repeats preserve spoken order',()=>{
+ const stops=mentions(places,'បាយ័ន រួចទៅគូលែន បន្ទាប់មកអង្គរវត្ត និងបាយ័ន')
+ assert.deepEqual(stops.map(p=>p.id),['bayon','phnom-kulen','angkor-wat'])
+ assert.match(stops[1].evidence,/គូលែន/)
+})
+test('separate Khmer venue suggestions at route transitions without inventing pins',()=>{
+ const text='ទៅហាងកាហ្វេចន្ទ្រារួចទៅផ្សារផ្កាឈូកបន្ទាប់មកទៅប្រាសាទអង្គរវត្ត'
+ const found=mentions(places,text)
+ assert.deepEqual(found.map(p=>p.id),['angkor-wat'])
+ assert.deepEqual(nameHints(text,found),['ហាងកាហ្វេចន្ទ្រា','ផ្សារផ្កាឈូក'])
+})
+test('English route cues support capitalized verbs and multiple stops',()=>{
+ assert.deepEqual(nameHints('Visit Lotus Moon Cafe then Stop at River Star Hotel',[]),['Lotus Moon Cafe','River Star Hotel'])
+})
+import {pinEvidence} from '../app/catalog.ts'
+test('travel clues are tentative and general mentions do not infer a mountain',()=>{
+ assert.deepEqual(mentions(places,'ទឹកសុទ្ធគូលែន'),[])
+ const [stop]=mentions(places,'ទៅគូលែន')
+ assert.match(pinEvidence(stop),/^Check this suggestion.*គូលែន/)
+ assert.match(pinEvidence(mentions(places,'ភ្នំគូលែន')[0]),/^Name match/)
+ assert.match(pinEvidence(mentions(national,'Battambang')[0]),/^Area match/)
+ assert.equal(pinEvidence(places[0]),'')
+})

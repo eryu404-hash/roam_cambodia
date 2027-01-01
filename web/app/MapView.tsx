@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
-import type {Place} from './catalog'
+import {pinEvidence,type Place} from './catalog'
 
 export default function MapView({places,open}:{places:Place[],open:(p:Place)=>void}){
  const el=useRef<HTMLDivElement>(null)
@@ -22,8 +22,8 @@ export default function MapView({places,open}:{places:Place[],open:(p:Place)=>vo
    places.forEach((p,i)=>{
     const pin=document.createElement('button')
     const inferred=p.evidence?.startsWith('Inferred')
-    pin.className=inferred?'pin inferred':'pin';pin.textContent=String(i+1);pin.title=p.name
-    pin.setAttribute('aria-label',(inferred?'Inferred · ':'')+p.name);pin.onclick=()=>open(p)
+    pin.className=inferred?'pin inferred':'pin';pin.textContent=String(i+1);pin.title=[p.name,pinEvidence(p)].filter(Boolean).join(' · ')
+    pin.setAttribute('aria-label',pin.title);pin.onclick=()=>open(p)
     new Marker({element:pin}).setLngLat([p.lng,p.lat]).addTo(map)
     bounds.extend([p.lng,p.lat])
    })
