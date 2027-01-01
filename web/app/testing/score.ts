@@ -1,0 +1,37 @@
+import {groupMatches,tiktokPlayer,type Place} from '../catalog.ts'
+
+export type Case={url:string,expected:string,hints?:string[],found?:Place[],error?:string,ms?:number,source?:string}
+export function parseBatch(input:string):Case[]{
+ const lines=input.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
+ if(!lines.length||lines.length>20)throw Error('Enter 1–20 links, one per line.')
+ const seen=new Set<string>()
+ return lines.map((line,index)=>{
+  const [raw,expected='',...rest]=line.split('|').map(s=>s.trim())
+  const player=tiktokPlayer(raw)
+  if(!player||rest.length||!/^\/@[\w.-]+\/video\/\d+\/?$/.test(new URL(raw).pathname))
+   throw Error('Check line '+(index+1)+'. Use a full TikTok post link and one optional | separator.')
+  if(seen.has(player))throw Error('Duplicate video on line '+(index+1)+'.')
+  seen.add(player)
+  return {url:'https://www.tiktok.com'+new URL(raw).pathname,expected}
+ })
+}
+const key=(s:string)=>s.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{M}\p{N}]/gu,'')
+export function grade(row:Case){
+ if(!row.found||row.error)return null
+ const expected=row.expected.split(',').map(s=>s.trim()).filter(s=>key(s))
+ if(!expected.length&&row.expected.trim()!=='-')return null
+ const groups=new Map<string,Place[]>()
+ const aliases=new Map<string,string>()
+ for(const places of groupMatches(row.found)){
+  const id=key(places[0].name)
+  groups.set(id,places)
+  for(const p of places){
+   aliases.set(key(p.name),id)
+   if(key(p.km))aliases.set(key(p.km),id)
+  }
+ }
+ const wanted=new Map(expected.map(name=>[aliases.get(key(name))??key(name),name]))
+ const missing=[...wanted].filter(([id])=>!groups.has(id)).map(([,name])=>name)
+ const extra=[...groups].filter(([id])=>!wanted.has(id)).map(([,ps])=>ps[0].name)
+ return {missing,extra,correct:wanted.size-missing.length,exact:!missing.length&&!extra.length}
+}

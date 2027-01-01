@@ -95,3 +95,11 @@ Optional desktop tab-audio workflow added under TikTok preview. See docs/tab-aud
 2026-12-27 · [Regional destination review](docs/regional-matching.md) covers 1,540 records and optional extraction settings. Browser branch selection passed. Live model and generated speech checks remain open.
 
 2026-12-27 · [Cambodia geocoding](docs/cambodia-geocoding.md) adds 1,229 records. Local Apple tagging passed the English fixture. Live Khmer evaluation remains open.
+
+2026-12-27 · [Testing dashboard](docs/testing-dashboard.md) scores names, excluding failures and blank expectations. Synthetic fixtures passed. Real video results remain unmeasured.
+
+2026-12-27 · [Cafe matching](docs/cafe-matching.md) distinguishes a named venue from city context. Treat possible speech corrections as unconfirmed.
+
+2026-12-28 · [Link-to-map review](docs/link-map-review.md) passed a real full-link import, pin details and save after reload. Short links have mocked redirect tests only.
+
+2026-12-28 · [Three live links and Khmer matching](docs/full-link-testing.md) passed functional checks. Two Bakheng locations may describe one stop. No independent accuracy score.

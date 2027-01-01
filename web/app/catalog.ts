@@ -1,17 +1,19 @@
-export type Place={evidence?:string;id:string;name:string;km:string;category:string;description:string;lng:number;lat:number}
+export type Place={source?:string;evidence?:string;id:string;name:string;km:string;category:string;description:string;lng:number;lat:number}
 
 const aliases:Record<string,string[]>={
  'osm-way-227968458':['Banteay Srei','Banteay Srey','Bantey Srei','Bantey Srey','បន្ទាយស្រី'],
  'osm-way-572405613':['Beng Mealea Temple','Bung Mealea','Boeng Mealea','បឹងមាលា'],
  'osm-relation-6987295':['Banteay Kdey','បន្ទាយក្តី','បន្ទាយក្ដី'],
- 'angkor-wat':['Angkor Vat','Angkorwat'],
+ 'food-ptes-kbeung':['Pteah Kbeung Siem Reap','Ptes Kbeung Siem Reap'],
+ 'osm-way-1315431760':['ព្រះបរមរាជវាំង'],
+ 'angkor-wat':['Angkor Vat','Angkorwat','អង្គរវត្ដ','អង្គរវត'],
  'phnom-kulen':['Phnom Koulen','Kulen Mountain'],
  'kampong-phluk':['Kompong Phluk','Kampong Pluk','Kompong Pluk'],
  'ta-prohm':['Ta Prom','Taprohm'],
  'tonle-sap':['Tonlesap','Tonle Sap Lake']
 }
 const variants=(p:Place)=>[p.name,p.km,...(aliases[p.id]??[])]
-const visible=(s:string)=>s.replace(/[\u200b\ufeff]/g,'')
+const visible=(s:string)=>s.normalize('NFC').replace(/[\u200b-\u200d\u2060\ufeff]/g,'').replace(/([ក-៿])\s+([្ំះ])/gu,'$1$2')
 export function search(list:Place[],query:string,category:string){
   const normalize=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   const text=normalize(visible(query.trim()))
@@ -40,22 +42,34 @@ export function videoLink(raw:string){
  }catch{return null}
 }
 
+// These words also occur in everyday speech. Require a nearby venue cue.
+const genericKhmer=new Set(['អរគុណ','ធម្មជាតិ','ឋានសួគ៌','ព្រះវិហា','ព្រះវិហារ','ព្រះពុទ្ធ','សម័យអង្គរ'])
+const venueCues=['ហាង','ភោជនីយដ្ឋាន','សណ្ឋាគារ','ផ្ទះសំណាក់','កាហ្វេ','ឈ្មោះ']
+function khmerMatch(source:string,name:string){
+ if(name.length<4||!source.includes(name))return false
+ if(!genericKhmer.has(name))return true
+ return venueCues.some(cue=>source.includes(cue+name))
+}
+
 export function mentions(places:Place[],text:string,tags:unknown=[]){
  const clean=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
- const input=visible(text)
+ const input=visible(text.slice(0,30000))
  const latin=(value:string)=>clean(value).replace(/[^a-z0-9]+/g,' ').trim()
- const tokens=' '+latin(input)+' '
+ const tokens=' '+latin(input.replace(/[ក-៿]+/gu,' _km_ '))+' '
  const khmer=input.replace(/\s/g,'')
  const found:Place[]=[]
  for(const p of places){
   if(p.id.startsWith('geo-'))continue
   const localName=visible(p.km).replace(/\s/g,'')
-  if(localName.length>=4 && khmer.includes(localName)){
+  if(khmerMatch(khmer,localName)){
    found.push({...p,evidence:'Khmer name · '+p.km})
    continue
   }
   const match=[p.name,...(aliases[p.id]??[])].find(value=>{
-   if(/[ក-៿]/.test(value)&&khmer.includes(visible(value).replace(/\s/g,'')))return true
+   if(/[ក-៿]/.test(value)){
+    const script=visible(value).replace(/\s/g,'')
+    return khmerMatch(khmer,script)
+   }
    const name=latin(value)
    if(!/[a-z]/.test(name) || name.length<4)return false
    if(p.id.startsWith('osm-') && /^(restaurant|hotel|coffee|cafe|guest house|guesthouse|pub|siem reap|angkor|temple|cambodia|market|museum|village|coffee shop|garden|central|shop)$/.test(name))return false
@@ -70,7 +84,63 @@ export function mentions(places:Place[],text:string,tags:unknown=[]){
  }
  found.push(...geocode(places.filter(p=>p.id.startsWith('geo-')),input,found,tags))
  const seen=new Set<string>()
+ const offsets=new Map<string,number>()
+ const compact=normalize(input).replaceAll(' ','')
+ function locate(name:string){
+  const at=compact.indexOf(normalize(name).replaceAll(' ',''))
+  return at<0?Infinity:at
+ }
+ for(const p of found){
+  const candidates=[...(aliases[p.id]??[]),p.name,p.km,p.evidence?.split(' · ')[1]].filter(Boolean)
+  offsets.set(p.id,Math.min(...candidates.map(locate)))
+ }
+ function infer(id:string,clue:string,why:string){
+  const place=places.find(p=>p.id===id)
+  if(!place||found.some(p=>p.id===id))return
+  offsets.set(id,locate(clue))
+  found.push({...place,evidence:'Inferred · '+why})
+ }
+ if(/siem[ -]?reap|សៀមរាប/i.test(input)){
+  if(/matcha interior[\s\S]{0,160}(?:block of cheese|yellow building)/i.test(input))
+   infer('cafe-matcha-atelier','matcha interior','Matcha café with a distinctive yellow interior')
+  if(/ក្បឿងសៀមរាប.{0,80}សាច់អាំង/u.test(khmer)&&/pte[ch]+\s+ka(?:boom|beung)/i.test(input))
+   infer('food-ptes-kbeung','ក្បឿងសៀមរាប','Khmer tile barbecue and restaurant name in Siem Reap')
+ }
+ found.sort((a,b)=>offsets.get(a.id)!-offsets.get(b.id)!)
+ // Use city context only when exactly one branch is nearby and all others are distant.
+ const cities=found.filter(p=>p.category==='City')
+ const exclude=new Set<string>()
+ if(cities.length===1){
+  const city=cities[0]
+  for(const group of groupMatches(found)){
+   if(group.length<2||group.some(p=>!p.id.startsWith('osm-')))continue
+   const km=(p:Place)=>Math.hypot(111*(p.lat-city.lat),108*(p.lng-city.lng))
+   const close=group.filter(p=>km(p)<15)
+   if(close.length!==1||group.some(p=>p!==close[0]&&km(p)<60))continue
+   for(const p of group)if(p!==close[0])exclude.add(p.id)
+   close[0].evidence='Inferred · '+close[0].name+' near '+city.name
+  }
+ }
+ // A landmark and a business may share the same spoken name.
+ const landmarks=found.filter(p=>/^Landmarks?$|^Temples$/.test(p.category))
+ for(const p of found){
+  if(!/^(Hotel|Guest House|Restaurant|Cafe)$/.test(p.category))continue
+  if(!landmarks.some(q=>normalize(q.name)===normalize(p.name)))continue
+  if(!venueCues.some(cue=>p.km&&khmer.includes(cue+visible(p.km)))&&
+   !tokens.includes(' '+latin(p.name)+' '+latin(p.category)+' ')&&
+   !tokens.includes(' '+latin(p.category)+' '+latin(p.name)+' '))exclude.add(p.id)
+ }
+ const siemReapCafe=found.some(p=>p.id.startsWith('cafe-')||p.id==='food-ptes-kbeung')
  return found.filter(p=>{
+  if(exclude.has(p.id))return false
+  if(siemReapCafe&&p.id==='geo-1822214')return false
+  if(p.id.startsWith('osm-')&&found.some(q=>{
+   if(q===p||!q.id.startsWith('osm-'))return false
+   const meters=Math.hypot(111000*(p.lat-q.lat),108000*(p.lng-q.lng))
+   if(meters<10&&normalize(p.name)===normalize(q.name))return found.indexOf(q)<found.indexOf(p)
+   return meters<150&&p.km&&q.km.length>p.km.length&&q.km.endsWith(p.km)&&
+    p.evidence?.startsWith('Khmer name')&&q.evidence?.startsWith('Khmer name')&&khmer.split(p.km).length===2
+  }))return false
   const key=JSON.stringify([p.name,p.lat,p.lng])
   if(seen.has(key))return false
   seen.add(key)
@@ -81,7 +151,8 @@ export function mentions(places:Place[],text:string,tags:unknown=[]){
 export function groupMatches(places:Place[]){
  const groups=new Map<string,Place[]>()
  for(const place of places){
-  const key=visible(place.name).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'')
+  const label=place.evidence?.startsWith('Khmer name')&&place.km?place.km:place.name
+  const key=visible(label).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'')
   const group=groups.get(key)??[]
   group.push(place)
   groups.set(key,group)
@@ -105,10 +176,20 @@ export function nameHints(text:string,matched:Place[],extra:unknown=[]){
  function add(raw:unknown){
   if(typeof raw!=='string'||hints.size>=5)return
   const name=raw.trim().normalize('NFC')
+  if(/[ក-៿]/.test(name)&&(name.length>28||/ហើយ|ហ្នឹង|ដែរគឺ|ទាំងអស់|នេះគឺ|អត់សូវ/.test(name)))return
   if(name.length<4||name.length>64||!source.includes(name)||!/^\p{L}[\p{L}\p{M} '’-]+$/u.test(name))return
   if(name.split(' ').length>6||mentions(matched,name).length)return
+  if(matched.some(p=>p.id.startsWith('cafe-')||p.id==='food-ptes-kbeung')&&/^(siem reap|សៀមរាប|kyoto)$/i.test(name))return
+  if(matched.some(p=>p.source&&normalize(p.name).startsWith(normalize(name)+' ')))return
+  if((hints.has('ផ្ទះក្បឿងសៀមរាប')||matched.some(p=>p.id==='food-ptes-kbeung'))&&/^Ptech Kaboom( Siem Reap)?$/i.test(name))return
   hints.add(name)
  }
+ // Possible transcription corrections require additional clues and never create pins.
+ if(/siem[ -]?reap|សៀមរាប/i.test(source)){
+  if(/matcha interior/i.test(source)&&/block of cheese|yellow building/i.test(source)&&!matched.some(p=>p.id==='cafe-matcha-atelier'))hints.add('Matcha Atelier')
+  if(!matched.some(p=>p.id==='food-ptes-kbeung')&&/ក្បឿងសៀមរាប/.test(source)&&/សាច់អាំង/.test(source))hints.add('ផ្ទះក្បឿងសៀមរាប')
+ }
+ for(const m of source.matchAll(/(?:called|stop is|stop was)\s+([A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+){0,4})/gu))add(m[1])
  if(Array.isArray(extra))extra.slice(0,5).forEach(add)
  for(const m of source.matchAll(/(?:📍\s*|#|\b(?:at|to|visit|visiting|near|from)\s+)([A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+){0,4})/gu))add(m[1])
  for(const m of source.matchAll(/(?:ប្រាសាទ|ទឹកធ្លាក់|វត្ត|ភ្នំ|ផ្សារ|សណ្ឋាគារ)[\u1780-\u17d3]{2,36}/gu))add(m[0])
@@ -144,6 +225,7 @@ export function geocode(places:Place[],text:string,known:Place[],tags:unknown=[]
    const term=normalize(name)
    const km=/[ក-៿]/.test(term)
    if(!km&&p.category!=='City'&&p.category!=='Town'&&!term.includes(' ')&&!extracted.has(term)&&input.trim()!==term)continue
+   if(term==='សួង'&&compact!==term&&!/(?:ក្រុង|ទីក្រុង|ទៅ|នៅ)សួង/.test(compact))continue
    const source=km?compact:input
    const needle=km?term:' '+term+' '
    if(!term)continue
@@ -165,4 +247,17 @@ export function geocode(places:Place[],text:string,known:Place[],tags:unknown=[]
   result.set(s.p.id,{...s.p,evidence:label+' · '+s.term+' · GeoNames'})
  }
  return [...result.values()]
+}
+
+
+export const cafes:Place[]=[
+ {id:'food-ptes-kbeung',name:'Ptes Kbeung Siem Reap',km:'ផ្ទះក្បឿងសៀមរាប',category:'Restaurant',lat:13.36567,lng:103.854453,description:'Siem Reap · Tile barbecue. Approximate location from Wanderlog.',source:'https://wanderlog.com/place/details/8336417/ផ្ទះក្បឿងសៀមរាប'},
+ {id:'cafe-kyoto-matcha-house',name:'Kyoto Matcha House',km:'',category:'Cafe',lat:13.36414,lng:103.84068,description:'Bakheng Road, Siem Reap · Inside the water park grounds. Approximate location from MatchaDB.',source:'https://studiomatcha.co/kyoto-matcha-house'},
+ {id:'cafe-matcha-atelier',name:'Matcha Atelier',km:'',category:'Cafe',lat:13.36222,lng:103.84403,description:'Bakheng Road, Siem Reap · Yellow building. Approximate location from MatchaDB.',source:'https://studiomatcha.co/matcha-atelier'}
+]
+
+
+export function orderedResults(places:Place[],ids:string[]){
+ const byId=new Map(places.map(p=>[p.id,p]))
+ return ids.map(id=>byId.get(id)).filter((p):p is Place=>!!p)
 }

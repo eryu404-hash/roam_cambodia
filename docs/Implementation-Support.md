@@ -74,3 +74,11 @@ For future changes, copy the template into a dated Markdown note and link it her
 - 2026-12-27 — [Regional matches and unfamiliar name review](regional-matching.md).
 
 - 2026-12-27 — [Cambodia geocoding and on-device extraction](cambodia-geocoding.md).
+
+- 2026-12-27 — [Batch testing and accuracy scoring](testing-dashboard.md).
+
+- 2026-12-27 — [City-only cafe results and uncertain stops](cafe-matching.md).
+
+- 2026-12-28 — [Automatic map, share links and saved pin verification](link-map-review.md).
+
+- 2026-12-28 — [Live TikTok tests, Khmer speech and false match fixes](full-link-testing.md).

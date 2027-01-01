@@ -1,10 +1,11 @@
 'use client'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {House,Map as MapIcon,Plus,Heart,UserRound,Search,X,MapPin,Sun} from 'lucide-react'
+import {extended} from './extended'
 import sites from './sites.json'
 import venues from "./venues.json"
 import rows from './geonames.json'
-import {geoPlaces,groupMatches,search,toggle,type Place} from './catalog'
+import {cafes,geoPlaces,groupMatches,search,toggle,type Place} from './catalog'
 import ImportForm from './ImportForm'
 import MapView from './MapView'
 
@@ -40,19 +41,21 @@ export default function Home(){
   setSaved(next)
   if(!temporary)try{localStorage.setItem(key,JSON.stringify(next))}catch{setTemporary(true)}
  }
- const catalog=useMemo(()=>[...data,...venues,...sites,...national],[data])
+ const catalog=useMemo(()=>[...data,...venues,...sites,...cafes,...extended,...national],[data])
  const [branches,setBranches]=useState<Place[][]>([])
- function review(found:Place[]){
+ const [suggestions,setSuggestions]=useState<string[]>([])
+ function review(found:Place[],hints:string[]=[]){
   const groups=groupMatches(found)
   open(null)
   visit('Explore')
+  setSuggestions(hints)
   setBranches(groups.filter(group=>group.length>1))
   setMatches(groups.filter(group=>group.length===1).flat())
  }
  const [matches,setMatches]=useState<Place[]|null>(null)
  function visit(name:string){
   if(name==='Import'||name==='Me'){open(name);return}
-  setBranches([]);setMatches(null);setTab(name);setQuery('');setCategory('All');window.scrollTo(0,0)
+  setSuggestions([]);setBranches([]);setMatches(null);setTab(name);setQuery('');setCategory('All');window.scrollTo(0,0)
  }
  const list=useMemo(()=>search(matches??(tab==='Saved'?catalog.filter(p=>saved.includes(p.id)):data),query,category),
   [data,catalog,saved,tab,query,category,matches])
@@ -67,14 +70,30 @@ export default function Home(){
  </section>:<h1>{tab==='Saved'?'Saved places':matches?'Possible destinations':'Explore the map'}</h1>}
  <label className="search"><Search size={20}/><input type="search" aria-label="Search places" placeholder="Search in English or Khmer" value={query} onChange={e=>setQuery(e.target.value)}/></label>
  {matches&&<p>Check names and locations before saving. Places outside our catalog may be missing. <button className="pill" onClick={()=>visit('Explore')}>Show all places</button></p>}
+ {matches?.length===1&&matches[0].category==='City'&&<p>City only · This pin shows the city center. No specific venue was identified.</p>}
+ {suggestions.length>0&&<details className="reviewHints" open>
+  <summary>Unconfirmed stops ({suggestions.length}) · Review before adding</summary>
+  {suggestions.map(name=>{
+   const candidates=catalog.filter(p=>[p.name,p.km].some(n=>n&&n.toLowerCase()===name.toLowerCase()))
+   return <div key={name}><b>{name}</b>
+    {candidates.length===1?<button className="pill" onClick={()=>{
+     const p=candidates[0]
+     setMatches(old=>[...(old??[]).filter(q=>q.id!==p.id),{...p,evidence:'Added by you'}])
+     setSuggestions(old=>old.filter(n=>n!==name))
+     setQuery('');setCategory('All')
+    }}>Confirm and add pin</button>:<a target="_blank" rel="noreferrer" href={'https://www.openstreetmap.org/search?'+new URLSearchParams({query:name+', Cambodia'})}>Search OpenStreetMap ↗</a>}
+    <button onClick={()=>setSuggestions(old=>old.filter(n=>n!==name))}>Dismiss</button>
+   </div>
+  })}
+ </details>}
  {branches.map(group=><label key={group[0].id} className="branch">
-  {group[0].name} · Ambiguous match · Choose a location
+  {group[0].evidence?.startsWith('Khmer name')?group[0].km:group[0].name} · Ambiguous match · Choose a location
   <select defaultValue="" onChange={event=>{
    const choice=group.find(p=>p.id===event.target.value)
    setMatches(current=>[...(current??[]).filter(p=>!group.includes(p)),...(choice?[choice]:[])])
   }}>
    <option value="">Leave unpinned</option>
-   {group.map(p=><option key={p.id} value={p.id}>{p.category} · {p.lat.toFixed(5)}, {p.lng.toFixed(5)}</option>)}
+   {group.map(p=><option key={p.id} value={p.id}>{p.name} · {p.category} · {p.lat.toFixed(5)}, {p.lng.toFixed(5)}</option>)}
   </select>
   {group.map(p=><a key={p.id} href={p.id.startsWith('geo-')?'https://www.geonames.org/'+p.id.slice(4):'https://www.openstreetmap.org/'+p.id.slice(4).replace('-','/')} target="_blank" rel="noreferrer">View {p.lat.toFixed(5)}, {p.lng.toFixed(5)} ↗ </a>)}
  </label>)}
@@ -88,18 +107,19 @@ export default function Home(){
  <section><div className="heading"><h2>{tab==='Home'?'Places to discover':'Places'}</h2><small>{list.length} / {matches?.length??(tab==='Saved'?saved.length:data.length)}</small></div>
  <div className="grid">{list.map((p,i)=><article key={p.id}>
  <button className="tile" onClick={()=>open(p)}>
- {p.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:p.id.startsWith('osm-')?<div className="venue"><MapPin/>Siem Reap</div>:<img src={'/'+p.id+'.svg'} alt=""/>}
+ {p.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:(p.id.startsWith('osm-')||p.source)?<div className="venue"><MapPin/>{p.id.startsWith('osm-')?'Cambodia':'Siem Reap'}</div>:<img src={'/'+p.id+'.svg'} alt=""/>}
  <div><small>{tab==='Explore'&&String(i+1)+' · '}{p.category}</small><h3>{p.name}</h3>{p.evidence&&<small>{p.evidence}</small>} {!p.evidence?.startsWith('Khmer name')&&<span lang="km">{p.km}</span>}</div>
  </button>
  <button className="heart" aria-label={'Save '+p.name} aria-pressed={saved.includes(p.id)} onClick={()=>save(p.id)}><Heart size={19} fill={saved.includes(p.id)?'currentColor':'none'}/></button>
+ {matches&&p.evidence?.startsWith('Inferred')&&<button className="removeInference" onClick={()=>setMatches(current=>current?.filter(item=>item.id!==p.id)??null)}>Remove suggested pin</button>}
  </article>)}</div></section></div>}
  <p><a href="https://www.openstreetmap.org/copyright">Venue data © OpenStreetMap contributors · ODbL</a> · <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
  </main>
  <nav>{tabs.map((name,i)=>{const Icon=icons[i];return <button key={name} aria-current={tab===name?'page':undefined} onClick={()=>visit(name)}><Icon/>{name}</button>})}</nav>
  <dialog ref={modal} onCancel={()=>open(null)} aria-label={panel==='Import'?'Import':'Details'}>
  <button className="heart" aria-label="Close" onClick={()=>open(null)}><X/></button>
- {place?<>{place.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:place.id.startsWith('osm-')?<div className="venue"><MapPin/>Siem Reap</div>:<img src={'/'+place.id+'.svg'} alt=""/>}<section><small>{place.category}</small><h2>{place.name}</h2><span lang="km">{place.km}</span><p>{place.description}</p>{place.evidence&&<p>{place.evidence}</p>}
+ {place?<>{place.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:(place.id.startsWith('osm-')||place.source)?<div className="venue"><MapPin/>{place.id.startsWith('osm-')?'Cambodia':'Siem Reap'}</div>:<img src={'/'+place.id+'.svg'} alt=""/>}<section><small>{place.category}</small><h2>{place.name}</h2><span lang="km">{place.km}</span><p>{place.description}</p>{place.source&&<a href={place.source} target="_blank" rel="noreferrer">Location source ↗</a>}{place.evidence&&<p>{place.evidence}</p>}
  <button className="pill" onClick={()=>save(place.id)}>{saved.includes(place.id)?'Remove from saved':'Save place'}</button></section></>:
- panel==='Import'?<ImportForm places={catalog} select={open} showMap={review}/>: <section><small>Guest profile</small><h2>Travel as a guest</h2><p>{saved.length} saved here. Accounts and cross-device sync are coming later.</p><button className="pill" onClick={()=>{open(null);visit('Saved')}}>View saved places</button></section>}
+ panel==='Import'?<ImportForm places={catalog} select={open} showMap={review}/>: <section><small>Guest profile</small><h2>Travel as a guest</h2><p><a href="/testing">Test TikTok destination accuracy</a></p><p>{saved.length} saved here. Accounts and cross-device sync are coming later.</p><button className="pill" onClick={()=>{open(null);visit('Saved')}}>View saved places</button></section>}
  </dialog></>
 }

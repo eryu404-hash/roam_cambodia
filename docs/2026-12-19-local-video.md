@@ -8,7 +8,7 @@ In Import expand Analyze a local video. Choose a clip you are allowed to process
 
 ## Setup
 
-Use Python 3.11, Node, npm, ffmpeg and ffprobe on PATH. From a fresh checkout run `./media/setup.sh` before starting the website. The script installs pinned Python packages, Tesseract.js with English and Khmer data and a checksum-verified multilingual Whisper tiny quantized model. The Python 3.9 environment failed to import pywhispercpp due to unsupported type syntax. Use 3.11. This Mac uses a .venv link to .py311. For offline use retain the installed environment and model.
+Use Python 3.11, Node, npm, ffmpeg and ffprobe on PATH. From a fresh checkout run `./media/setup.sh` before starting the website. The script installs pinned Python packages, Tesseract.js with English and Khmer data and [multilingual and Khmer speech models](full-link-testing.md). The Python 3.9 environment failed to import pywhispercpp due to unsupported type syntax. Use 3.11. This Mac uses a .venv link to .py311. For offline use retain the installed environment and model.
 
 ## Implementation and limitations
 
