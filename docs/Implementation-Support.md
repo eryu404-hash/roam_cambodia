@@ -40,6 +40,15 @@ Open [the local mobile page](http://127.0.0.1:8000/Roam-Mobile.html). Stop the s
 
 ## Change history
 
+### Khmer stop boundaries and map evidence
+
+In Import, try “បាយ័ន រួចទៅគូលែន បន្ទាប់មកអង្គរវត្ត និងបាយ័ន”. Previously the short mountain name was missed. The catalog now suggests Phnom Kulen for selected Khmer travel phrases and marks it for review. Check the order Bayon, suggested Phnom Kulen, Angkor Wat. Remove the suggestion if incorrect.
+
+In web/app/catalog.ts, split Khmer venue hints at route transitions before applying length limits. Previously adjacent venue names could merge. Capitalized English cues such as Visit also work. Unknown names remain unpinned. MapView.tsx and page.tsx share evidence labels for markers, lists and details. Labels describe the evidence, not measured probabilities. This changes text matching only. No new services or settings.
+
+For misses, check caption spelling, try separate names and review suggestions manually. Three regression cases failed before implementation. All 42 web tests including pin labels and a negative Khmer example passed afterward, along with TypeScript. Live speech quality and browser rendering remain unverified.
+
+
 ### Resume slow TikTok transcription jobs
 
 Previously a retry after a polling timeout could submit the same post again. In web/app/api/find-places/route.ts the local server now shares an in-memory job store with web/server/transcript.mjs. After Supadata returns a job ID, retry the same video in the same speech mode within 15 minutes to resume polling. No setup change. The store holds up to 100 entries and no credentials or caption text. Expired entries are pruned on lookup. Terminal failure, completion or a missing job clears the reference.

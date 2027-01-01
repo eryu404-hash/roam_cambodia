@@ -104,6 +104,8 @@ export function mentions(places:Place[],text:string,tags:unknown=[]){
   offsets.set(id,locate(clue))
   found.push({...place,evidence:'Inferred · '+why})
  }
+ if(/(?:ទៅ|ឡើង|នៅ)គូលែន/u.test(khmer))
+  infer('phnom-kulen','គូលែន','គូលែន · short name in a travel phrase')
  if(/siem[ -]?reap|សៀមរាប/i.test(input)){
   if(/matcha interior[\s\S]{0,160}(?:block of cheese|yellow building)/i.test(input))
    infer('cafe-matcha-atelier','matcha interior','Matcha café with a distinctive yellow interior')
@@ -196,8 +198,11 @@ export function nameHints(text:string,matched:Place[],extra:unknown=[]){
  }
  for(const m of source.matchAll(/(?:called|stop is|stop was)\s+([A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+){0,4})/gu))add(m[1])
  if(Array.isArray(extra))extra.slice(0,5).forEach(add)
- for(const m of source.matchAll(/(?:📍\s*|#|\b(?:at|to|visit|visiting|near|from)\s+)([A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+){0,4})/gu))add(m[1])
- for(const m of source.matchAll(/(?:ប្រាសាទ|ទឹកធ្លាក់|វត្ត|ភ្នំ|ផ្សារ|សណ្ឋាគារ)[\u1780-\u17d3]{2,36}/gu))add(m[0])
+ for(const m of source.matchAll(/(?:📍\s*|#|\b(?:[Aa]t|[Tt]o|[Vv]isit|[Vv]isiting|[Nn]ear|[Ff]rom)\s+)([A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+){0,4})/gu))add(m[1])
+ // Khmer route transitions can join consecutive venue names without spaces.
+ for(const stop of source.split(/រួចទៅ|បន្ទាប់មក(?:ទៅ)?|ហើយទៅ|បន្តទៅ/u)){
+  for(const m of stop.matchAll(/(?:ហាងកាហ្វេ|ភោជនីយដ្ឋាន|ផ្ទះសំណាក់|ប្រាសាទ|ទឹកធ្លាក់|វត្ត|ភ្នំ|ផ្សារ|សណ្ឋាគារ)[\u1780-\u17d3]{2,36}/gu))add(m[0])
+ }
  return [...hints]
 }
 
@@ -266,4 +271,14 @@ export const cafes:Place[]=[
 export function orderedResults(places:Place[],ids:string[]){
  const byId=new Map(places.map(p=>[p.id,p]))
  return ids.map(id=>byId.get(id)).filter((p):p is Place=>!!p)
+}
+
+
+export function pinEvidence(p:Place){
+ if(!p.evidence)return ""
+ const kind=p.evidence.startsWith('Inferred')?'Check this suggestion':
+  p.evidence.startsWith('Added by you')?'Selected by you':
+  p.id.startsWith('geo-')?'Area match':
+  p.source||p.id.startsWith('osm-')?'Approximate location':'Name match'
+ return [kind,p.evidence].join(' · ')
 }
