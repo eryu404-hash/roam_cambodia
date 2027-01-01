@@ -23,7 +23,7 @@ Open [Roam](http://127.0.0.1:3000). Stop each process with Ctrl+C. Run `npm run 
 
 ## Find places from a TikTok link
 
-Set `SUPADATA_API_KEY` in `web/.env.local` and restart Next.js. In Import, paste a full TikTok post URL, leave the caption blank and select **Find destinations**. Roam checks for an approved local transcript first, then requests existing captions through Supadata. Provider lookups can consume credits. Matching uses English names, Khmer names and aliases for six sample destinations plus [959 local OpenStreetMap records](docs/venue-review.md). Choose a location for duplicate names before mapping. Select a suggested pin to review its details.
+Set `SUPADATA_API_KEY` in `web/.env.local` and restart Next.js. In Import, paste a full TikTok post URL, leave the caption blank and select **Find destinations**. Roam checks for an approved local transcript first, then requests existing captions through Supadata. Provider lookups can consume credits. Matching uses English names, Khmer names and aliases for six sample destinations plus [1,534 local OpenStreetMap records](docs/regional-matching.md), [4,951 additional OpenStreetMap records](docs/full-link-testing.md), three curated venues and [1,229 GeoNames records with optional macOS name detection](docs/cambodia-geocoding.md). Choose a location for duplicate names before mapping. Review unfamiliar names before opening an external map search. Select a suggested pin to review its details.
 
 Browser tests matched Angkor Wat and Bayon in two different posts. Videos without usable captions can use the manual caption or local video workflow. For provider errors and reproduction steps see the [transcript support notes](docs/provider-test.md).
 
@@ -45,3 +45,11 @@ The password must be exported for both commands. The database is local developme
 See [implementation history](docs/Implementation-Support.md), [first working slice](docs/2026-12-19-discovery.md) and [documentation template](docs/Change-Template.md). Archived HTML files are standalone prototypes.
 
 For optional local video analysis, see [setup and troubleshooting](docs/2026-12-19-local-video.md).
+
+## Test TikTok destination accuracy
+
+Open [the local testing dashboard](http://127.0.0.1:3000/testing) from Me. Try demo uses no credits. See [batch format and scoring](docs/testing-dashboard.md) before running real links.
+
+The main Import form accepts full TikTok posts and attempts to resolve TikTok share links. See [map and suggestion review](docs/link-map-review.md). Batch testing still requires full post links.
+
+See [Khmer local speech setup and live test results](docs/full-link-testing.md). The Khmer selector applies to local clips and tab audio only.

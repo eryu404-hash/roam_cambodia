@@ -21,8 +21,9 @@ export default function MapView({places,open}:{places:Place[],open:(p:Place)=>vo
    map.addControl(new NavigationControl({showCompass:false}))
    places.forEach((p,i)=>{
     const pin=document.createElement('button')
-    pin.className='pin';pin.textContent=String(i+1);pin.title=p.name
-    pin.setAttribute('aria-label',p.name);pin.onclick=()=>open(p)
+    const inferred=p.evidence?.startsWith('Inferred')
+    pin.className=inferred?'pin inferred':'pin';pin.textContent=String(i+1);pin.title=p.name
+    pin.setAttribute('aria-label',(inferred?'Inferred · ':'')+p.name);pin.onclick=()=>open(p)
     new Marker({element:pin}).setLngLat([p.lng,p.lat]).addTo(map)
     bounds.extend([p.lng,p.lat])
    })
@@ -30,5 +31,5 @@ export default function MapView({places,open}:{places:Place[],open:(p:Place)=>vo
   }).catch(()=>{if(!stopped)fail(true)})
   return ()=>{stopped=true;cleanup()}
  },[places,open])
- return <section><div ref={el} className="map"/><p><a href="https://www.openstreetmap.org/#map=10/13.40/103.86" target="_blank" rel="noreferrer">Open Siem Reap in OpenStreetMap ↗</a></p><small>{failed?'Map unavailable. Use the list below.':'Sample locations · Approximate only'}</small></section>
+ return <section>{places.some(p=>p.evidence?.startsWith('Inferred'))&&<p className="pinLegend">Green pins match a name. Amber pins are inferred from clues.</p>}<div ref={el} className="map"/><p><a href={`https://www.openstreetmap.org/#map=12/${places[0].lat}/${places[0].lng}`} target="_blank" rel="noreferrer">Open {places[0].name} in OpenStreetMap ↗</a></p><small>{failed?'Map unavailable. Use the list below.':'Suggested locations · Approximate only'}</small></section>
 }

@@ -25,3 +25,6 @@ application-*.properties
 *.key
 *.p12
 *.jks
+
+# TypeScript build cache
+*.tsbuildinfo

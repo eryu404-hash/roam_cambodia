@@ -63,3 +63,12 @@ a{color:var(--pine);text-underline-offset:4px}
 .branch select{padding:12px;font:inherit;max-width:100%;min-width:0}
 .branch a{font-size:13px}
 .tile .venue,.venue{display:flex;align-items:center;gap:6px;padding:22px 12px;background:#dcebe2;color:#145646}
+.reviewHints{padding:14px 18px;border-radius:16px;background:#fff1d6;margin:14px 0}
+.reviewHints summary{font-weight:600;cursor:pointer}
+.reviewHints div{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding-top:10px}
+.reviewHints b{margin-right:auto;overflow-wrap:anywhere}
+.reviewHints button{min-height:42px}
+.pin.inferred{background:#9b4a06;border-style:dashed}
+.pinLegend{font-weight:600;font-size:14px;margin:8px 0 14px}
+.removeInference{color:#884409;text-decoration:underline;min-height:44px;padding:0 12px}
+.import select{font:inherit;background:white;color:var(--pine);border:1px solid #abbeb6;border-radius:8px;padding:8px;margin:6px 0 14px}

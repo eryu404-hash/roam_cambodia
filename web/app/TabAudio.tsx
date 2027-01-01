@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {mentions,type Place} from './catalog'
 
-export default function TabAudio({places,showMap}:{places:Place[],showMap:(p:Place[])=>void}){
+export default function TabAudio({places,showMap,language}:{language:string,places:Place[],showMap:(p:Place[])=>void}){
  const [phase,setPhase]=useState('ready')
  const [note,setNote]=useState('')
  const [text,setText]=useState('')
@@ -48,7 +48,7 @@ export default function TabAudio({places,showMap}:{places:Place[],showMap:(p:Pla
      const body=new Blob(chunks,{type:mimeType})
      if(!body.size)throw Error()
      const response=await fetch('/api/analyze',{method:'POST',body,signal:controller.signal,
-      headers:{'x-roam-clip':'local','x-roam-source':'tab'}})
+      headers:{'x-roam-clip':'local','x-roam-source':'tab','x-roam-language':language}})
      const result=await response.json()
      if(cancelled)return
      setText(result.speech||'')

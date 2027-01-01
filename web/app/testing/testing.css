@@ -1,0 +1,20 @@
+.bench{max-width:920px;padding-top:30px;line-height:1.55}
+.bench a,.bench button{display:inline-flex;align-items:center;gap:7px;color:inherit;font-weight:600}
+.bench a{text-underline-offset:4px;overflow-wrap:anywhere}
+.bench .intro{margin:24px 0;padding:32px 5%;background:var(--pine);color:white;border-radius:22px}
+.bench .intro small{color:var(--gold)}
+.bench h1{font-size:clamp(36px,6vw,56px)}
+.bench p{margin:9px 0 15px}
+.bench .entry,.bench .case{padding:22px;border-radius:18px;background:white;border:1px solid var(--line);margin-bottom:16px;overflow-wrap:anywhere}
+.bench label{display:block;font-weight:650}
+.bench textarea,.bench input{display:block;width:100%;border-radius:10px;border:1px solid #93aaa2;font:16px/1.5 system-ui;padding:10px 12px;color:inherit;margin:6px 0 14px}
+.bench .actions,.bench .heading{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bench button{min-height:44px}
+.bench .pill{color:white}
+.bench button:disabled{opacity:.55;cursor:default}
+.bench .metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.bench .metrics div{display:grid;padding:16px;background:#e4eee7;border-radius:14px;font-size:13px}
+.bench .metrics strong{font:36px Georgia}
+.bench .problem{color:#973c12;font-weight:600}
+.bench [role=status]{font-weight:600}
+@media(max-width:670px){.bench .metrics{grid-template-columns:repeat(2,1fr)}.bench .metrics div:first-child{grid-column:span 2}.bench .heading b{min-width:0}}
