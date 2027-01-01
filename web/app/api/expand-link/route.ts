@@ -1,3 +1,4 @@
+import {readLink} from '../../../server/body.mjs'
 import {expandTikTok} from '../../../server/share-link.mjs'
 let recent:number[]=[]
 export async function POST(req:Request){
@@ -10,7 +11,7 @@ export async function POST(req:Request){
  recent=recent.filter(t=>now-t<60000)
  if(recent.length>=6)return new Response(null,{status:429})
  recent.push(now)
- const body=await req.json().catch(()=>null)
+ const body=await readLink(req,size)
  const url=await expandTikTok(body?.url).catch(()=>null)
  return url?Response.json({url}):new Response(null,{status:422})
 }

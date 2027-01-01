@@ -1,3 +1,4 @@
+import {readLimited} from '../../../server/body.mjs'
 import {mkdtemp,rm,writeFile} from 'node:fs/promises'
 import {execFile} from 'node:child_process'
 import {tmpdir} from 'node:os'
@@ -20,9 +21,9 @@ export async function POST(req:Request){
   let dir=''
   try{
     dir=await mkdtemp(join(tmpdir(),'roam-clip-'))
-    const bytes=await req.arrayBuffer()
-    if(bytes.byteLength!==size)return error('Incomplete clip.',400)
-    await writeFile(join(dir,'clip'),new Uint8Array(bytes))
+    const bytes=await readLimited(req.body,size,limit)
+    if(!bytes)return error('Incomplete clip.',400)
+    await writeFile(join(dir,'clip'),bytes)
     const root=resolve(process.cwd(),'../media')
     const {stdout}=await promisify(execFile)(join(root,'.venv/bin/python'),[join(root,'analyze.py'),dir,req.headers.get('x-roam-source')==='tab'?'tab':'clip'],{timeout:175000,env:{ROAM_LANGUAGE:req.headers.get('x-roam-language')==='km'?'km':'auto',NODE_ENV:process.env.NODE_ENV,PATH:process.env.PATH,HOME:dir,TMPDIR:dir,LANG:'en_US.UTF-8'}})
     const result=JSON.parse(stdout)

@@ -1,3 +1,4 @@
+import {readLink} from '../../../server/body.mjs'
 import {extended} from '../../extended'
 import sites from '../../sites.json'
 import rows from '../../geonames.json'
@@ -31,7 +32,7 @@ export async function POST(req:Request){
   return Response.json({error:'Use a shorter video URL.'},{status:413})
  if(req.headers.get('content-type')?.split(';')[0]!=='application/json')
   return Response.json({error:'Expected JSON.'},{status:415})
- const body=await req.json().catch(()=>null)
+ const body=await readLink(req,size)
  const player=typeof body?.url==='string'&&tiktokPlayer(body.url)
  if(!player)return Response.json({error:'Enter a full TikTok video URL.'},{status:400})
  const hit=cache.get(player)

@@ -221,11 +221,11 @@ export function geoPlaces(rows:(string|number)[][]):Place[]{
 // Preserve ties so a traveler can choose between same-name locations.
 export function geocode(places:Place[],text:string,known:Place[],tags:unknown=[]){
  text=evidenceText(text)
- const input=' '+normalize(text.slice(0,12000))+' '
+ const input=' '+normalize(text.slice(0,12000)).replace(/សណ្ឋាគារ(?=[a-z])/g,'សណ្ឋាគារ ')+' '
  const compact=input.replaceAll(' ','')
  const existing=new Set(known.map(p=>normalize(p.name)))
  const extracted=new Set(Array.isArray(tags)?tags.filter(t=>typeof t==='string'&&text.includes(t)).map(normalize):[])
- const spans:{start:number,end:number,km:boolean,p:Place,term:string}[]=[]
+ const spans:{start:number,end:number,km:boolean,p:Place,term:string,hotelCue:boolean}[]=[]
  for(const p of places){
   if(existing.has(normalize(p.name)))continue
   const names=[p.name,p.km]
@@ -235,13 +235,15 @@ export function geocode(places:Place[],text:string,known:Place[],tags:unknown=[]
    if(!name)continue
    const term=normalize(name)
    const km=/[ក-៿]/.test(term)
-   if(!km&&p.category!=='City'&&p.category!=='Town'&&!term.includes(' ')&&!extracted.has(term)&&input.trim()!==term)continue
+   const hotelCue=!km&&p.category==='Hotel'&&/^[a-z]{5,}$/.test(term)&&
+    (input.includes(' hotel '+term+' ')||input.includes(' '+term+' hotel ')||input.includes('សណ្ឋាគារ '+term+' '))
+   if(!hotelCue&&!km&&p.category!=='City'&&p.category!=='Town'&&!term.includes(' ')&&!extracted.has(term)&&input.trim()!==term)continue
    if(term==='សួង'&&compact!==term&&!/(?:ក្រុង|ទីក្រុង|ទៅ|នៅ)សួង/.test(compact))continue
    const source=km?compact:input
    const needle=km?term:' '+term+' '
    if(!term)continue
    for(let start=source.indexOf(needle);start>=0;start=source.indexOf(needle,start+1)){
-    spans.push({start,end:start+needle.length,km,p,term:name})
+    spans.push({start,end:start+needle.length,km,p,term:name,hotelCue})
    }
   }
  }
@@ -254,7 +256,7 @@ export function geocode(places:Place[],text:string,known:Place[],tags:unknown=[]
   const prev=last[index]
   if(s.end<=prev.end&&(s.start!==prev.start||s.end!==prev.end))continue
   last[index]=s
-  const label=extracted.has(normalize(s.term))?'Detected name':'Name'
+  const label=s.hotelCue?'Inferred · hotel name':extracted.has(normalize(s.term))?'Detected name':'Name'
   result.set(s.p.id,{...s.p,evidence:label+' · '+s.term+' · GeoNames'})
  }
  return [...result.values()]
