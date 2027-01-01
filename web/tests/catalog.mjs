@@ -127,3 +127,8 @@ test('Khmer temple tour groups alternative labels and avoids nearby duplicates a
 test('long Khmer sentences are not suggested as place names',()=>{
  assert.deepEqual(nameHints('ប្រាសាទហើយនៅចុងខាងស្ពានហ្នឹងមានផ្កាឈូកមានកំ',[]),[])
 })
+test('ignore URL search terms while preserving actual Khmer and English stops',()=>{
+ const link='https://www.tiktok.com/@sample/video/123?q=Angkor+Wat+Kampot'
+ assert.deepEqual(resolveNames(link),[])
+ assert.deepEqual(resolveNames(link+' Bayon and បាត់ដំបង').sort(),['Battambang','Bayon'])
+})

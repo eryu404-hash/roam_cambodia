@@ -40,6 +40,11 @@ Open [the local mobile page](http://127.0.0.1:8000/Roam-Mobile.html). Stop the s
 
 ## Change history
 
+### Ignore URLs in destination evidence
+
+A caption containing only a TikTok URL with `?q=Angkor+Wat+Kampot` produced three matches because matching treated query words as speech. In `web/app/catalog.ts`, mentions, name hints and geocoding now remove HTTP(S) and www links before matching. Link import itself stays unchanged. Keep a space after URLs because adjacent text can be removed. For missing results retry with plain caption text. No new configuration or provider calls. The mixed Khmer and English case in `web/tests/catalog.mjs` failed before the change and passed afterward. All 36 web tests and TypeScript checks passed. Live transcription was not tested.
+
+
 - **2026-12-16 — Discovery and account mockups.** Compared three layouts and added simulated login, registration and logout. Browser checks covered switching designs with a saved place and submitting sample credentials.
 - **2026-12-16 — Mobile-first navigation.** Added Home, Explore, Import, Saved and Me. Browser checks covered saving, opening Saved and viewing the preset Phnom Kulen match.
 - **2026-12-16 — Guest persistence.** Memory-only bookmarks were lost on reload. Added browser storage with an in-memory fallback. Saved Angkor Wat, reloaded, verified it appeared under Saved and removed the test bookmark. Previously lost in-memory saves cannot be recovered.

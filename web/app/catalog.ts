@@ -51,7 +51,11 @@ function khmerMatch(source:string,name:string){
  return venueCues.some(cue=>source.includes(cue+name))
 }
 
+// URL paths and search terms are not evidence of a visit.
+const evidenceText=(text:string)=>text.replace(/(?:https?:\/\/|www\.)\S+/gi,' ')
+
 export function mentions(places:Place[],text:string,tags:unknown=[]){
+ text=evidenceText(text)
  const clean=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  const input=visible(text.slice(0,30000))
  const latin=(value:string)=>clean(value).replace(/[^a-z0-9]+/g,' ').trim()
@@ -171,6 +175,7 @@ export function tiktokPlayer(raw:string){
 
 // Return short, literal name candidates only. Never treat a suggestion as a pin.
 export function nameHints(text:string,matched:Place[],extra:unknown=[]){
+ text=evidenceText(text)
  const source=visible(text.slice(0,12000)).normalize('NFC')
  const hints=new Set<string>()
  function add(raw:unknown){
@@ -210,6 +215,7 @@ export function geoPlaces(rows:(string|number)[][]):Place[]{
 // Match complete names, keeping only the longest overlapping span.
 // Preserve ties so a traveler can choose between same-name locations.
 export function geocode(places:Place[],text:string,known:Place[],tags:unknown=[]){
+ text=evidenceText(text)
  const input=' '+normalize(text.slice(0,12000))+' '
  const compact=input.replaceAll(' ','')
  const existing=new Set(known.map(p=>normalize(p.name)))
