@@ -40,6 +40,15 @@ Open [the local mobile page](http://127.0.0.1:8000/Roam-Mobile.html). Stop the s
 
 ## Change history
 
+### Resume slow TikTok transcription jobs
+
+Previously a retry after a polling timeout could submit the same post again. In web/app/api/find-places/route.ts the local server now shares an in-memory job store with web/server/transcript.mjs. After Supadata returns a job ID, retry the same video in the same speech mode within 15 minutes to resume polling. No setup change. The store holds up to 100 entries and no credentials or caption text. Expired entries are pruned on lookup. Terminal failure, completion or a missing job clears the reference.
+
+Restarts, separate workers, eviction or a timeout before receiving an ID can still cause a new submission. If unsure, check the provider dashboard or enter a caption. Polling costs depend on the provider. No automatic resubmission on missing jobs.
+
+Reproduce with the mocked processing responses in web/tests/provider.mjs. A timeout followed by a tracked URL variant produced one submission. Expiry and failure allowed new submissions. All 38 web tests and TypeScript checks passed. No live billing check.
+
+
 ### Ignore URLs in destination evidence
 
 A caption containing only a TikTok URL with `?q=Angkor+Wat+Kampot` produced three matches because matching treated query words as speech. In `web/app/catalog.ts`, mentions, name hints and geocoding now remove HTTP(S) and www links before matching. Link import itself stays unchanged. Keep a space after URLs because adjacent text can be removed. For missing results retry with plain caption text. No new configuration or provider calls. The mixed Khmer and English case in `web/tests/catalog.mjs` failed before the change and passed afterward. All 36 web tests and TypeScript checks passed. Live transcription was not tested.
