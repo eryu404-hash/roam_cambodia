@@ -1,8 +1,10 @@
 import TabAudio from './TabAudio'
-import {useEffect,useState} from 'react'
-import {nameHints,mentions,tiktokPlayer,videoLink,type Place} from './catalog'
+import {useEffect,useRef,useState} from 'react'
+import {orderedResults,nameHints,mentions,tiktokPlayer,videoLink,type Place} from './catalog'
 
-export default function ImportForm({places,select,showMap}:{places:Place[],showMap:(places:Place[])=>void,select:(p:Place)=>void}){
+export default function ImportForm({places,select,showMap}:{places:Place[],showMap:(places:Place[],hints?:string[])=>void,select:(p:Place)=>void}){
+ const active=useRef(true)
+ useEffect(()=>{active.current=true;return ()=>{active.current=false}},[])
  const [link,setLink]=useState('')
  const [caption,setCaption]=useState('')
  const [message,setMessage]=useState('')
@@ -10,7 +12,8 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
  const [term,setTerm]=useState('')
  const [review,setReview]=useState(false)
  function present(found:Place[],suggestions:string[],automatic=false){
-  if(automatic&&found.length&&!suggestions.length)return showMap(found)
+  if(!active.current)return
+  if(automatic&&found.length)return showMap(found,suggestions)
   setResults(found)
   setReview(true)
   setHints(suggestions)
@@ -18,6 +21,7 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
   setMessage(found.length?'Possible matches · Check the names before saving.':'No local match. No pin added.')
  }
  const [results,setResults]=useState<Place[]>([])
+ const [language,setLanguage]=useState('auto')
  const [clip,setClip]=useState<File>()
  const [busy,setBusy]=useState(false)
  const [report,setReport]=useState('')
@@ -25,7 +29,7 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
   if(!clip||busy)return
   clear();setBusy(true);setReport('')
   try{
-   const res=await fetch('/api/analyze',{method:'POST',headers:{'x-roam-clip':'local'},body:clip})
+   const res=await fetch('/api/analyze',{method:'POST',headers:{'x-roam-clip':'local','x-roam-language':language},body:clip})
    const data=await res.json()
    if(!res.ok){setReport(data.error);return}
    const text=[data.screen,data.speech].filter(Boolean).join('\n')
@@ -35,7 +39,7 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
     const found=mentions(places,combined)
     present(found,nameHints(combined,found))
    }
-   setReport([text?'Extracted text added above. Check suggested names against the clip. Speech recognition favors local names.':'No readable text detected. Enter a caption above.',...data.warnings].join(' '))
+   setReport([text?'Extracted text added above. Check suggested names against the clip. Check the spelling of local names.':'No readable text detected. Enter a caption above.',...data.warnings].join(' '))
   }catch{setReport('Analysis unavailable. Try a smaller video or enter a caption.')}
   finally{setBusy(false)}
  }
@@ -53,17 +57,24 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
   clear()
   if(link.trim()&&!url)return setMessage('Use an HTTPS video or reel link from TikTok, Instagram or Facebook.')
   if(!places.length)return setMessage('Places are unavailable. Close this panel and retry loading the catalog.')
-  if(!caption.trim()&&player){
-   const id=new URL(player).pathname.split('/').pop()
+  if(!caption.trim()&&url&&new URL(url).hostname.endsWith('tiktok.com')){
    setBusy(true)
    setMessage('Looking for places mentioned in this video…')
    try{
+    let full=url
+    if(!player){
+     const expanded=await fetch('/api/expand-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})})
+     if(!expanded.ok)return setMessage(expanded.status===429?'Wait a minute before trying again.':'Could not open the share link. Paste the full TikTok post address.')
+     full=(await expanded.json()).url
+     setLink(full)
+    }
+    const id=new URL(tiktokPlayer(full)!).pathname.split('/').pop()
     let response=await fetch('/api/transcript?id='+id)
-    if(response.status===404){
-     response=await fetch('/api/find-places',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})})
+    if(response.status===404&&active.current){
+     response=await fetch('/api/find-places',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:full})})
      const result=await response.json()
      if(!response.ok)return setMessage(result.error)
-     const matches=places.filter(p=>result.ids.includes(p.id))
+     const matches=orderedResults(places,result.ids)
      return present(matches.map(p=>({...p,evidence:result.evidence?.[p.id]})),result.hints??[],true)
     }
     if(!response.ok)throw Error()
@@ -81,20 +92,22 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
  return <section className="import">
  <small>Import</small><h2>Find destinations</h2>
  <form onSubmit={e=>{e.preventDefault();find()}}>
+ <label>Local video and tab speech <select disabled={busy} value={language} onChange={e=>setLanguage(e.target.value)}>
+ <option value="auto">Auto detect</option><option value="km">Khmer · ខ្មែរ</option></select></label>
  <label htmlFor="video">TikTok, Instagram or Facebook link</label>
  <div className="url"><input disabled={busy} id="video" inputMode="url" autoComplete="off" placeholder="Paste video URL" value={link} onChange={e=>{clear();setPlaying('');setLink(e.target.value)}}/><button type="button" disabled={busy} onClick={paste}>Paste</button></div>
  {url&&<a target="_blank" rel="noopener noreferrer" href={url}>Open original to copy caption ↗</a>}
  {player&&(playing===player?
-  <><iframe title="TikTok preview" src={player} width="100%" height="360" allowFullScreen/><TabAudio places={places} showMap={showMap}/><button type="button" onClick={()=>setPlaying('')}>Close preview</button></>:
+  <><iframe title="TikTok preview" src={player} width="100%" height="360" allowFullScreen/><TabAudio language={language} places={places} showMap={showMap}/><button type="button" onClick={()=>setPlaying('')}>Close preview</button></>:
   <p><button type="button" className="pill" onClick={()=>setPlaying(player)}>Load TikTok preview</button>Loads content from TikTok. Copy any place names below.</p>)}
- {url&&!player&&new URL(url).hostname.endsWith('tiktok.com')&&<p>For a preview, open the short link and paste the full TikTok video address.</p>}
- <p>Paste a full TikTok link to find places mentioned in its transcript. Entering text overrides transcript lookup. For a video you own or can analyze, choose a local file below.</p>
+ {url&&!player&&new URL(url).hostname.endsWith('tiktok.com')&&<p>Choose Find destinations to resolve this TikTok share link.</p>}
+ <p>Paste a TikTok post or share link to find places mentioned in its transcript. Entering text overrides transcript lookup. For a video you own or can analyze, choose a local file below.</p>
  <label htmlFor="caption">Caption or place names</label>
  <textarea disabled={busy} id="caption" rows={3} maxLength={5000} placeholder="e.g. Angkor Wat and ភ្នំគូលែន" value={caption} onChange={e=>{clear();setCaption(e.target.value)}}/>
  <button className="pill" disabled={busy}>Find destinations</button>
  </form>
  <div role="status">{message}</div>
- {results.length>0&&<button className="pill" onClick={()=>showMap(results)}>Show matches on map</button>}
+ {results.length>0&&<button className="pill" onClick={()=>showMap(results,hints)}>Show matches on map</button>}
  {results.map(p=><button className="match" key={p.id} onClick={()=>select(p)}>{p.name} {p.km} {p.evidence} {(p.id.startsWith('osm-')||p.id.startsWith('geo-'))&&p.lat.toFixed(5)+', '+p.lng.toFixed(5)} ↗</button>)}
  {review&&<details open={hints.length>0||!results.length}>
   <summary>Missing a place? Search beyond Roam</summary>
