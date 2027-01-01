@@ -156,3 +156,16 @@ test('travel clues are tentative and general mentions do not infer a mountain',(
  assert.match(pinEvidence(mentions(national,'Battambang')[0]),/^Area match/)
  assert.equal(pinEvidence(places[0]),'')
 })
+
+test('single-word local hotel matches require category context and retain ambiguity',()=>{
+ const hotel=national.find(p=>p.name==='Amansara')
+ for(const text of ['Stay at Amansara Hotel','សណ្ឋាគារ Amansara','ទៅសណ្ឋាគារAmansara']){
+  const hits=mentions(national,text)
+  assert.deepEqual(hits.map(p=>p.id),[hotel.id])
+  assert.match(hits[0].evidence,/Inferred/)
+ }
+ assert.deepEqual(mentions(national,'I bought a diamond today'),[])
+ assert.deepEqual(mentions(national,'Amansara Hotelier'),[])
+ const duplicate={...hotel,id:'geo-duplicate',lat:12}
+ assert.equal(groupMatches(mentions([hotel,duplicate],'Hotel Amansara'))[0].length,2)
+})

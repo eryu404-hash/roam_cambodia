@@ -40,6 +40,17 @@ Open [the local mobile page](http://127.0.0.1:8000/Roam-Mobile.html). Stop the s
 
 ## Change history
 
+### Local import limits, quiet Khmer recordings and hotel matches
+
+Previously the import routes buffered whole bodies after checking declared lengths. web/server/body.mjs now bounds reads for analyze (15 MiB), expand-link and find-places (8 KiB), cancels after 15 seconds and rejects incomplete bodies and malformed link JSON. Slow uploads may need a shorter clip. Keep the local origin restrictions. These checks do not replace production authentication or gateway limits.
+
+media/speech.py uses media/audio_input.py to check FFmpeg output before loading audio (mono 16 kHz PCM16, 60 seconds maximum). Local Khmer mode removes DC offset and boosts quiet peaks above the silence threshold by up to 4x. Noise can also increase. Try Auto or correct the caption if recognition degrades. This does not change provider transcripts. No new dependencies.
+
+In web/app/catalog.ts a phrase like ទៅសណ្ឋាគារAmansara can now suggest an offline GeoNames hotel using a category cue. Previously the one-word name could be missed. Check inferred locations and select among duplicate names. Missing venues still need manual review.
+
+Verified 45 Node tests and TypeScript in web, plus two Python tests via .venv/bin/python -m unittest test_audio_input in media. With a local Next server, node media/smoke.mjs passed invalid media, cross-origin and OCR checks. Both link routes rejected foreign origins and non-TikTok URLs. Silent WebM in Khmer mode produced no transcript. Real speech and live provider accuracy remain unverified. If file watching fails locally, use WATCHPACK_POLLING=true npm run dev -- --webpack.
+
+
 ### Khmer stop boundaries and map evidence
 
 In Import, try “បាយ័ន រួចទៅគូលែន បន្ទាប់មកអង្គរវត្ត និងបាយ័ន”. Previously the short mountain name was missed. The catalog now suggests Phnom Kulen for selected Khmer travel phrases and marks it for review. Check the order Bayon, suggested Phnom Kulen, Angkor Wat. Remove the suggestion if incorrect.
