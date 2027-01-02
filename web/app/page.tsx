@@ -7,6 +7,7 @@ import venues from "./venues.json"
 import rows from './geonames.json'
 import {cafes,chooseBranch,geoPlaces,groupMatches,pinEvidence,search,toggle,type Place} from './catalog'
 import ImportForm from './ImportForm'
+import StopReview from './StopReview'
 import MapView from './MapView'
 
 const national=geoPlaces(rows)
@@ -45,10 +46,12 @@ export default function Home(){
  const [stops,setStops]=useState<Place[][]>([])
  const branches=stops.filter(group=>group.length>1)
  const [suggestions,setSuggestions]=useState<string[]>([])
- function review(found:Place[],hints:string[]=[]){
-  const groups=groupMatches(found)
+ const [reviewed,setReviewed]=useState({video:'',recalled:false})
+ function review(found:Place[],hints:string[]=[],video='',recalled=false){
+  const groups=recalled?found.map(p=>[p]):groupMatches(found)
   open(null)
   visit('Explore')
+  setReviewed({video,recalled})
   setSuggestions(hints)
   setStops(groups)
   setMatches(groups.filter(group=>group.length===1).flat())
@@ -56,7 +59,7 @@ export default function Home(){
  const [matches,setMatches]=useState<Place[]|null>(null)
  function visit(name:string){
   if(name==='Import'||name==='Me'){open(name);return}
-  setSuggestions([]);setStops([]);setMatches(null);setTab(name);setQuery('');setCategory('All');window.scrollTo(0,0)
+  setReviewed({video:'',recalled:false});setSuggestions([]);setStops([]);setMatches(null);setTab(name);setQuery('');setCategory('All');window.scrollTo(0,0)
  }
  const list=useMemo(()=>search(matches??(tab==='Saved'?catalog.filter(p=>saved.includes(p.id)):data),query,category),
   [data,catalog,saved,tab,query,category,matches])
@@ -71,6 +74,8 @@ export default function Home(){
  </section>:<h1>{tab==='Saved'?'Saved places':matches?'Possible destinations':'Explore the map'}</h1>}
  <label className="search"><Search size={20}/><input type="search" aria-label="Search places" placeholder="Search in English or Khmer" value={query} onChange={e=>setQuery(e.target.value)}/></label>
  {matches&&<p>Check names and locations before saving. Places outside our catalog may be missing. <button className="pill" onClick={()=>visit('Explore')}>Show all places</button></p>}
+ {matches&&reviewed.video&&<StopReview key={reviewed.video} video={reviewed.video} recalled={reviewed.recalled}
+  places={catalog} stops={matches} change={next=>{setMatches(next);setQuery('');setCategory('All')}}/>}
  {matches?.length===1&&matches[0].category==='City'&&<p>City only · This pin shows the city center. No specific venue was identified.</p>}
  {suggestions.length>0&&<details className="reviewHints" open>
   <summary>Unconfirmed stops ({suggestions.length}) · Review before adding</summary>

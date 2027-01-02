@@ -2,7 +2,7 @@
 import {useRef,useState} from 'react'
 import {ArrowLeft,FlaskConical,Play,Download} from 'lucide-react'
 import {cafes,orderedResults,nameHints,geoPlaces,groupMatches,mentions,type Place} from '../catalog'
-import {parseBatch,pinMetrics,grade,type Case} from './score'
+import {parseBatch,missRate,pinMetrics,grade,type Case} from './score'
 import {extended} from '../extended'
 import sites from '../sites.json'
 import venues from '../venues.json'
@@ -26,7 +26,9 @@ export default function Testing(){
  const scores=batch.map(grade).filter(Boolean)
  const exact=scores.filter(s=>s.exact).length
  const pins=pinMetrics(batch)
+ const missed=missRate(batch)
  const metrics=[
+  ['Missed expected stops',missed===null?'—':missed.toFixed(1)+'%'],
   ['Wrong among reviewed',pins.wrongPercent===null?'—':pins.wrongPercent.toFixed(1)+'%'],
   ['Pins to review',pins.pending],
   ['Link P90 · '+pins.timed+' timed',pins.p90===null?'—':(pins.p90/1000).toFixed(2)+' s'],

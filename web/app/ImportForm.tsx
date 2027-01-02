@@ -1,8 +1,9 @@
+import {correctionKey,restoreStops} from './corrections'
 import TabAudio from './TabAudio'
 import {useEffect,useRef,useState} from 'react'
 import {orderedResults,nameHints,mentions,tiktokPlayer,videoLink,type Place} from './catalog'
 
-export default function ImportForm({places,select,showMap}:{places:Place[],showMap:(places:Place[],hints?:string[])=>void,select:(p:Place)=>void}){
+export default function ImportForm({places,select,showMap}:{places:Place[],showMap:(places:Place[],hints?:string[],video?:string,recalled?:boolean)=>void,select:(p:Place)=>void}){
  const active=useRef(true)
  useEffect(()=>{active.current=true;return ()=>{active.current=false}},[])
  const [link,setLink]=useState('')
@@ -11,9 +12,9 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
  const [hints,setHints]=useState<string[]>([])
  const [term,setTerm]=useState('')
  const [review,setReview]=useState(false)
- function present(found:Place[],suggestions:string[],automatic=false){
+ function present(found:Place[],suggestions:string[],video?:string){
   if(!active.current)return
-  if(automatic&&found.length)return showMap(found,suggestions)
+  if(video)return showMap(found,suggestions,video)
   setResults(found)
   setReview(true)
   setHints(suggestions)
@@ -68,19 +69,24 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
      full=(await expanded.json()).url
      setLink(full)
     }
-    const id=new URL(tiktokPlayer(full)!).pathname.split('/').pop()
+    const id=new URL(tiktokPlayer(full)!).pathname.split('/').pop()!
+    if(!active.current)return
+    try{
+     const saved=restoreStops(places,localStorage.getItem(correctionKey(id)))
+     if(saved)return showMap(saved,[],id,true)
+    }catch{/* Storage may be disabled. Continue with normal lookup. */}
     let response=await fetch('/api/transcript?id='+id)
     if(response.status===404&&active.current){
      response=await fetch('/api/find-places',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:full})})
      const result=await response.json()
      if(!response.ok)return setMessage(result.error)
      const matches=orderedResults(places,result.ids)
-     return present(matches.map(p=>({...p,evidence:result.evidence?.[p.id]})),result.hints??[],true)
+     return present(matches.map(p=>({...p,evidence:result.evidence?.[p.id]})),result.hints??[],id)
     }
     if(!response.ok)throw Error()
     const {text,tags}=await response.json()
     const found=mentions(places,text,tags)
-    return present(found,nameHints(text,found,tags),true)
+    return present(found,nameHints(text,found,tags),id)
    }catch{setMessage('Transcript lookup failed. Try again.')}
    finally{setBusy(false)}
    return

@@ -28,3 +28,9 @@ test('unreviewed pins, failed runs and local captions cannot inflate link perfor
   {error:'failed',ms:2000,source:'Link lookup',found:[]})
  assert.deepEqual(pinMetrics(batch),{right:1,wrong:1,pending:1,wrongPercent:50,timed:10,p90:9})
 })
+
+test('miss rate includes labeled empty results and excludes failed and unlabeled rows',async()=>{
+ const {missRate}=await import('../app/testing/score.ts')
+ assert.equal(missRate([]),null)
+ assert.equal(missRate([{expected:'Bayon',found:[]},{expected:'Angkor Wat',found:[{name:'Angkor Wat',km:'',id:'a'}]},{expected:'Kep',error:'offline'},{expected:'',found:[]}]),50)
+})
