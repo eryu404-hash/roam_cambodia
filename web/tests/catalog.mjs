@@ -169,3 +169,38 @@ test('single-word local hotel matches require category context and retain ambigu
  const duplicate={...hotel,id:'geo-duplicate',lat:12}
  assert.equal(groupMatches(mentions([hotel,duplicate],'Hotel Amansara'))[0].length,2)
 })
+
+test('a shorter island name keeps its own position after a longer name',()=>{
+ for(const caption of ['Koh Rong Sanloem then Battambang then Koh Rong','កោះរ៉ុងសន្លឹម → បាត់ដំបង → កោះរ៉ុង']){
+  assert.deepEqual(resolveNames(caption),['Koh Rong Sanloem','Battambang','Koh Rong'])
+ }
+})
+
+test('resolving branches out of order preserves stop order and manual edits',async()=>{
+ const {chooseBranch}=await import('../app/catalog.ts')
+ const stops=groupMatches(mentions([...places,...venues],'Bayon then Jungle Burger then Angkor Wat'))
+ const branch=stops.find(g=>g.length===2&&g[0].name==='Jungle Burger')
+ const single=stops.filter(g=>g.length===1).flat()
+ const added={...places[0],id:'added'}
+ const chosen=chooseBranch([...single,added],stops,branch,branch[1].id)
+ assert.deepEqual(chosen.map(p=>p.id),['bayon',branch[1].id,'angkor-wat','added'])
+ const switched=chooseBranch(chosen.slice(1),stops,branch,branch[0].id)
+ assert.deepEqual(switched.map(p=>p.id),[branch[0].id,'angkor-wat','added'])
+ assert.deepEqual(chooseBranch(switched,stops,branch,'').map(p=>p.id),['angkor-wat','added'])
+})
+
+test('a tag alone cannot turn an ordinary word into a hotel pin',()=>{
+ const text='We bought a Diamond today'
+ const found=mentions(national,text,['Diamond'])
+ assert.deepEqual(found,[])
+ assert.deepEqual(nameHints(text,found,['Diamond']),['Diamond'])
+ for(const phrase of ['We stayed at Amansara','We stayed at Amansara Hotel','ទៅសណ្ឋាគារAmansara']){
+  const groups=groupMatches(mentions([...all,...national],phrase))
+  assert.equal(groups.length,1)
+  assert.equal(groups[0].length,2)
+  assert.ok(groups[0].every(p=>p.name==='Amansara'&&p.evidence.startsWith('Inferred')))
+ }
+})
+test('a later hotel cue does not move the pin to an earlier unrelated word',()=>{
+ assert.deepEqual(resolveNames('A diamond ring, then Battambang, then Diamond Hotel'),['Battambang','Diamond'])
+})

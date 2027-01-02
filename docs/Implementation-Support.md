@@ -40,6 +40,28 @@ Open [the local mobile page](http://127.0.0.1:8000/Roam-Mobile.html). Stop the s
 
 ## Change history
 
+### Hotel context and ambiguous coordinates
+
+In web/app/catalog.ts, GeoNames previously accepted a tag in “We bought a Diamond today” as a hotel and could use an earlier unrelated word to position a later hotel stop. For single-word hotels within sentences, require a lodging cue at the matched occurrence. Standalone names remain searchable. English stay phrases and Khmer hotel cues also check the OpenStreetMap catalog. “We stayed at Amansara” now offers two coordinate choices for review. Leave the stop unpinned if neither can be verified.
+
+No provider or configuration changes. When a hotel is missed, add its full name and hotel category in the caption. Run node --test tests/*.mjs from web. The false-positive and ordering tests failed before the fix. All 50 tests and TypeScript passed after the change. Real video accuracy remains unmeasured.
+
+
+
+### Preserve stop order after resolving ambiguous places
+
+Import the caption “Koh Rong Sanloem then បាត់ដំបង then Koh Rong”. Previously the shorter island name inherited the first island’s position. web/app/catalog.ts now orders GeoNames results by the first accepted occurrence after discarding overlapping names. Khmer and Latin offsets use the same scale.
+
+For “Bayon then Jungle Burger then Angkor Wat”, choose a branch and switch it. web/app/page.tsx and chooseBranch now retain the original stop groups instead of appending every branch choice. Expect the selected branch between the temples. Leaving it unpinned clears it. Removed suggestions stay removed and manually added places without an original position stay last.
+
+No provider calls, migration or configuration changes required. Retry with a plain caption to distinguish ordering from missing transcript text. Rebuild and restart the local web process if it still serves a previous build. To roll back, revert these changes in the catalog, page and web/tests/catalog.mjs together. Both regression cases failed before the fix. All 48 web tests, TypeScript, a mixed-language check and an isolated production build passed. No live provider or browser test in this change.
+
+
+### Local beta evaluation
+
+See [coordinate review and beta checks](testing-dashboard.md#coordinate-review-and-beta-checks). Keep evaluation inputs, exports and business documents outside source control.
+
+
 ### Local import limits, quiet Khmer recordings and hotel matches
 
 Previously the import routes buffered whole bodies after checking declared lengths. web/server/body.mjs now bounds reads for analyze (15 MiB), expand-link and find-places (8 KiB), cancels after 15 seconds and rejects incomplete bodies and malformed link JSON. Slow uploads may need a shorter clip. Keep the local origin restrictions. These checks do not replace production authentication or gateway limits.

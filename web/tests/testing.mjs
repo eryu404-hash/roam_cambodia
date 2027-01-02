@@ -19,3 +19,12 @@ test('one spoken Khmer name with two English labels scores once',()=>{
  assert.equal(grade({expected:'Preah Khan',found}).exact,true)
  assert.equal(grade({expected:'ប្រាសាទព្រះខ័ន',found}).correct,1)
 })
+
+import {pinMetrics} from '../app/testing/score.ts'
+test('unreviewed pins, failed runs and local captions cannot inflate link performance',()=>{
+ const batch=Array.from({length:10},(_,i)=>({found:[],ms:10-i,source:'Link lookup'}))
+ assert.equal(pinMetrics(batch).wrongPercent,null)
+ batch.push({found:[{id:'a'},{id:'b'},{id:'c'}],review:{a:'wrong',b:'right'},ms:1000,source:'Approved caption'},
+  {error:'failed',ms:2000,source:'Link lookup',found:[]})
+ assert.deepEqual(pinMetrics(batch),{right:1,wrong:1,pending:1,wrongPercent:50,timed:10,p90:9})
+})
