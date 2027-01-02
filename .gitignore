@@ -28,3 +28,8 @@ application-*.properties
 
 # TypeScript build cache
 *.tsbuildinfo
+
+# Local account database
+.roam-data/
+*.mv.db
+*.trace.db
