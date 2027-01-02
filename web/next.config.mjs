@@ -1,3 +1,4 @@
+import {apiOrigin} from './server/api-origin.mjs'
 export default {
   devIndicators:false,
   async headers(){
@@ -8,6 +9,6 @@ export default {
     ]}]
   },
   async rewrites(){
-    return [{source:'/api/v1/places',destination:'http://127.0.0.1:8080/api/v1/places'}]
+    return [{source:'/api/v1/places',destination:apiOrigin+'/api/v1/places'}]
   }
 }

@@ -1,3 +1,5 @@
+import {suggestions} from '../../../server/spellings.mjs'
+import {apiOrigin} from '../../../server/api-origin.mjs'
 import {readLink} from '../../../server/body.mjs'
 import {extended} from '../../extended'
 import sites from '../../sites.json'
@@ -13,7 +15,7 @@ type Result={ids:string[],evidence:Record<string,string|undefined>,hints:string[
 const pending=new Map<string,Promise<Result>>()
 const cache=new Map<string,{result:Result,expires:number}>()
 async function find(url:string){
- const response=await fetch('http://127.0.0.1:8080/api/v1/places',{cache:'no-store',signal:AbortSignal.timeout(8000)}).catch(()=>null)
+ const response=await fetch(apiOrigin+'/api/v1/places',{cache:'no-store',signal:AbortSignal.timeout(8000)}).catch(()=>null)
  if(!response?.ok)throw Error('Catalog unavailable')
  const places:Place[]=await response.json()
  const mode=process.env.ROAM_AUTO_SPEECH==='true'?'auto':'native'
@@ -21,7 +23,9 @@ async function find(url:string){
  const [tags,model]=await Promise.all([appleNames(text),localNames(text,process.env.ROAM_LOCAL_MODEL)])
  const extra=[...tags,...(Array.isArray(model)?model:[])]
  const matches=mentions([...places,...venues,...sites,...cafes,...extended,...national],text,tags)
- return {ids:matches.map(p=>p.id),evidence:Object.fromEntries(matches.map(p=>[p.id,p.evidence])),hints:nameHints(text,matches,extra)}
+ const ids=matches.map(p=>p.id)
+ const reviewed=await suggestions(text,ids).catch(()=>[])
+ return {ids,evidence:Object.fromEntries(matches.map(p=>[p.id,p.evidence])),hints:[...new Set([...reviewed,...nameHints(text,matches,extra)])].slice(0,5)}
 }
 export async function POST(req:Request){
  const origin=req.headers.get('origin')

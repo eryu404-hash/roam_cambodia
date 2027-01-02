@@ -72,3 +72,26 @@ a{color:var(--pine);text-underline-offset:4px}
 .pinLegend{font-weight:600;font-size:14px;margin:8px 0 14px}
 .removeInference{color:#884409;text-decoration:underline;min-height:44px;padding:0 12px}
 .import select{font:inherit;background:white;color:var(--pine);border:1px solid #abbeb6;border-radius:8px;padding:8px;margin:6px 0 14px}
+.account{overflow-wrap:anywhere}
+.account form,.account label{display:grid;gap:10px}
+.account form{gap:16px;margin-bottom:16px}
+.account input{border:1px solid #aac5b9;border-radius:12px;padding:13px;background:#faf9f3;min-width:0;width:100%;font-size:16px}
+.account form .pill{justify-content:center;background:var(--pine);color:white}
+.account button{min-height:44px;margin:3px}
+.account [role=alert]{color:#9c3716}
+.account button:disabled{opacity:.55}
+.imports{margin:14px 0;padding:12px 14px;border-radius:16px;background:#f1f5ee}
+.imports summary{cursor:pointer;font-weight:650;padding:8px 0}
+.imports article{display:grid;gap:6px;border-top:1px solid #cedcd2;padding:14px 0}
+.imports article div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.imports article p{width:100%;margin:0}
+.imports small{color:#43635a}
+.nearby,.spelling{margin-top:20px;border-top:1px solid #15443130;padding-top:14px}
+.nearby .filters{gap:6px;flex-wrap:wrap;margin:12px 0}
+.nearby .filters button{padding:0 10px}
+.neighbor{display:flex;text-align:left;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:13px 0;width:100%;gap:10px}
+.neighbor span:last-child{white-space:nowrap;font-size:13px}
+.neighbor span:first-child{overflow-wrap:anywhere}
+.backNearby{padding:15px 60px 0 25px;text-align:left;font-weight:600}
+.spelling label,.spelling form{display:grid;gap:10px;max-width:100%}
+.spelling input,.spelling select{border:1px solid #dacaa8;border-radius:9px;background:white;color:var(--pine);font:inherit;min-height:44px;padding:8px;min-width:0;width:100%}

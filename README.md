@@ -1,6 +1,6 @@
 # Roam Cambodia
 
-Mobile-first, guest-first discovery for Siem Reap. This first working slice includes a Next.js frontend and a read-only Spring Boot API. Sample coordinates are approximate and unverified. Do not navigate by them.
+Mobile-first, guest-first discovery for Siem Reap. This first working slice includes a Next.js frontend and a Spring Boot API with [local accounts](docs/local-accounts.md). Sample coordinates are approximate and unverified. Do not navigate by them.
 
 ## Local setup
 
@@ -19,7 +19,7 @@ npm test
 npm run dev
 ```
 
-Open [Roam](http://127.0.0.1:3000). Stop each process with Ctrl+C. Run `npm run build` in web with the development server stopped to verify a production build. The web app proxies the single places endpoint to port 8080. The default source is api/src/main/resources/places.json.
+Open [Roam](http://127.0.0.1:3000). Stop each process with Ctrl+C. Run `npm run build` in web with the development server stopped to verify a production build. The web app proxies the places and account endpoints to port 8080. The default source is api/src/main/resources/places.json.
 
 ## Find places from a TikTok link
 
