@@ -3,7 +3,7 @@ title: Cambodia Travel Discovery Agent Guide
 date: 2026-12-16
 tags: [codex, cambodia, travel, system-design]
 aliases: [Cambodia Travel Discovery Platform, Cambodia Travel Discovery - Project Memory]
-status: phase-1-in-progress
+status: local-beta
 ---
 
 # Cambodia Travel Discovery
@@ -62,7 +62,7 @@ Based on the product concept draft v0.1 and the December 16, 2026 design discuss
 
 ## Confirmed UX decisions
 
-Design mobile-first for a responsive website and a future mobile app. Use guest-first discovery, imports and local saves. Offer sign-in for cross-device sync. The archived HTML prototype simulates accounts, sync and video matching. Live account creation and sync are pending.
+Design mobile-first for a responsive website and a future mobile app. Use guest-first discovery, imports and local saves. The running app supports registration, sign-in and sign-out under Me. Guest saves stay in the browser. Signed-in favorites, corrections and history use the local API. Cross-device service, email verification and password recovery remain pending. The archived HTML prototype simulates accounts.
 
 ## Implementation documentation policy — 2026-12-19
 
@@ -72,13 +72,20 @@ Record the reason, approach and tradeoffs, files and entry points, dependencies,
 
 ## Current implementation
 
-See README.md and docs/2026-12-19-discovery.md. The live site uses Next.js and Spring Boot. HTML files under docs are historical prototypes. Guest saves use stable IDs. Confirm map tile rendering and PostGIS before marking Phase 1 complete.
+Start with [README](README.md) and the [support index](docs/Implementation-Support.md). This local beta uses Next.js and Spring Boot. The default web and API ports are 3000 and 8080. The current built beta uses web port 3408. Treat dated notes below as historical snapshots.
 
-Local file analysis now uses FFmpeg, OCR and experimental speech recognition. Read docs/2026-12-19-local-video.md. Manual captions override transcript lookup.
+- [Accounts](docs/local-accounts.md) use embedded H2 by default. PostgreSQL with PostGIS is optional. Preserve guest and account separation. Never use the personal database for integration tests.
+- [Import history](docs/import-history.md) retains up to 20 distinct successful TikTok lookups per signed-in account. [Private corrections](docs/private-corrections.md) take priority over raw results. Neither history removal nor a review should change favorites.
+- [Spelling review and nearby discovery](docs/reviewed-discovery.md) support opt-in public aliases and up to six nearby places within 5 km. Never approve personal information or promote inferred matches to verified pins. Distances are straight-line estimates.
+- Import supports full TikTok links and attempts short-link expansion. Manual captions override lookup. [Local media analysis](docs/2026-12-19-local-video.md) uses FFmpeg, OCR and experimental speech recognition. Keep private media, provider credentials, account databases, review queues and test exports outside Git.
 
-## Handoff — 2026-12-19
+## Verification and next checks
 
-Start with README.md and docs/Implementation-Support.md. The six sample places have approximate coordinates. Full TikTok links support opt-in official embeds, short links need expansion by the user, and matching uses manually entered text or local video analysis. See docs/2026-12-19-place-names.md for aliases and the Whisper prompt change. The production build, 11 automated tests and 3 media checks passed. Next verify map tiles, run PostGIS integration tests with Docker and evaluate Khmer speech and OCR on authorized clips. Authentication, sync and automatic TikTok URL extraction remain open.
+The latest run passed 58 web tests. Production build and synthetic moderation checks passed. The account tests used isolated H2 and a temporary PostgreSQL-compatible test environment. Native Docker/PostGIS and visual checks remain open.
+
+Two links in the planned 20-video evaluation returned candidates. Wait for the remaining 18 approved links and verified labels. Use the [testing dashboard](docs/testing-dashboard.md) to track missed stops, wrong and unverified pins, failures and processing time separately. Keep historical smoke tests distinct from the labeled evaluation. Check Khmer speech against independent transcripts. Oracle Cloud and n8n remain paused.
+
+## Historical handoff notes
 
 Full TikTok URLs now check operator-approved transcripts by ID. See docs/link-map.md. Missing local transcripts trigger Supadata native caption lookup.
 
