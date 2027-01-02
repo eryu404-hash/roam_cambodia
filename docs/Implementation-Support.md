@@ -1,6 +1,6 @@
 # Roam Cambodia implementation and support
 
-Current application: [Next.js and Spring Boot discovery](2026-12-19-discovery.md). See [setup](../README.md).
+Start with [local beta setup](../README.md), [accounts](local-accounts.md), [import history](import-history.md), [corrections](private-corrections.md), [reviewed names and nearby discovery](reviewed-discovery.md) or [testing](testing-dashboard.md). The [initial discovery notes](2026-12-19-discovery.md) describe the first implementation.
 
 ## Archived HTML prototypes
 
@@ -39,6 +39,8 @@ Open [the local mobile page](http://127.0.0.1:8000/Roam-Mobile.html). Stop the s
 | Map, import or login appears inaccurate | Check the implementation map above. | Use a sample match and sample credentials. Live routing, extraction, accounts and cloud sync require future implementation. |
 
 ## Change history
+
+- Updated the [README](../README.md) and [agent guide](../AGENTS.md) for the current local beta. Corrected the account status, explained default and alternate ports, and separated functional checks from the pending 20-video evaluation. The web suite passed 58 tests. Documentation only.
 
 - [Reviewed spellings and nearby discovery](reviewed-discovery.md)
 
