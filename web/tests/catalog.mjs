@@ -204,3 +204,7 @@ test('a tag alone cannot turn an ordinary word into a hotel pin',()=>{
 test('a later hotel cue does not move the pin to an earlier unrelated word',()=>{
  assert.deepEqual(resolveNames('A diamond ring, then Battambang, then Diamond Hotel'),['Battambang','Diamond'])
 })
+test('an earlier unrelated word does not move a later OpenStreetMap hotel',()=>{
+ const hotel={...places[0],id:'osm-node-999',name:'Diamond',km:'',category:'Hotel'}
+ assert.deepEqual(mentions([...places,hotel],'A diamond ring then Bayon then Diamond Hotel').map(p=>p.name),['Bayon','Diamond'])
+})

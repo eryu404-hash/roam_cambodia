@@ -53,3 +53,14 @@ export function pinMetrics(batch:Case[]){
  return {right,wrong,pending,wrongPercent:right+wrong?100*wrong/(right+wrong):null,
   timed:times.length,p90:times.length?times[Math.ceil(times.length*.9)-1]:null}
 }
+
+export function missRate(batch:Case[]){
+ let missed=0,total=0
+ for(const row of batch){
+  const score=grade(row)
+  if(!score)continue
+  missed+=score.missing.length
+  total+=score.correct+score.missing.length
+ }
+ return total?100*missed/total:null
+}

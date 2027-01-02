@@ -102,6 +102,16 @@ export function mentions(places:Place[],text:string,tags:unknown=[]){
  }
  for(const p of found){
   if(offsets.has(p.id))continue
+  if(p.id.startsWith('osm-')&&p.category==='Hotel'&&/^[a-z0-9]+$/i.test(p.name)&&p.evidence?.startsWith('Inferred')){
+   const name=normalize(p.name)
+   const words=' '+normalize(input)+' '
+   const cues=['hotel '+name,name+' hotel','stayed at '+name,'staying at '+name]
+   const positions=cues.map(cue=>words.indexOf(' '+cue+' ')).filter(at=>at>=0)
+   if(positions.length){
+    offsets.set(p.id,words.slice(0,Math.min(...positions)).replaceAll(' ','').length)
+    continue
+   }
+  }
   const candidates=[...(aliases[p.id]??[]),p.name,p.km,p.evidence?.split(' · ')[1]].filter(Boolean)
   offsets.set(p.id,Math.min(...candidates.map(locate)))
  }

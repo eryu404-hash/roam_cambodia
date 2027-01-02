@@ -40,6 +40,9 @@ Open [the local mobile page](http://127.0.0.1:8000/Roam-Mobile.html). Stop the s
 
 ## Change history
 
+- [Private TikTok corrections and hotel ordering](private-corrections.md)
+- [Dashboard pin review, missed stops and timing](testing-dashboard.md#coordinate-review-and-beta-checks)
+
 ### Hotel context and ambiguous coordinates
 
 In web/app/catalog.ts, GeoNames previously accepted a tag in “We bought a Diamond today” as a hotel and could use an earlier unrelated word to position a later hotel stop. For single-word hotels within sentences, require a lodging cue at the matched occurrence. Standalone names remain searchable. English stay phrases and Khmer hotel cues also check the OpenStreetMap catalog. “We stayed at Amansara” now offers two coordinate choices for review. Leave the stop unpinned if neither can be verified.
