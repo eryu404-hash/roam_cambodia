@@ -6,7 +6,10 @@ import sites from './sites.json'
 import venues from "./venues.json"
 import rows from './geonames.json'
 import {cafes,chooseBranch,geoPlaces,groupMatches,pinEvidence,search,toggle,type Place} from './catalog'
+import {historyIds} from './history'
+import ImportHistory from './ImportHistory'
 import ImportForm from './ImportForm'
+import {Account,useAccount} from './Account'
 import StopReview from './StopReview'
 import MapView from './MapView'
 
@@ -22,7 +25,9 @@ export default function Home(){
  const [tab,setTab]=useState('Home')
  const [query,setQuery]=useState('')
  const [category,setCategory]=useState('All')
- const [saved,setSaved]=useState<string[]>([])
+ const account=useAccount()
+ const [guest,setSaved]=useState<string[]>([])
+ const saved=account.member?.saved??guest
  const [temporary,setTemporary]=useState(false)
  const [panel,open]=useState<Panel>(null)
  const modal=useRef<HTMLDialogElement>(null)
@@ -38,6 +43,11 @@ export default function Home(){
  },[])
  useEffect(()=>{if(panel)modal.current?.showModal();else modal.current?.close()},[panel])
  function save(id:string){
+  if(account.busy)return
+  if(account.member){
+   void account.request(saved.includes(id)?'remove':'save',{place:id})
+   return
+  }
   const next=toggle(saved,id)
   setSaved(next)
   if(!temporary)try{localStorage.setItem(key,JSON.stringify(next))}catch{setTemporary(true)}
@@ -75,6 +85,7 @@ export default function Home(){
  <label className="search"><Search size={20}/><input type="search" aria-label="Search places" placeholder="Search in English or Khmer" value={query} onChange={e=>setQuery(e.target.value)}/></label>
  {matches&&<p>Check names and locations before saving. Places outside our catalog may be missing. <button className="pill" onClick={()=>visit('Explore')}>Show all places</button></p>}
  {matches&&reviewed.video&&<StopReview key={reviewed.video} video={reviewed.video} recalled={reviewed.recalled}
+  busy={account.busy} onStore={account.member?ids=>ids===null?account.request('forget',{video:reviewed.video}):account.request('review',{video:reviewed.video,ids}):undefined}
   places={catalog} stops={matches} change={next=>{setMatches(next);setQuery('');setCategory('All')}}/>}
  {matches?.length===1&&matches[0].category==='City'&&<p>City only · This pin shows the city center. No specific venue was identified.</p>}
  {suggestions.length>0&&<details className="reviewHints" open>
@@ -104,7 +115,8 @@ export default function Home(){
   {group.map(p=><a key={p.id} href={p.id.startsWith('geo-')?'https://www.geonames.org/'+p.id.slice(4):'https://www.openstreetmap.org/'+p.id.slice(4).replace('-','/')} target="_blank" rel="noreferrer">View {p.lat.toFixed(5)}, {p.lng.toFixed(5)} ↗ </a>)}
  </label>)}
  <div className="filters">{['All','Temples','Nature','Villages'].map(c=><button key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>
- {temporary?<p>Browser storage unavailable. Saves last for this session only.</p>:tab==='Saved'&&<p>Saved privately in this browser.</p>}
+ {account.error&&panel!=='Me'&&<p role="alert">{account.error}</p>}
+ {account.member?(tab==='Saved'&&<p>Saved to your account.</p>):temporary?<p>Browser storage unavailable. Saves last for this session only.</p>:tab==='Saved'&&<p>Saved privately in this browser.</p>}
  {status?<p role="status">{status} {status.startsWith('Could')&&<button className="pill" onClick={()=>location.reload()}>Retry</button>}</p>:
  !list.length&&branches.length>0?<p>Choose a location above to add a pin.</p>:
  !list.length?<p>No places here yet. <button className="pill" onClick={()=>visit('Home')}>Browse all</button></p>:
@@ -116,7 +128,7 @@ export default function Home(){
  {p.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:(p.id.startsWith('osm-')||p.source)?<div className="venue"><MapPin/>{p.id.startsWith('osm-')?'Cambodia':'Siem Reap'}</div>:<img src={'/'+p.id+'.svg'} alt=""/>}
  <div><small>{tab==='Explore'&&String(i+1)+' · '}{p.category}</small><h3>{p.name}</h3>{p.evidence&&<small>{pinEvidence(p)}</small>} {!p.evidence?.startsWith('Khmer name')&&<span lang="km">{p.km}</span>}</div>
  </button>
- <button className="heart" aria-label={'Save '+p.name} aria-pressed={saved.includes(p.id)} onClick={()=>save(p.id)}><Heart size={19} fill={saved.includes(p.id)?'currentColor':'none'}/></button>
+ <button disabled={account.busy} className="heart" aria-label={'Save '+p.name} aria-pressed={saved.includes(p.id)} onClick={()=>save(p.id)}><Heart size={19} fill={saved.includes(p.id)?'currentColor':'none'}/></button>
  {matches&&p.evidence?.startsWith('Inferred')&&<button className="removeInference" onClick={()=>setMatches(current=>current?.filter(item=>item.id!==p.id)??null)}>Remove suggested pin</button>}
  </article>)}</div></section></div>}
  <p><a href="https://www.openstreetmap.org/copyright">Venue data © OpenStreetMap contributors · ODbL</a> · <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
@@ -125,7 +137,17 @@ export default function Home(){
  <dialog ref={modal} onCancel={()=>open(null)} aria-label={panel==='Import'?'Import':'Details'}>
  <button className="heart" aria-label="Close" onClick={()=>open(null)}><X/></button>
  {place?<>{place.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:(place.id.startsWith('osm-')||place.source)?<div className="venue"><MapPin/>{place.id.startsWith('osm-')?'Cambodia':'Siem Reap'}</div>:<img src={'/'+place.id+'.svg'} alt=""/>}<section><small>{place.category}</small><h2>{place.name}</h2><span lang="km">{place.km}</span><p>{place.description}</p>{place.source&&<a href={place.source} target="_blank" rel="noreferrer">Location source ↗</a>}{place.evidence&&<p>{pinEvidence(place)}</p>}
- <button className="pill" onClick={()=>save(place.id)}>{saved.includes(place.id)?'Remove from saved':'Save place'}</button></section></>:
- panel==='Import'?<ImportForm places={catalog} select={open} showMap={review}/>: <section><small>Guest profile</small><h2>Travel as a guest</h2><p><a href="/testing">Test TikTok destination accuracy</a></p><p>{saved.length} saved here. Accounts and cross-device sync are coming later.</p><button className="pill" onClick={()=>{open(null);visit('Saved')}}>View saved places</button></section>}
+ <button disabled={account.busy} className="pill" onClick={()=>save(place.id)}>{saved.includes(place.id)?'Remove from saved':'Save place'}</button></section></>:
+ panel==='Import'?<ImportForm reviews={account.member?.reviews} pending={account.busy} places={catalog} select={open} showMap={(found,hints,video,recalled)=>{
+  if(video&&account.member&&!recalled)void account.request('record',{video,ids:historyIds(found)})
+  review(found,hints,video,recalled)
+ }}/>:
+ <Account account={account} count={saved.length} showSaved={()=>{open(null);visit('Saved')}} reset={()=>{visit('Home')}}>
+  {account.member&&<ImportHistory rows={account.member.history??[]} reviews={account.member.reviews}
+   catalog={catalog} disabled={account.busy||!data.length}
+   remove={video=>account.request('deleteImport',{video})}
+   reopen={(places,video,corrected)=>review(places,[],video,corrected)}/>}
+ </Account>}
+ {place&&account.error&&<p role="alert">{account.error}</p>}
  </dialog></>
 }

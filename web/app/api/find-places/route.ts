@@ -1,3 +1,4 @@
+import {apiOrigin} from '../../../server/api-origin.mjs'
 import {readLink} from '../../../server/body.mjs'
 import {extended} from '../../extended'
 import sites from '../../sites.json'
@@ -13,7 +14,7 @@ type Result={ids:string[],evidence:Record<string,string|undefined>,hints:string[
 const pending=new Map<string,Promise<Result>>()
 const cache=new Map<string,{result:Result,expires:number}>()
 async function find(url:string){
- const response=await fetch('http://127.0.0.1:8080/api/v1/places',{cache:'no-store',signal:AbortSignal.timeout(8000)}).catch(()=>null)
+ const response=await fetch(apiOrigin+'/api/v1/places',{cache:'no-store',signal:AbortSignal.timeout(8000)}).catch(()=>null)
  if(!response?.ok)throw Error('Catalog unavailable')
  const places:Place[]=await response.json()
  const mode=process.env.ROAM_AUTO_SPEECH==='true'?'auto':'native'

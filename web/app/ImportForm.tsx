@@ -3,7 +3,7 @@ import TabAudio from './TabAudio'
 import {useEffect,useRef,useState} from 'react'
 import {orderedResults,nameHints,mentions,tiktokPlayer,videoLink,type Place} from './catalog'
 
-export default function ImportForm({places,select,showMap}:{places:Place[],showMap:(places:Place[],hints?:string[],video?:string,recalled?:boolean)=>void,select:(p:Place)=>void}){
+export default function ImportForm({places,select,showMap,reviews,pending}:{reviews?:Record<string,string[]>,pending:boolean,places:Place[],showMap:(places:Place[],hints?:string[],video?:string,recalled?:boolean)=>void,select:(p:Place)=>void}){
  const active=useRef(true)
  useEffect(()=>{active.current=true;return ()=>{active.current=false}},[])
  const [link,setLink]=useState('')
@@ -55,6 +55,7 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
  const player=tiktokPlayer(link)
  const [playing,setPlaying]=useState('')
  async function find(){
+  if(pending)return
   clear()
   if(link.trim()&&!url)return setMessage('Use an HTTPS video or reel link from TikTok, Instagram or Facebook.')
   if(!places.length)return setMessage('Places are unavailable. Close this panel and retry loading the catalog.')
@@ -72,7 +73,8 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
     const id=new URL(tiktokPlayer(full)!).pathname.split('/').pop()!
     if(!active.current)return
     try{
-     const saved=restoreStops(places,localStorage.getItem(correctionKey(id)))
+     const raw=reviews?(reviews[id]?JSON.stringify(reviews[id]):null):localStorage.getItem(correctionKey(id))
+     const saved=restoreStops(places,raw)
      if(saved)return showMap(saved,[],id,true)
     }catch{/* Storage may be disabled. Continue with normal lookup. */}
     let response=await fetch('/api/transcript?id='+id)
@@ -108,9 +110,10 @@ export default function ImportForm({places,select,showMap}:{places:Place[],showM
   <p><button type="button" className="pill" onClick={()=>setPlaying(player)}>Load TikTok preview</button>Loads content from TikTok. Copy any place names below.</p>)}
  {url&&!player&&new URL(url).hostname.endsWith('tiktok.com')&&<p>Choose Find destinations to resolve this TikTok share link.</p>}
  <p>Paste a TikTok post or share link to find places mentioned in its transcript. Entering text overrides transcript lookup. For a video you own or can analyze, choose a local file below.</p>
+ {reviews&&<p>Successful TikTok lookups appear in your private import history under Me. Only the latest 20 are kept.</p>}
  <label htmlFor="caption">Caption or place names</label>
  <textarea disabled={busy} id="caption" rows={3} maxLength={5000} placeholder="e.g. Angkor Wat and ភ្នំគូលែន" value={caption} onChange={e=>{clear();setCaption(e.target.value)}}/>
- <button className="pill" disabled={busy}>Find destinations</button>
+ <button className="pill" disabled={busy||pending}>Find destinations</button>
  </form>
  <div role="status">{message}</div>
  {results.length>0&&<button className="pill" onClick={()=>showMap(results,hints)}>Show matches on map</button>}
