@@ -86,3 +86,12 @@ a{color:var(--pine);text-underline-offset:4px}
 .imports article div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .imports article p{width:100%;margin:0}
 .imports small{color:#43635a}
+.nearby,.spelling{margin-top:20px;border-top:1px solid #15443130;padding-top:14px}
+.nearby .filters{gap:6px;flex-wrap:wrap;margin:12px 0}
+.nearby .filters button{padding:0 10px}
+.neighbor{display:flex;text-align:left;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:13px 0;width:100%;gap:10px}
+.neighbor span:last-child{white-space:nowrap;font-size:13px}
+.neighbor span:first-child{overflow-wrap:anywhere}
+.backNearby{padding:15px 60px 0 25px;text-align:left;font-weight:600}
+.spelling label,.spelling form{display:grid;gap:10px;max-width:100%}
+.spelling input,.spelling select{border:1px solid #dacaa8;border-radius:9px;background:white;color:var(--pine);font:inherit;min-height:44px;padding:8px;min-width:0;width:100%}

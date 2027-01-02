@@ -1,3 +1,4 @@
+import SpellingSuggestion from './SpellingSuggestion'
 import {useState} from 'react'
 import {search,type Place} from './catalog'
 import {correctionKey,encodeStops,restoreStops} from './corrections'
@@ -49,6 +50,7 @@ export default function StopReview({video,places,stops,change,recalled,onStore,b
    <div><button className="pill" disabled={busy} onClick={save}>{stops.length?'Remember these stops':'Remember no stops'}</button>
    <button className="pill" disabled={busy} onClick={forget}>Forget review</button></div>
    <p role="status">{saved!==null&&saved!==encodeStops(stops)?'Changes not saved. Remember the list again to update it.':notice}</p>
+   {stops.length>0&&<SpellingSuggestion stops={stops}/>}
   </details>
  </section>
 }

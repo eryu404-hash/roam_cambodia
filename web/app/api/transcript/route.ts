@@ -1,3 +1,4 @@
+import {suggestions} from '../../../server/spellings.mjs'
 import {appleNames} from '../../../server/local-names.mjs'
 import {readFile} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -9,7 +10,7 @@ export async function GET(request:Request){
  try{
   const file=join(process.cwd(),'../media/approved',id+'.txt')
   const text=(await readFile(file,'utf8')).trim()
-  return text?Response.json({text,tags:await appleNames(text)}):new Response(null,{status:404})
+  return text?Response.json({text,tags:await appleNames(text),reviewed:await suggestions(text,[]).catch(()=>[])}):new Response(null,{status:404})
  }catch(e){
   return new Response(null,{status:(e as NodeJS.ErrnoException).code==='ENOENT'?404:500})
  }

@@ -40,6 +40,8 @@ Open [the local mobile page](http://127.0.0.1:8000/Roam-Mobile.html). Stop the s
 
 ## Change history
 
+- [Reviewed spellings and nearby discovery](reviewed-discovery.md)
+
 - [Private TikTok import history and local API ports](import-history.md)
 
 - [Local registration, login, account favorites and video corrections](local-accounts.md)

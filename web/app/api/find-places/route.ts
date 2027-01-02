@@ -1,3 +1,4 @@
+import {suggestions} from '../../../server/spellings.mjs'
 import {apiOrigin} from '../../../server/api-origin.mjs'
 import {readLink} from '../../../server/body.mjs'
 import {extended} from '../../extended'
@@ -22,7 +23,9 @@ async function find(url:string){
  const [tags,model]=await Promise.all([appleNames(text),localNames(text,process.env.ROAM_LOCAL_MODEL)])
  const extra=[...tags,...(Array.isArray(model)?model:[])]
  const matches=mentions([...places,...venues,...sites,...cafes,...extended,...national],text,tags)
- return {ids:matches.map(p=>p.id),evidence:Object.fromEntries(matches.map(p=>[p.id,p.evidence])),hints:nameHints(text,matches,extra)}
+ const ids=matches.map(p=>p.id)
+ const reviewed=await suggestions(text,ids).catch(()=>[])
+ return {ids,evidence:Object.fromEntries(matches.map(p=>[p.id,p.evidence])),hints:[...new Set([...reviewed,...nameHints(text,matches,extra)])].slice(0,5)}
 }
 export async function POST(req:Request){
  const origin=req.headers.get('origin')

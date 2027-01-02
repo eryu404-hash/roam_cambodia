@@ -86,9 +86,10 @@ export default function ImportForm({places,select,showMap,reviews,pending}:{revi
      return present(matches.map(p=>({...p,evidence:result.evidence?.[p.id]})),result.hints??[],id)
     }
     if(!response.ok)throw Error()
-    const {text,tags}=await response.json()
+    const {text,tags,reviewed=[]}=await response.json()
     const found=mentions(places,text,tags)
-    return present(found,nameHints(text,found,tags),id)
+    const hints=reviewed.filter((name:string)=>!found.some(p=>p.name===name))
+    return present(found,[...new Set<string>([...hints,...nameHints(text,found,tags)])].slice(0,5),id)
    }catch{setMessage('Transcript lookup failed. Try again.')}
    finally{setBusy(false)}
    return

@@ -1,5 +1,5 @@
 'use client'
-import {useEffect,useMemo,useRef,useState} from 'react'
+import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
 import {House,Map as MapIcon,Plus,Heart,UserRound,Search,X,MapPin,Sun} from 'lucide-react'
 import {extended} from './extended'
 import sites from './sites.json'
@@ -11,6 +11,7 @@ import ImportHistory from './ImportHistory'
 import ImportForm from './ImportForm'
 import {Account,useAccount} from './Account'
 import StopReview from './StopReview'
+import Nearby from './NearbyPanel'
 import MapView from './MapView'
 
 const national=geoPlaces(rows)
@@ -29,7 +30,12 @@ export default function Home(){
  const [guest,setSaved]=useState<string[]>([])
  const saved=account.member?.saved??guest
  const [temporary,setTemporary]=useState(false)
- const [panel,open]=useState<Panel>(null)
+ const [panel,setPanel]=useState<Panel>(null)
+ const [previous,back]=useState<Place[]>([])
+ const open=useCallback((next:Panel)=>{
+  back([])
+  setPanel(next)
+ },[])
  const modal=useRef<HTMLDialogElement>(null)
  useEffect(()=>{
   fetch('/api/v1/places').then(r=>{if(!r.ok)throw Error();return r.json()})
@@ -136,8 +142,14 @@ export default function Home(){
  <nav>{tabs.map((name,i)=>{const Icon=icons[i];return <button key={name} aria-current={tab===name?'page':undefined} onClick={()=>visit(name)}><Icon/>{name}</button>})}</nav>
  <dialog ref={modal} onCancel={()=>open(null)} aria-label={panel==='Import'?'Import':'Details'}>
  <button className="heart" aria-label="Close" onClick={()=>open(null)}><X/></button>
+ {place&&previous.length>0&&<button className="backNearby" onClick={()=>{
+  setPanel(previous[previous.length-1]);back(previous.slice(0,-1));modal.current?.scrollTo(0,0)
+ }}>← {previous[previous.length-1].name}</button>}
  {place?<>{place.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:(place.id.startsWith('osm-')||place.source)?<div className="venue"><MapPin/>{place.id.startsWith('osm-')?'Cambodia':'Siem Reap'}</div>:<img src={'/'+place.id+'.svg'} alt=""/>}<section><small>{place.category}</small><h2>{place.name}</h2><span lang="km">{place.km}</span><p>{place.description}</p>{place.source&&<a href={place.source} target="_blank" rel="noreferrer">Location source ↗</a>}{place.evidence&&<p>{pinEvidence(place)}</p>}
- <button disabled={account.busy} className="pill" onClick={()=>save(place.id)}>{saved.includes(place.id)?'Remove from saved':'Save place'}</button></section></>:
+ <button disabled={account.busy} className="pill" onClick={()=>save(place.id)}>{saved.includes(place.id)?'Remove from saved':'Save place'}</button>
+ <Nearby key={place.id} origin={place} places={catalog} select={next=>{
+  back([...previous.slice(-9),place]);setPanel(next);modal.current?.scrollTo(0,0)
+ }}/></section></>:
  panel==='Import'?<ImportForm reviews={account.member?.reviews} pending={account.busy} places={catalog} select={open} showMap={(found,hints,video,recalled)=>{
   if(video&&account.member&&!recalled)void account.request('record',{video,ids:historyIds(found)})
   review(found,hints,video,recalled)
