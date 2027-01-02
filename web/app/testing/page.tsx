@@ -2,7 +2,7 @@
 import {useRef,useState} from 'react'
 import {ArrowLeft,FlaskConical,Play,Download} from 'lucide-react'
 import {cafes,orderedResults,nameHints,geoPlaces,groupMatches,mentions,type Place} from '../catalog'
-import {parseBatch,grade,type Case} from './score'
+import {parseBatch,pinMetrics,grade,type Case} from './score'
 import {extended} from '../extended'
 import sites from '../sites.json'
 import venues from '../venues.json'
@@ -25,7 +25,11 @@ export default function Testing(){
  const busy=active!==-1
  const scores=batch.map(grade).filter(Boolean)
  const exact=scores.filter(s=>s.exact).length
+ const pins=pinMetrics(batch)
  const metrics=[
+  ['Wrong among reviewed',pins.wrongPercent===null?'—':pins.wrongPercent.toFixed(1)+'%'],
+  ['Pins to review',pins.pending],
+  ['Link P90 · '+pins.timed+' timed',pins.p90===null?'—':(pins.p90/1000).toFixed(2)+' s'],
   ['Exact name sets',scores.length?Math.round(100*exact/scores.length)+'%':'—'],
   ['Correct names',scores.reduce((n,s)=>n+s.correct,0)],
   ['Missing',scores.reduce((n,s)=>n+s.missing.length,0)],
@@ -99,7 +103,7 @@ export default function Testing(){
   finally{controller.current=null;start(-1)}
  }
  function download(){
-  const data=batch.map(r=>({video:demo?r.url:new URL(r.url).pathname.split('/')[3],expected:r.expected,hints:r.hints,source:r.source,ms:r.ms,error:r.error,results:r.found?.map(({id,name,km,evidence})=>({id,name,km,evidence})),score:grade(r)}))
+  const data=batch.map(r=>({video:demo?r.url:new URL(r.url).pathname.split('/')[3],expected:r.expected,hints:r.hints,source:r.source,ms:r.ms,error:r.error,results:r.found?.map(({id,name,km,evidence,lat,lng})=>({id,name,km,evidence,lat,lng,review:r.review?.[id]})),score:grade(r)}))
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
   link.download='roam-results.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
@@ -123,6 +127,7 @@ export default function Testing(){
  <button disabled={busy} onClick={download}><Download size={16}/> Export JSON</button>
  <button disabled={busy} onClick={()=>{set([]);type('');note('')}}>Clear</button></div>}
  {!!batch.length&&!demo&&<p>{prepared!==input&&<b>Links changed. Prepare the new batch before running. </b>}Running may use Supadata credits. Approved captions are checked first. Stopping cannot refund a request already sent.</p>}
+ {!!batch.length&&<p>{pins.right} correct and {pins.wrong} wrong candidate pins reviewed. Verify each branch independently. P90 covers successful link requests including cache hits, excluding queue waits.</p>}
  <p role="status">{message}</p>
  {batch.map((r,i)=>{
   const score=grade(r)
@@ -133,7 +138,11 @@ export default function Testing(){
    {r.error&&<p className="problem">{r.error}</p>}
    {r.found&&<><p>{r.source} {r.ms!=null&&'· '+r.ms+' ms'} · {r.found.length?'Detected places':'No matches'}</p>
    {groupMatches(r.found).map(group=><div key={group[0].id}><b>{group[0].name}</b> {group[0].km} {group.length>1&&<strong className="problem">Review {group.length} locations</strong>}
-    {group.map(p=><div key={p.id}>{p.evidence} · {p.category} · {p.lat.toFixed(5)}, {p.lng.toFixed(5)}</div>)}</div>)}</>}
+    {group.map(p=><div key={p.id}>{p.evidence} · {p.category} · {p.lat.toFixed(5)}, {p.lng.toFixed(5)}
+     <label> Check coordinates for {p.name} <select disabled={busy} value={r.review?.[p.id]??''}
+      onChange={e=>set(batch.map((item,j)=>i===j?{...item,review:{...item.review,[p.id]:e.target.value}}:item))}>
+      <option value="">Unverified</option><option value="right">Correct pin</option><option value="wrong">Wrong pin</option>
+     </select></label></div>)}</div>)}</>}
    {r.found?.length===1&&r.found[0].category==='City'&&<p className="problem">City only · No specific stop identified.</p>}
    {!!r.hints?.length&&<p className="problem">Unconfirmed · Excluded from scoring and pins · {r.hints.join(' / ')}</p>}
    {!!score?.missing.length&&<p className="problem">Missing · {score.missing.join(', ')}</p>}

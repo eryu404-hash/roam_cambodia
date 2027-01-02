@@ -1,6 +1,6 @@
 import {groupMatches,tiktokPlayer,type Place} from '../catalog.ts'
 
-export type Case={url:string,expected:string,hints?:string[],found?:Place[],error?:string,ms?:number,source?:string}
+export type Case={url:string,expected:string,hints?:string[],found?:Place[],error?:string,ms?:number,source?:string,review?:Record<string,string>}
 export function parseBatch(input:string):Case[]{
  const lines=input.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
  if(!lines.length||lines.length>20)throw Error('Enter 1–20 links, one per line.')
@@ -34,4 +34,22 @@ export function grade(row:Case){
  const missing=[...wanted].filter(([id])=>!groups.has(id)).map(([,name])=>name)
  const extra=[...groups].filter(([id])=>!wanted.has(id)).map(([,ps])=>ps[0].name)
  return {missing,extra,correct:wanted.size-missing.length,exact:!missing.length&&!extra.length}
+}
+
+// Count reviewed coordinates separately from name-set correctness.
+export function pinMetrics(batch:Case[]){
+ let right=0,wrong=0,pending=0
+ for(const row of batch){
+  if(!row.found||row.error)continue
+  for(const p of row.found){
+   const mark=row.review?.[p.id]
+   if(mark==='right')right++
+   else if(mark==='wrong')wrong++
+   else pending++
+  }
+ }
+ const times=batch.filter(r=>r.source==='Link lookup'&&r.found&&!r.error&&Number.isFinite(r.ms))
+  .map(r=>r.ms!).sort((a,b)=>a-b)
+ return {right,wrong,pending,wrongPercent:right+wrong?100*wrong/(right+wrong):null,
+  timed:times.length,p90:times.length?times[Math.ceil(times.length*.9)-1]:null}
 }

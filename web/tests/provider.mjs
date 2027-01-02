@@ -47,3 +47,35 @@ test('share links resolve only through permitted TikTok URLs without tracking',a
   assert.equal(count,1)
  }
 })
+
+import {transcript,createJobStore} from '../server/transcript.mjs'
+test('retry resumes a slow job across tracking variants without a second submission',async()=>{
+ const store=createJobStore()
+ let starts=0,ready=false
+ const request=async endpoint=>{
+  if(endpoint.includes('?')){starts++;return Response.json({jobId:'slow'},{status:202})}
+  assert.ok(endpoint.endsWith('/slow'))
+  return Response.json(ready?{content:'Bayon'}:{status:'processing'})
+ }
+ const run=link=>transcript(link,'test','auto',request,async()=>{},store)
+ await assert.rejects(run(url),/Polling timed out/)
+ ready=true
+ assert.equal((await run(url.split('?')[0])).text,'Bayon')
+ assert.equal(starts,1)
+ await run(url)
+ assert.equal(starts,2)
+})
+test('expired and failed jobs allow a fresh submission',async()=>{
+ let now=0,starts=0
+ const store=createJobStore(()=>now)
+ const run=()=>transcript(url,'test','auto',async endpoint=>{
+  if(endpoint.includes('?')){starts++;return Response.json({jobId:'job'},{status:202})}
+  if(!now)throw new Error('fetch failed')
+  return Response.json({status:'failed'})
+ },async()=>{},store)
+ await assert.rejects(run(),/fetch failed/)
+ now=16*60000
+ await assert.rejects(run(),/Transcription failed/)
+ await assert.rejects(run(),/Transcription failed/)
+ assert.equal(starts,3)
+})

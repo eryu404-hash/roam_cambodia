@@ -5,7 +5,7 @@ import {extended} from './extended'
 import sites from './sites.json'
 import venues from "./venues.json"
 import rows from './geonames.json'
-import {cafes,geoPlaces,groupMatches,search,toggle,type Place} from './catalog'
+import {cafes,chooseBranch,geoPlaces,groupMatches,pinEvidence,search,toggle,type Place} from './catalog'
 import ImportForm from './ImportForm'
 import MapView from './MapView'
 
@@ -42,20 +42,21 @@ export default function Home(){
   if(!temporary)try{localStorage.setItem(key,JSON.stringify(next))}catch{setTemporary(true)}
  }
  const catalog=useMemo(()=>[...data,...venues,...sites,...cafes,...extended,...national],[data])
- const [branches,setBranches]=useState<Place[][]>([])
+ const [stops,setStops]=useState<Place[][]>([])
+ const branches=stops.filter(group=>group.length>1)
  const [suggestions,setSuggestions]=useState<string[]>([])
  function review(found:Place[],hints:string[]=[]){
   const groups=groupMatches(found)
   open(null)
   visit('Explore')
   setSuggestions(hints)
-  setBranches(groups.filter(group=>group.length>1))
+  setStops(groups)
   setMatches(groups.filter(group=>group.length===1).flat())
  }
  const [matches,setMatches]=useState<Place[]|null>(null)
  function visit(name:string){
   if(name==='Import'||name==='Me'){open(name);return}
-  setSuggestions([]);setBranches([]);setMatches(null);setTab(name);setQuery('');setCategory('All');window.scrollTo(0,0)
+  setSuggestions([]);setStops([]);setMatches(null);setTab(name);setQuery('');setCategory('All');window.scrollTo(0,0)
  }
  const list=useMemo(()=>search(matches??(tab==='Saved'?catalog.filter(p=>saved.includes(p.id)):data),query,category),
   [data,catalog,saved,tab,query,category,matches])
@@ -88,9 +89,9 @@ export default function Home(){
  </details>}
  {branches.map(group=><label key={group[0].id} className="branch">
   {group[0].evidence?.startsWith('Khmer name')?group[0].km:group[0].name} · Ambiguous match · Choose a location
-  <select defaultValue="" onChange={event=>{
-   const choice=group.find(p=>p.id===event.target.value)
-   setMatches(current=>[...(current??[]).filter(p=>!group.includes(p)),...(choice?[choice]:[])])
+  <select value={group.find(p=>matches?.some(m=>m.id===p.id))?.id??''} onChange={event=>{
+   const id=event.target.value
+   setMatches(current=>chooseBranch(current??[],stops,group,id))
   }}>
    <option value="">Leave unpinned</option>
    {group.map(p=><option key={p.id} value={p.id}>{p.name} · {p.category} · {p.lat.toFixed(5)}, {p.lng.toFixed(5)}</option>)}
@@ -108,7 +109,7 @@ export default function Home(){
  <div className="grid">{list.map((p,i)=><article key={p.id}>
  <button className="tile" onClick={()=>open(p)}>
  {p.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:(p.id.startsWith('osm-')||p.source)?<div className="venue"><MapPin/>{p.id.startsWith('osm-')?'Cambodia':'Siem Reap'}</div>:<img src={'/'+p.id+'.svg'} alt=""/>}
- <div><small>{tab==='Explore'&&String(i+1)+' · '}{p.category}</small><h3>{p.name}</h3>{p.evidence&&<small>{p.evidence}</small>} {!p.evidence?.startsWith('Khmer name')&&<span lang="km">{p.km}</span>}</div>
+ <div><small>{tab==='Explore'&&String(i+1)+' · '}{p.category}</small><h3>{p.name}</h3>{p.evidence&&<small>{pinEvidence(p)}</small>} {!p.evidence?.startsWith('Khmer name')&&<span lang="km">{p.km}</span>}</div>
  </button>
  <button className="heart" aria-label={'Save '+p.name} aria-pressed={saved.includes(p.id)} onClick={()=>save(p.id)}><Heart size={19} fill={saved.includes(p.id)?'currentColor':'none'}/></button>
  {matches&&p.evidence?.startsWith('Inferred')&&<button className="removeInference" onClick={()=>setMatches(current=>current?.filter(item=>item.id!==p.id)??null)}>Remove suggested pin</button>}
@@ -118,7 +119,7 @@ export default function Home(){
  <nav>{tabs.map((name,i)=>{const Icon=icons[i];return <button key={name} aria-current={tab===name?'page':undefined} onClick={()=>visit(name)}><Icon/>{name}</button>})}</nav>
  <dialog ref={modal} onCancel={()=>open(null)} aria-label={panel==='Import'?'Import':'Details'}>
  <button className="heart" aria-label="Close" onClick={()=>open(null)}><X/></button>
- {place?<>{place.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:(place.id.startsWith('osm-')||place.source)?<div className="venue"><MapPin/>{place.id.startsWith('osm-')?'Cambodia':'Siem Reap'}</div>:<img src={'/'+place.id+'.svg'} alt=""/>}<section><small>{place.category}</small><h2>{place.name}</h2><span lang="km">{place.km}</span><p>{place.description}</p>{place.source&&<a href={place.source} target="_blank" rel="noreferrer">Location source ↗</a>}{place.evidence&&<p>{place.evidence}</p>}
+ {place?<>{place.id.startsWith('geo-')?<div className="venue"><MapPin/>Cambodia</div>:(place.id.startsWith('osm-')||place.source)?<div className="venue"><MapPin/>{place.id.startsWith('osm-')?'Cambodia':'Siem Reap'}</div>:<img src={'/'+place.id+'.svg'} alt=""/>}<section><small>{place.category}</small><h2>{place.name}</h2><span lang="km">{place.km}</span><p>{place.description}</p>{place.source&&<a href={place.source} target="_blank" rel="noreferrer">Location source ↗</a>}{place.evidence&&<p>{pinEvidence(place)}</p>}
  <button className="pill" onClick={()=>save(place.id)}>{saved.includes(place.id)?'Remove from saved':'Save place'}</button></section></>:
  panel==='Import'?<ImportForm places={catalog} select={open} showMap={review}/>: <section><small>Guest profile</small><h2>Travel as a guest</h2><p><a href="/testing">Test TikTok destination accuracy</a></p><p>{saved.length} saved here. Accounts and cross-device sync are coming later.</p><button className="pill" onClick={()=>{open(null);visit('Saved')}}>View saved places</button></section>}
  </dialog></>

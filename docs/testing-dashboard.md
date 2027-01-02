@@ -4,7 +4,7 @@
 
 ## Purpose and status
 
-Local evaluation tool for comparing predicted destination names against traveler-supplied expectations. It measures name matching. It cannot verify a particular branch or the accuracy of its coordinates.
+Local evaluation tool for comparing predicted destination names against traveler-supplied expectations. It measures name matching. Reviewers can label candidate coordinates separately from automated name matching.
 
 ## Setup and implementation
 
@@ -21,3 +21,15 @@ Stop cancels the browser request and remaining queue. Server work already starte
 ## Verification
 
 From web, npm test passed 26 tests and npm run build passed. tests/testing.mjs covers invalid links, duplicates, size, missing expectations, empty results, bilingual names and branch scoring. Browser demo showed two exact cases out of three with one missing and one extra name. Two temporary approved transcripts scored three correct names across two cases, including a Khmer expectation and a Kampot ambiguity. Fixtures removed. No live provider batch, paid generation or JSON download was tested.
+
+## Coordinate review and beta checks
+
+Name scores can conceal incorrect branches. In web/app/testing/page.tsx verify each candidate against independent evidence and choose correct, wrong or unverified. web/app/testing/score.ts divides wrong pins by reviewed candidates only. Unverified counts remain visible. Exported results include coordinates and marks. Reload clears the review, so export privately first. For incorrect marks, reset to unverified and export again.
+
+P90 uses nearest rank on successful link requests only. It includes cached responses, excludes queue waits, and does not measure time to render the map. Check failures and sample size. Provider costs require account usage records.
+
+Run the Spring API per README, then npm run build and npm run start in web. Open http://127.0.0.1:3000/testing. No database migration required. If unavailable check ports 8080 and 3000. Revert the testing page, score helper and tests together to restore name-only scoring.
+
+Verified 46 web tests, production build, local request guards, approved-caption fixture and media smoke checks. Two live imports returned candidates in 12.2 and 7.2 seconds. No accuracy or billing conclusion. No additional videos processed. Production web npm audit reported no known vulnerabilities. Review is limited to local checks. Public hosting still needs authentication, deployment controls and independent review.
+
+Docker Desktop unavailable. An isolated temporary PGlite/PostGIS instance used init.sql with inline catalog JSON replacing the Docker seed file read. A second Spring process queried it via JDBC. All six records matched the JSON catalog exactly. The test instance was stopped. The running local beta uses JSON. Native Docker provisioning and persistence remain unverified.

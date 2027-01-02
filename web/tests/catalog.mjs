@@ -132,3 +132,75 @@ test('ignore URL search terms while preserving actual Khmer and English stops',(
  assert.deepEqual(resolveNames(link),[])
  assert.deepEqual(resolveNames(link+' Bayon and បាត់ដំបង').sort(),['Battambang','Bayon'])
 })
+
+test('short Khmer landmark names and repeats preserve spoken order',()=>{
+ const stops=mentions(places,'បាយ័ន រួចទៅគូលែន បន្ទាប់មកអង្គរវត្ត និងបាយ័ន')
+ assert.deepEqual(stops.map(p=>p.id),['bayon','phnom-kulen','angkor-wat'])
+ assert.match(stops[1].evidence,/គូលែន/)
+})
+test('separate Khmer venue suggestions at route transitions without inventing pins',()=>{
+ const text='ទៅហាងកាហ្វេចន្ទ្រារួចទៅផ្សារផ្កាឈូកបន្ទាប់មកទៅប្រាសាទអង្គរវត្ត'
+ const found=mentions(places,text)
+ assert.deepEqual(found.map(p=>p.id),['angkor-wat'])
+ assert.deepEqual(nameHints(text,found),['ហាងកាហ្វេចន្ទ្រា','ផ្សារផ្កាឈូក'])
+})
+test('English route cues support capitalized verbs and multiple stops',()=>{
+ assert.deepEqual(nameHints('Visit Lotus Moon Cafe then Stop at River Star Hotel',[]),['Lotus Moon Cafe','River Star Hotel'])
+})
+import {pinEvidence} from '../app/catalog.ts'
+test('travel clues are tentative and general mentions do not infer a mountain',()=>{
+ assert.deepEqual(mentions(places,'ទឹកសុទ្ធគូលែន'),[])
+ const [stop]=mentions(places,'ទៅគូលែន')
+ assert.match(pinEvidence(stop),/^Check this suggestion.*គូលែន/)
+ assert.match(pinEvidence(mentions(places,'ភ្នំគូលែន')[0]),/^Name match/)
+ assert.match(pinEvidence(mentions(national,'Battambang')[0]),/^Area match/)
+ assert.equal(pinEvidence(places[0]),'')
+})
+
+test('single-word local hotel matches require category context and retain ambiguity',()=>{
+ const hotel=national.find(p=>p.name==='Amansara')
+ for(const text of ['Stay at Amansara Hotel','សណ្ឋាគារ Amansara','ទៅសណ្ឋាគារAmansara']){
+  const hits=mentions(national,text)
+  assert.deepEqual(hits.map(p=>p.id),[hotel.id])
+  assert.match(hits[0].evidence,/Inferred/)
+ }
+ assert.deepEqual(mentions(national,'I bought a diamond today'),[])
+ assert.deepEqual(mentions(national,'Amansara Hotelier'),[])
+ const duplicate={...hotel,id:'geo-duplicate',lat:12}
+ assert.equal(groupMatches(mentions([hotel,duplicate],'Hotel Amansara'))[0].length,2)
+})
+
+test('a shorter island name keeps its own position after a longer name',()=>{
+ for(const caption of ['Koh Rong Sanloem then Battambang then Koh Rong','កោះរ៉ុងសន្លឹម → បាត់ដំបង → កោះរ៉ុង']){
+  assert.deepEqual(resolveNames(caption),['Koh Rong Sanloem','Battambang','Koh Rong'])
+ }
+})
+
+test('resolving branches out of order preserves stop order and manual edits',async()=>{
+ const {chooseBranch}=await import('../app/catalog.ts')
+ const stops=groupMatches(mentions([...places,...venues],'Bayon then Jungle Burger then Angkor Wat'))
+ const branch=stops.find(g=>g.length===2&&g[0].name==='Jungle Burger')
+ const single=stops.filter(g=>g.length===1).flat()
+ const added={...places[0],id:'added'}
+ const chosen=chooseBranch([...single,added],stops,branch,branch[1].id)
+ assert.deepEqual(chosen.map(p=>p.id),['bayon',branch[1].id,'angkor-wat','added'])
+ const switched=chooseBranch(chosen.slice(1),stops,branch,branch[0].id)
+ assert.deepEqual(switched.map(p=>p.id),[branch[0].id,'angkor-wat','added'])
+ assert.deepEqual(chooseBranch(switched,stops,branch,'').map(p=>p.id),['angkor-wat','added'])
+})
+
+test('a tag alone cannot turn an ordinary word into a hotel pin',()=>{
+ const text='We bought a Diamond today'
+ const found=mentions(national,text,['Diamond'])
+ assert.deepEqual(found,[])
+ assert.deepEqual(nameHints(text,found,['Diamond']),['Diamond'])
+ for(const phrase of ['We stayed at Amansara','We stayed at Amansara Hotel','ទៅសណ្ឋាគារAmansara']){
+  const groups=groupMatches(mentions([...all,...national],phrase))
+  assert.equal(groups.length,1)
+  assert.equal(groups[0].length,2)
+  assert.ok(groups[0].every(p=>p.name==='Amansara'&&p.evidence.startsWith('Inferred')))
+ }
+})
+test('a later hotel cue does not move the pin to an earlier unrelated word',()=>{
+ assert.deepEqual(resolveNames('A diamond ring, then Battambang, then Diamond Hotel'),['Battambang','Diamond'])
+})

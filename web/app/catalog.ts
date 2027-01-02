@@ -61,6 +61,7 @@ export function mentions(places:Place[],text:string,tags:unknown=[]){
  const latin=(value:string)=>clean(value).replace(/[^a-z0-9]+/g,' ').trim()
  const tokens=' '+latin(input.replace(/[ក-៿]+/gu,' _km_ '))+' '
  const khmer=input.replace(/\s/g,'')
+ const hotelNames=new Set(Array.from(clean(input).matchAll(/សណ្ឋាគារ\s*([a-z0-9]+)/gu),m=>m[1]))
  const found:Place[]=[]
  for(const p of places){
   if(p.id.startsWith('geo-'))continue
@@ -80,21 +81,27 @@ export function mentions(places:Place[],text:string,tags:unknown=[]){
    // Single words such as Upstairs and Brown often occur in ordinary speech.
    if(p.id.startsWith('osm-') && !name.includes(' ') && tokens.trim()!==name){
     const category=latin(p.category)
+    if(category==='hotel'&&([' stayed at ',' staying at '].some(cue=>tokens.includes(cue+name+' '))||
+      hotelNames.has(name)))return true
     return tokens.includes(' '+category+' '+name+' ')||tokens.includes(' '+name+' '+category+' ')
    }
    return tokens.includes(' '+name+' ')||tokens.includes(' '+name.replaceAll(' ','')+' ')
   })
-  if(match)found.push({...p,evidence:(match===p.name?'Name':'Spelling variant')+' · '+match})
+  if(match){
+   const hotel=p.category==='Hotel'&&!latin(match).includes(' ')&&p.id.startsWith('osm-')
+   found.push({...p,evidence:(hotel?'Inferred · hotel name':match===p.name?'Name':'Spelling variant')+' · '+match})
+  }
  }
- found.push(...geocode(places.filter(p=>p.id.startsWith('geo-')),input,found,tags))
- const seen=new Set<string>()
  const offsets=new Map<string,number>()
+ found.push(...geocode(places.filter(p=>p.id.startsWith('geo-')),input,found,tags,offsets))
+ const seen=new Set<string>()
  const compact=normalize(input).replaceAll(' ','')
  function locate(name:string){
   const at=compact.indexOf(normalize(name).replaceAll(' ',''))
   return at<0?Infinity:at
  }
  for(const p of found){
+  if(offsets.has(p.id))continue
   const candidates=[...(aliases[p.id]??[]),p.name,p.km,p.evidence?.split(' · ')[1]].filter(Boolean)
   offsets.set(p.id,Math.min(...candidates.map(locate)))
  }
@@ -104,6 +111,8 @@ export function mentions(places:Place[],text:string,tags:unknown=[]){
   offsets.set(id,locate(clue))
   found.push({...place,evidence:'Inferred · '+why})
  }
+ if(/(?:ទៅ|ឡើង|នៅ)គូលែន/u.test(khmer))
+  infer('phnom-kulen','គូលែន','គូលែន · short name in a travel phrase')
  if(/siem[ -]?reap|សៀមរាប/i.test(input)){
   if(/matcha interior[\s\S]{0,160}(?:block of cheese|yellow building)/i.test(input))
    infer('cafe-matcha-atelier','matcha interior','Matcha café with a distinctive yellow interior')
@@ -196,8 +205,11 @@ export function nameHints(text:string,matched:Place[],extra:unknown=[]){
  }
  for(const m of source.matchAll(/(?:called|stop is|stop was)\s+([A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+){0,4})/gu))add(m[1])
  if(Array.isArray(extra))extra.slice(0,5).forEach(add)
- for(const m of source.matchAll(/(?:📍\s*|#|\b(?:at|to|visit|visiting|near|from)\s+)([A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+){0,4})/gu))add(m[1])
- for(const m of source.matchAll(/(?:ប្រាសាទ|ទឹកធ្លាក់|វត្ត|ភ្នំ|ផ្សារ|សណ្ឋាគារ)[\u1780-\u17d3]{2,36}/gu))add(m[0])
+ for(const m of source.matchAll(/(?:📍\s*|#|\b(?:[Aa]t|[Tt]o|[Vv]isit|[Vv]isiting|[Nn]ear|[Ff]rom)\s+)([A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+){0,4})/gu))add(m[1])
+ // Khmer route transitions can join consecutive venue names without spaces.
+ for(const stop of source.split(/រួចទៅ|បន្ទាប់មក(?:ទៅ)?|ហើយទៅ|បន្តទៅ/u)){
+  for(const m of stop.matchAll(/(?:ហាងកាហ្វេ|ភោជនីយដ្ឋាន|ផ្ទះសំណាក់|ប្រាសាទ|ទឹកធ្លាក់|វត្ត|ភ្នំ|ផ្សារ|សណ្ឋាគារ)[\u1780-\u17d3]{2,36}/gu))add(m[0])
+ }
  return [...hints]
 }
 
@@ -214,13 +226,13 @@ export function geoPlaces(rows:(string|number)[][]):Place[]{
 
 // Match complete names, keeping only the longest overlapping span.
 // Preserve ties so a traveler can choose between same-name locations.
-export function geocode(places:Place[],text:string,known:Place[],tags:unknown=[]){
+export function geocode(places:Place[],text:string,known:Place[],tags:unknown=[],offsets=new Map<string,number>()){
  text=evidenceText(text)
- const input=' '+normalize(text.slice(0,12000))+' '
+ const input=' '+normalize(text.slice(0,12000)).replace(/សណ្ឋាគារ(?=[a-z])/g,'សណ្ឋាគារ ')+' '
  const compact=input.replaceAll(' ','')
  const existing=new Set(known.map(p=>normalize(p.name)))
  const extracted=new Set(Array.isArray(tags)?tags.filter(t=>typeof t==='string'&&text.includes(t)).map(normalize):[])
- const spans:{start:number,end:number,km:boolean,p:Place,term:string}[]=[]
+ const spans:{start:number,end:number,km:boolean,p:Place,term:string,hotelCue:boolean}[]=[]
  for(const p of places){
   if(existing.has(normalize(p.name)))continue
   const names=[p.name,p.km]
@@ -230,16 +242,26 @@ export function geocode(places:Place[],text:string,known:Place[],tags:unknown=[]
    if(!name)continue
    const term=normalize(name)
    const km=/[ក-៿]/.test(term)
-   if(!km&&p.category!=='City'&&p.category!=='Town'&&!term.includes(' ')&&!extracted.has(term)&&input.trim()!==term)continue
+   const singleHotel=!km&&p.category==='Hotel'&&!term.includes(' ')
+   if(!singleHotel&&!km&&p.category!=='City'&&p.category!=='Town'&&!term.includes(' ')&&!extracted.has(term)&&input.trim()!==term)continue
    if(term==='សួង'&&compact!==term&&!/(?:ក្រុង|ទីក្រុង|ទៅ|នៅ)សួង/.test(compact))continue
    const source=km?compact:input
    const needle=km?term:' '+term+' '
    if(!term)continue
    for(let start=source.indexOf(needle);start>=0;start=source.indexOf(needle,start+1)){
-    spans.push({start,end:start+needle.length,km,p,term:name})
+    // Only the occurrence beside the lodging clue supports a hotel match.
+    const hotelCue=singleHotel&&(
+     input.endsWith(' hotel',start)||input.endsWith('សណ្ឋាគារ',start)||
+     input.endsWith(' stayed at',start)||input.endsWith(' staying at',start)||
+     input.startsWith('hotel ',start+needle.length))
+    if(singleHotel&&!hotelCue&&input.trim()!==term)continue
+    spans.push({start,end:start+needle.length,km,p,term:name,hotelCue})
    }
   }
  }
+ // Map Latin token positions to the same space-free offsets as Khmer.
+ const positions=new Uint32Array(input.length+1)
+ for(let i=0;i<input.length;i++)positions[i+1]=positions[i]+Number(input[i]!==' ')
  const result=new Map<string,Place>()
  // Process longer names first at a shared start and skip enclosed spans.
  spans.sort((a,b)=>a.start-b.start||b.end-a.end)
@@ -249,7 +271,10 @@ export function geocode(places:Place[],text:string,known:Place[],tags:unknown=[]
   const prev=last[index]
   if(s.end<=prev.end&&(s.start!==prev.start||s.end!==prev.end))continue
   last[index]=s
-  const label=extracted.has(normalize(s.term))?'Detected name':'Name'
+  const at=s.km?s.start:positions[s.start]
+  if((offsets.get(s.p.id)??Infinity)<=at)continue
+  offsets.set(s.p.id,at)
+  const label=s.hotelCue?'Inferred · hotel name':extracted.has(normalize(s.term))?'Detected name':'Name'
   result.set(s.p.id,{...s.p,evidence:label+' · '+s.term+' · GeoNames'})
  }
  return [...result.values()]
@@ -266,4 +291,30 @@ export const cafes:Place[]=[
 export function orderedResults(places:Place[],ids:string[]){
  const byId=new Map(places.map(p=>[p.id,p]))
  return ids.map(id=>byId.get(id)).filter((p):p is Place=>!!p)
+}
+
+
+export function pinEvidence(p:Place){
+ if(!p.evidence)return ""
+ const kind=p.evidence.startsWith('Inferred')?'Check this suggestion':
+  p.evidence.startsWith('Added by you')?'Selected by you':
+  p.id.startsWith('geo-')?'Area match':
+  p.source||p.id.startsWith('osm-')?'Approximate location':'Name match'
+ return [kind,p.evidence].join(' · ')
+}
+
+
+export function chooseBranch(current:Place[],stops:Place[][],branch:Place[],id:string){
+ const selected=new Map(current.map(p=>[p.id,p]))
+ for(const candidate of branch)selected.delete(candidate.id)
+ const choice=branch.find(p=>p.id===id)
+ if(choice)selected.set(id,choice)
+ const ordered:Place[]=[]
+ for(const stop of stops){
+  for(const p of stop){
+   const match=selected.get(p.id)
+   if(match){ordered.push(match);selected.delete(p.id)}
+  }
+ }
+ return [...ordered,...selected.values()]
 }
